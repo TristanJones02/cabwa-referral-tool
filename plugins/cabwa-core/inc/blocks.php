@@ -31,8 +31,7 @@ add_action(
 			'understand' => array(),
 			'modal'      => array( 'cabwa-render' ),
 			'pdf'        => array(),
-			'find'       => array(),
-			'workspace' => array( 'cabwa-match', 'cabwa-render', 'cabwa-combo', 'cabwa-understand', 'cabwa-modal', 'cabwa-pdf', 'cabwa-events', 'cabwa-find' ),
+			'workspace' => array( 'cabwa-match', 'cabwa-render', 'cabwa-combo', 'cabwa-understand', 'cabwa-modal', 'cabwa-pdf', 'cabwa-events' ),
 		);
 		foreach ( $modules as $m => $deps ) {
 			wp_register_script_module( 'cabwa-' . $m, $dir . $m . '.js', $deps, $ver( $m . '.js' ) );

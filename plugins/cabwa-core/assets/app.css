@@ -440,12 +440,7 @@ body.login.cab-login #login { width: min(100% - 48px, 420px); margin: 0; padding
 .cab-tray { margin-top: auto; display: grid; gap: 10px; padding: 12px; border: 1.5px dashed rgba(255,255,255,.28); border-radius: 14px; background: var(--c-navy); transition: border-color .15s, background-color .15s; }
 .cab-tray__head { display: flex; align-items: center; gap: 8px; margin: 0; color: #fff; font: 700 15px var(--wp--preset--font-family--body); }
 .cab-tray__head .cab-icon { width: 18px; height: 18px; }
-.cab-tray__empty, .cab-tray__drop { margin: 0; font-size: 13px; color: var(--c-on-navy-muted); }
-.cab-tray__drop { display: none; color: var(--c-yellow); font-weight: 700; }
-.is-dragging .cab-tray { border-color: var(--c-yellow); background: #18333a; }
-.is-dragging .cab-tray.is-over { border-style: solid; background: #2c4234; }
-.is-dragging .cab-tray__drop { display: block; }
-.is-dragging .cab-tray__empty { display: none; }
+.cab-tray__empty { margin: 0; font-size: 13px; color: var(--c-on-navy-muted); }
 .cab-tray__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 40vh; overflow-y: auto; }
 .cab-tray__list:empty { display: none; }
 .cab-tray__list li { display: flex; align-items: center; gap: 4px; border-radius: 8px; background: rgba(255,255,255,.07); }
@@ -455,8 +450,6 @@ body.login.cab-login #login { width: min(100% - 48px, 420px); margin: 0; padding
 .cab-tray__x:hover { background: rgba(255,255,255,.12); color: #fff; }
 .cab-tray__x .cab-icon { width: 14px; height: 14px; }
 .cab-tray__open { min-height: 40px; border: 0; border-radius: 9px; background: var(--c-yellow); color: var(--c-navy); font: 700 14px var(--wp--preset--font-family--body); cursor: pointer; }
-.cab-row[draggable="true"], .cab-org--card[draggable="true"] { cursor: grab; }
-.is-dragging .cab-row, .is-dragging .cab-org { cursor: grabbing; }
 .cab-ws__me { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); }
 .cab-ws__who { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: none; color: var(--c-on-navy-muted); font: 400 13px/1.3 var(--wp--preset--font-family--body); text-align: start; cursor: pointer; }
 .cab-ws__who:hover, .cab-ws__who:has(+ :popover-open) { background: rgba(255,255,255,.08); }
@@ -655,7 +648,6 @@ html:has(.cab-ws), html:has(.cab-finder) { overscroll-behavior: none; }
 	.cab-ws__me { margin: 0 0 0 auto; padding: 0; border: 0; }
 	/* Phones: the tray is just its heading and the open button, in the top row. */
 	.cab-tray { margin: 0; padding: 4px 4px 4px 12px; display: flex; align-items: center; border-style: solid; border-color: rgba(255,255,255,.2); }
-	.cab-tray__list, .cab-tray__empty, .cab-tray__drop { display: none !important; }
 	.cab-tray__open { padding-inline: 12px; }
 	.cab-ws__who-text, .cab-ws__who > .cab-icon { display: none; }
 	.has-sheet .cab-ws__body { grid-template-columns: 1fr; }
@@ -707,20 +699,12 @@ html:has(.cab-modal[open]) { overflow: hidden; }
 .cab-po__order li { display: grid; gap: 4px; padding: 6px; border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); counter-increment: po; position: relative; }
 .cab-po__row { display: flex; gap: 4px; align-items: center; }
 .cab-po__row::before { content: counter(po); order: 1; font-weight: 700; color: var(--c-muted); width: 16px; text-align: center; }
-.cab-po__grip { order: 0; display: grid; place-items: center; width: 24px; height: 36px; color: var(--c-muted); cursor: grab; touch-action: none; }
-.cab-po__grip .cab-icon { width: 18px; height: 18px; fill: currentColor; }
 .cab-po__name { order: 2; flex: 1; min-width: 0; font-weight: 700; font-size: 15px; }
 .cab-po__row .cab-icon-btn { order: 3; }
 .cab-po__add-note { justify-self: start; display: inline-flex; align-items: center; gap: 4px; margin-left: 44px; font-size: 14px; }
 .cab-po__add-note .cab-icon { width: 16px; height: 16px; }
 .cab-po__svc-note { box-sizing: border-box; margin-left: 44px; width: calc(100% - 44px); max-width: calc(100% - 44px); font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--c-line); border-radius: 8px; resize: vertical; }
 /* Drag to reorder: a line shows where the item will land. */
-.cab-po__order li.is-moving, .cab-tray__list li.is-moving { opacity: .45; }
-.cab-po__order li.is-before, .cab-tray__list li.is-before { box-shadow: 0 -3px 0 var(--c-blue); }
-.cab-po__order li.is-after, .cab-tray__list li.is-after { box-shadow: 0 3px 0 var(--c-blue); }
-.cab-tray__list li.is-before { box-shadow: 0 -3px 0 var(--c-yellow); }
-.cab-tray__list li.is-after { box-shadow: 0 3px 0 var(--c-yellow); }
-.cab-tray__list li[draggable="true"] { cursor: grab; }
 /* The printout's right side: the PDF, or its words to mark. */
 .cab-po__views { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; background: var(--c-surface); border-bottom: 1px solid var(--c-line); }
 .cab-po__hint { margin: 0; font-size: 14px; color: var(--c-muted); }
@@ -745,9 +729,6 @@ html:has(.cab-modal[open]) { overflow: hidden; }
 .cab-mark__page ul { margin: 0; padding-left: 1.2em; }
 .cab-mark__page ::selection { background: #bfdbfe; }
 /* Handles and note boxes: only on screen, never in the PDF. */
-.cab-paper__grip { position: absolute; left: -46px; top: -2px; display: grid; place-items: center; width: 32px; height: 40px; border-radius: 8px; color: var(--c-muted); cursor: grab; opacity: .35; touch-action: none; }
-.cab-paper__grip .cab-icon { width: 20px; height: 20px; fill: currentColor; }
-section:hover > .cab-paper__grip, .cab-paper__grip:focus-visible { opacity: 1; background: #eef2f6; }
 .cab-paper__add { display: inline-flex; align-items: center; gap: 4px; margin: 4px 0; padding: 2px 8px 2px 4px; border: 1px dashed #9aa8b5; border-radius: 6px; background: none; color: var(--c-blue); font: 400 14px var(--wp--preset--font-family--body); cursor: pointer; opacity: .55; }
 .cab-paper__add .cab-icon { width: 16px; height: 16px; }
 section:hover .cab-paper__add, .cab-paper__add:hover, .cab-paper__add:focus-visible, .cab-paper__add[data-id="all"] { opacity: 1; }
@@ -757,37 +738,13 @@ section:hover .cab-paper__add, .cab-paper__add:hover, .cab-paper__add:focus-visi
 .cab-paper__note.is-all { display: block; border: 0; padding: 0; margin: 8px 0 14px; }
 .cab-paper__note.is-all label { display: block; font-weight: 700; }
 .cab-paper__note.is-all textarea { width: 100%; border-bottom: 1px dashed #9aa8b5; }
-.cab-mark__page section.is-before { box-shadow: 0 -4px 0 var(--c-blue); }
-.cab-mark__page section.is-after { box-shadow: 0 4px 0 var(--c-blue); }
-.cab-mark__page section.is-moving { opacity: .45; }
-/* Off screen but still loaded, so Print works from the Edit view. */
-/* CLC chart window: find bar (in the navy header) and the searchable table. */
-.cab-find { display: flex; align-items: center; gap: 2px; margin-right: 8px; }
-.cab-find__box { position: relative; width: clamp(220px, 28vw, 380px); display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 38px; border-radius: 99px; background: #fff; margin-right: 4px; }
-.cab-find__box:focus-within { outline: 2px solid var(--c-yellow); outline-offset: 2px; }
-.cab-find__box > .cab-icon { position: absolute; left: 13px; width: 17px; height: 17px; color: var(--c-muted); }
-.cab-find .cab-find__input { flex: 1; min-width: 0; border: 0; padding: 0; min-height: 38px; font: inherit; font-size: 15px; color: var(--c-ink); background: transparent; outline: none; }
-.cab-find__input::-webkit-search-cancel-button { display: none; }
-.cab-find__count { flex: none; font-size: 13px; color: var(--c-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cab-find__count[data-none="true"] { color: var(--c-danger); font-weight: 700; }
-.cab-find__btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
-.cab-find__btn:hover:not(:disabled) { background: rgba(255,255,255,.12); }
-.cab-find__btn:disabled { opacity: .35; cursor: default; }
-.cab-find__btn:focus-visible { outline: 2px solid var(--c-yellow); outline-offset: 1px; }
-@media (max-width: 720px) {
-	/* Phones: Download stays beside the title and the find bar gets its own full row underneath. */
-	.cab-modal__bar:has(.cab-find) { flex-wrap: wrap; }
-	.cab-modal__actions:has(.cab-find) { display: contents; }
-	.cab-modal__bar .cab-find { order: 3; flex: 1 0 100%; margin-right: 0; }
-	.cab-find__box { width: auto; flex: 1 1 0; min-width: 0; }
-	.cab-modal__bar:has(.cab-find) .cab-modal__btn-long { display: none; }
-}
+/* CLC chart window: the browser's own find (Ctrl+F) searches the table. */
+.cab-chart__tip { font-size: 13px; color: var(--c-on-navy-muted); margin-right: 8px; white-space: nowrap; }
+@media (max-width: 720px) { .cab-chart__tip { display: none; } }
 .cab-chart--window { flex: none; padding: 16px 20px 28px; }
 .cab-chart--window table { min-width: 1100px; } /* narrow screens scroll sideways rather than squash the columns */
 .cab-chart--window thead th { position: sticky; top: 0; z-index: 2; }
 .cab-chart__status { margin: 40px 0; text-align: center; color: var(--c-muted); }
-mark.cab-find__hit { background: #fff0a6; color: inherit; border-radius: 2px; box-shadow: 0 0 0 1px #e9cf45; }
-mark.cab-find__hit.is-current { background: #ff9f1c; box-shadow: 0 0 0 2px #c46a00; }
 .cab-pdf.is-off { position: absolute; left: -10000px; top: 0; width: 800px; height: 600px; }
 .cab-mark .b, .cab-mark__bar b { font-weight: 700; }
 .cab-mark .u { text-decoration: underline; }
@@ -798,8 +755,6 @@ mark.cab-find__hit.is-current { background: #ff9f1c; box-shadow: 0 0 0 2px #c46a
 .cab-mark__bar button:hover { background: rgba(255,255,255,.14); }
 .cab-mark__bar .hl { color: var(--c-navy); padding: 0 3px; }
 .cab-po__order .cab-icon-btn { width: 36px; height: 36px; }
-.cab-po__order [data-dir="-1"] .cab-icon { rotate: 90deg; }
-.cab-po__order [data-dir="1"] .cab-icon { rotate: 90deg; }
 .cab-check-label { display: flex; gap: 8px; align-items: center; font-weight: 700; }
 .cab-check-label input { width: 20px; height: 20px; accent-color: var(--c-blue); }
 

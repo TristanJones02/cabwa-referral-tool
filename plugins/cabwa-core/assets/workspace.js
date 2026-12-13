@@ -14,7 +14,6 @@ import { makeUnderstander } from 'cabwa-understand';
 import { modal } from 'cabwa-modal';
 import { pdfBlob, printoutDoc, printoutHtml, chartPdf } from 'cabwa-pdf';
 import { record, newVisit } from 'cabwa-events';
-import { finder } from 'cabwa-find';
 
 const host = document.querySelector( '[data-cab-workspace]' );
 if ( host ) init( host );
@@ -101,16 +100,7 @@ function init( host ) {
 	const dialog = po.el;
 	const chart = modal( app, {
 		title: 'CLC chart',
-		// The find bar sits in the header, beside Download, like a browser's.
-		actions: `<div class="cab-find" role="search">
-				<div class="cab-find__box">
-					${ icon( 'search' ) }
-					<input type="search" class="cab-find__input" placeholder="Find in the chart" aria-label="Find in the chart" autocomplete="off" spellcheck="false">
-					<span class="cab-find__count" aria-live="polite"></span>
-				</div>
-				<button type="button" class="cab-find__btn" data-find="prev" aria-label="Previous match" disabled>${ icon( 'up' ) }</button>
-				<button type="button" class="cab-find__btn" data-find="next" aria-label="Next match" disabled>${ icon( 'down' ) }</button>
-			</div>
+		actions: `<span class="cab-chart__tip">${ /Mac|iP/.test( navigator.platform ) ? 'Cmd' : 'Ctrl' }+F to search</span>
 			<button type="button" class="cab-btn cab-btn--yellow cab-modal__btn" data-act="chart-download" aria-label="Download PDF">${ icon( 'download' ) }<span class="cab-modal__btn-long">Download </span>PDF</button>`,
 	} );
 	const fresh = modal( app, { title: 'Start again for the next client?', size: 'sm' } );
@@ -182,25 +172,6 @@ function init( host ) {
 	 */
 	chart.body.innerHTML = '<div class="cab-chart cab-chart--window" data-chart-table><p class="cab-chart__status">Loading the chart</p></div>';
 	const chartTable = chart.body.querySelector( '[data-chart-table]' );
-	const chartInput = chart.el.querySelector( '.cab-find__input' );
-	const chartFind = finder( chartTable, {
-		input: chartInput,
-		count: chart.el.querySelector( '.cab-find__count' ),
-		prev: chart.el.querySelector( '[data-find="prev"]' ),
-		next: chart.el.querySelector( '[data-find="next"]' ),
-	} );
-	// Ctrl+F (Cmd+F on a Mac) finds in the chart, and Ctrl+G or F3 moves between matches, as in a browser.
-	chart.el.addEventListener( 'keydown', ( e ) => {
-		const mod = e.ctrlKey || e.metaKey;
-		if ( mod && e.key.toLowerCase() === 'f' ) {
-			e.preventDefault();
-			chartInput.focus();
-			chartInput.select();
-		} else if ( ( mod && e.key.toLowerCase() === 'g' ) || e.key === 'F3' ) {
-			e.preventDefault();
-			chartFind.step( e.shiftKey ? -1 : 1 );
-		}
-	} );
 
 	let chartLoad = null; // the chart: { version, title, date, columns, rows, html }
 	function loadChart() {
@@ -212,7 +183,6 @@ function init( host ) {
 			.then(
 				( c ) => {
 					chartTable.innerHTML = c.html;
-					if ( chartInput.value.trim() ) chartFind.run( chartInput.value );
 					return c;
 				},
 				( err ) => {
@@ -330,8 +300,7 @@ function init( host ) {
 			</div>` : '' }
 			<section class="cab-tray" data-tray aria-label="Printout">
 				<h2 class="cab-tray__head">${ icon( 'print' ) }Printout <span class="cab-ws__count" data-count>0</span></h2>
-				<p class="cab-tray__drop" aria-hidden="true">Drop here to add it</p>
-				<p class="cab-tray__empty" data-tray-empty>Tick a service, or drag it here.</p>
+				<p class="cab-tray__empty" data-tray-empty>Tick a service to add it.</p>
 				<ul class="cab-tray__list" data-tray-list></ul>
 				<button type="button" class="cab-tray__open" data-act="printout-open">Open printout</button>
 			</section>
@@ -624,7 +593,7 @@ function init( host ) {
 		const phone = o.lead;
 		const flag = x.elig.state === 'no' ? `<span class="cab-badge" data-tone="none">Does not fit</span>` : ''; // "Check eligibility" on every row was noise: the preview lists what to check.
 		const status = o.status.key !== 'open' ? `<span class="cab-badge" data-tone="warn">${ esc( o.status.label ) }</span>` : '';
-		return `<div draggable="true" class="cab-row${ state.open === o.id ? ' is-open' : '' }${ x.elig.state === 'no' ? ' is-dim' : '' }" data-id="${ o.id }">
+		return `<div class="cab-row${ state.open === o.id ? ' is-open' : '' }${ x.elig.state === 'no' ? ' is-dim' : '' }" data-id="${ o.id }">
 			<label class="cab-row__pick"><input type="checkbox" data-act="pick-box" data-id="${ o.id }"${ onPrintout( o.id ) ? ' checked' : '' }><span class="screen-reader-text">Add ${ esc( o.name ) } to the printout</span></label>
 			<button type="button" class="cab-row__main" data-act="open" data-id="${ o.id }">
 				${ orgLogo( o ) }
@@ -656,7 +625,6 @@ function init( host ) {
 		list.innerHTML = state.view === 'cards'
 			? [ rs.slice( 0, onTopic ), rs.slice( onTopic ) ].map( ( g, i ) => g.length ? `${ i ? divider : '' }<div class="cab-cards">${ g.map( ( x ) => orgCard( x.org, { variant: 'card', elig: answered() ? x.elig : null, actions: pickButton( x.org.id ), logo: true } ) ).join( '' ) }</div>` : '' ).join( '' )
 			: [ rs.slice( 0, onTopic ), rs.slice( onTopic ) ].map( ( g, i ) => g.length ? `${ i ? divider : '' }<div class="cab-rows" role="list">${ g.map( row ).join( '' ) }</div>` : '' ).join( '' );
-		list.querySelectorAll( '.cab-org' ).forEach( ( c ) => ( c.draggable = true ) ); // cards can go on the tray too
 	}
 
 	/** The client's answers in words, since the dropdown only shows a count. */
@@ -691,38 +659,11 @@ function init( host ) {
 		const items = state.printout.map( ( id ) => byId[ id ] ).filter( Boolean );
 		app.querySelectorAll( '[data-count]' ).forEach( ( el ) => ( el.textContent = items.length ) );
 		$( '[data-tray-empty]' ).hidden = !! items.length;
-		$( '[data-tray-list]' ).innerHTML = items.map( ( o ) => `<li data-id="${ o.id }" draggable="true">
+		$( '[data-tray-list]' ).innerHTML = items.map( ( o ) => `<li data-id="${ o.id }">
 			<button type="button" class="cab-tray__name" data-act="open" data-id="${ o.id }">${ orgLogo( o ) }<span>${ esc( o.name ) }</span></button>
 			<button type="button" class="cab-tray__x" data-act="pick" data-id="${ o.id }" aria-label="Take ${ esc( o.name ) } off the printout">${ icon( 'close' ) }</button>
 		</li>` ).join( '' );
 	}
-
-	/* ---------- Drag a service onto the tray ---------- */
-
-	const tray = $( '[data-tray]' );
-	const dragId = ( el ) => el?.closest( '.cab-row, .cab-org' ) && ( el.closest( '.cab-row' )?.dataset.id || el.closest( '.cab-org' )?.dataset.org );
-	list.addEventListener( 'dragstart', ( e ) => {
-		const id = dragId( e.target );
-		if ( ! id ) return;
-		e.dataTransfer.setData( 'application/x-cab-org', id );
-		e.dataTransfer.effectAllowed = 'copy';
-		app.classList.add( 'is-dragging' );
-	} );
-	list.addEventListener( 'dragend', () => app.classList.remove( 'is-dragging' ) );
-	tray.addEventListener( 'dragover', ( e ) => {
-		if ( ! e.dataTransfer.types.includes( 'application/x-cab-org' ) ) return;
-		e.preventDefault();
-		e.dataTransfer.dropEffect = 'copy';
-		tray.classList.add( 'is-over' );
-	} );
-	tray.addEventListener( 'dragleave', ( e ) => ! tray.contains( e.relatedTarget ) && tray.classList.remove( 'is-over' ) );
-	tray.addEventListener( 'drop', ( e ) => {
-		e.preventDefault();
-		tray.classList.remove( 'is-over' );
-		app.classList.remove( 'is-dragging' );
-		const id = +e.dataTransfer.getData( 'application/x-cab-org' );
-		if ( id && ! onPrintout( id ) ) togglePick( id );
-	} );
 
 	/**
 	 * Reads the search box. A sentence about the client ("landlord's kicking
@@ -805,10 +746,9 @@ function init( host ) {
 				<div class="cab-po__controls">
 					${ items.length ? `<ol class="cab-po__order" data-sort>${ items.map( ( o, i ) => `<li data-id="${ o.id }">
 						<div class="cab-po__row">
-							<span class="cab-po__grip" data-grip title="Drag to move">${ icon( 'grip' ) }</span>
 							<span class="cab-po__name">${ esc( o.name ) }</span>
-							<button type="button" class="cab-icon-btn" data-act="move" data-id="${ o.id }" data-dir="-1" aria-label="Move ${ esc( o.name ) } up"${ i === 0 ? ' disabled' : '' }>${ icon( 'back' ) }</button>
-							<button type="button" class="cab-icon-btn" data-act="move" data-id="${ o.id }" data-dir="1" aria-label="Move ${ esc( o.name ) } down"${ i === items.length - 1 ? ' disabled' : '' }>${ icon( 'next' ) }</button>
+							<button type="button" class="cab-icon-btn" data-act="move" data-id="${ o.id }" data-dir="-1" aria-label="Move ${ esc( o.name ) } up"${ i === 0 ? ' disabled' : '' }>${ icon( 'up' ) }</button>
+							<button type="button" class="cab-icon-btn" data-act="move" data-id="${ o.id }" data-dir="1" aria-label="Move ${ esc( o.name ) } down"${ i === items.length - 1 ? ' disabled' : '' }>${ icon( 'down' ) }</button>
 							<button type="button" class="cab-icon-btn" data-act="pick" data-id="${ o.id }" aria-label="Remove ${ esc( o.name ) }">${ icon( 'close' ) }</button>
 						</div>
 					</li>` ).join( '' ) }</ol>` : '<p>Nothing added yet. Use Add to printout on a service.</p>' }
@@ -821,7 +761,7 @@ function init( host ) {
 							<button type="button" data-act="po-view" data-v="edit" aria-pressed="${ state.poView === 'edit' }">${ icon( 'edit' ) }Edit</button>
 							<button type="button" data-act="po-view" data-v="pdf" aria-pressed="${ state.poView === 'pdf' }">${ icon( 'doc' ) }PDF pages</button>
 						</div>
-						<p class="cab-po__hint" ${ state.poView === 'edit' ? '' : 'hidden' }>Drag a service by its handle to move it. Select words to highlight, bold or underline them.</p>
+						<p class="cab-po__hint" ${ state.poView === 'edit' ? '' : 'hidden' }>Use the arrows to change the order. Select words to highlight, bold or underline them.</p>
 					</div>
 					<div class="cab-pdf${ state.poView === 'pdf' ? '' : ' is-off' }" data-po-preview${ state.poView === 'pdf' ? '' : ' aria-hidden="true"' }><iframe class="cab-pdf__frame" title="The printout PDF"${ state.poView === 'pdf' ? '' : ' tabindex="-1"' }></iframe><p class="cab-pdf__status" data-pdf-status>Making the PDF</p></div>
 					<div class="cab-mark" data-mark ${ state.poView === 'edit' ? '' : 'hidden' }>
@@ -863,16 +803,12 @@ function init( host ) {
 		</div>`;
 	}
 
-	/** Draws the page to edit: the printout as it prints, with handles and note boxes. */
+	/** Draws the page to edit: the printout as it prints, with note boxes. */
 	function renderPaper() {
 		const page = dialog.querySelector( '[data-mark-page]' );
 		if ( ! page ) return;
 		page.classList.toggle( 'is-large', state.large );
 		page.innerHTML = printoutHtml( printoutSpec( true ), { slot: noteSlot } );
-		page.querySelectorAll( 'section[data-id]' ).forEach( ( sec ) => {
-			const name = byId[ sec.dataset.id ]?.name || '';
-			sec.insertAdjacentHTML( 'afterbegin', `<span class="cab-paper__grip" data-grip title="Drag to move ${ esc( name ) }">${ icon( 'grip' ) }</span>` );
-		} );
 		const bar = dialog.querySelector( '[data-mark-bar]' );
 		if ( bar ) bar.hidden = true;
 		fitPaper();
@@ -943,68 +879,8 @@ function init( host ) {
 		renderPrintoutPdf();
 	}
 
-	/* ---------- Drag to reorder: the printout list and the tray ---------- */
-
-	function movePrintout( id, targetId, after ) {
-		if ( id === targetId ) return;
-		const list = state.printout.filter( ( x ) => x !== id );
-		const at = list.indexOf( targetId );
-		if ( at < 0 ) return;
-		list.splice( at + ( after ? 1 : 0 ), 0, id );
-		state.printout = list;
-		save();
-		renderCounts();
-		if ( dialog.open ) renderPrintout();
-	}
-
-	/** Lets the li[data-id] in `root` be dragged into a new order. `handle` limits where a drag may start. */
-	function sortable( root, handle = null, item = 'li[data-id]' ) {
-		const T = 'application/x-cab-order';
-		const clear = () => root.querySelectorAll( '.is-before, .is-after, .is-moving' ).forEach( ( li ) => li.classList.remove( 'is-before', 'is-after', 'is-moving' ) );
-		if ( handle ) {
-			// Only the grip starts a drag, so a note can still be typed and selected.
-			root.addEventListener( 'pointerdown', ( e ) => {
-				const li = e.target.closest( item );
-				if ( li ) li.draggable = !! e.target.closest( handle );
-			} );
-		}
-		root.addEventListener( 'dragstart', ( e ) => {
-			const li = e.target.closest?.( item );
-			if ( ! li || ! root.contains( li ) ) return;
-			e.stopPropagation();
-			e.dataTransfer.setData( T, li.dataset.id );
-			e.dataTransfer.effectAllowed = 'move';
-			li.classList.add( 'is-moving' );
-		} );
-		root.addEventListener( 'dragover', ( e ) => {
-			if ( ! e.dataTransfer.types.includes( T ) ) return;
-			const li = e.target.closest( item );
-			if ( ! li ) return;
-			e.preventDefault();
-			e.stopPropagation();
-			const r = li.getBoundingClientRect();
-			root.querySelectorAll( '.is-before, .is-after' ).forEach( ( x ) => x.classList.remove( 'is-before', 'is-after' ) );
-			li.classList.add( e.clientY > r.top + r.height / 2 ? 'is-after' : 'is-before' );
-		} );
-		root.addEventListener( 'drop', ( e ) => {
-			if ( ! e.dataTransfer.types.includes( T ) ) return;
-			const li = e.target.closest( item );
-			e.preventDefault();
-			e.stopPropagation();
-			const after = li?.classList.contains( 'is-after' );
-			clear();
-			if ( li ) movePrintout( +e.dataTransfer.getData( T ), +li.dataset.id, after );
-		} );
-		root.addEventListener( 'dragend', () => {
-			clear();
-			root.querySelectorAll( '[draggable]' ).forEach( ( li ) => handle && ( li.draggable = false ) );
-		} );
-	}
-
 	let noteTimer;
 
-	sortable( po.body, '[data-grip]', 'li[data-id], section[data-id]' ); // the list and the page
-	sortable( $( '[data-tray-list]' ) );
 	po.body.addEventListener( 'mouseup', () => setTimeout( showMarkBar ) );
 	po.body.addEventListener( 'keyup', ( e ) => e.shiftKey && showMarkBar() );
 	// Keep the selection when a toolbar button is pressed.
@@ -1069,7 +945,6 @@ function init( host ) {
 				return po.open();
 			case 'chart-open':
 				chart.open();
-				chartInput.focus();
 				return loadChart().catch( () => {} );
 			case 'chart-download': return downloadChart( el ).catch( () => {} );
 			case 'move': {
@@ -1079,6 +954,7 @@ function init( host ) {
 				if ( j < 0 || j >= state.printout.length ) return;
 				[ state.printout[ i ], state.printout[ j ] ] = [ state.printout[ j ], state.printout[ i ] ];
 				save();
+				renderCounts();
 				renderPrintout();
 				dialog.querySelector( `[data-act="move"][data-id="${ id }"][data-dir="${ el.dataset.dir }"]` )?.focus();
 				return;
