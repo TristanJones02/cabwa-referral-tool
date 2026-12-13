@@ -1,0 +1,2065 @@
+<title>CABWA Referral Tool Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Figtree:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* Layout: a design board. Intro, a live mock of the tool you can switch between three directions and three screens, then the decisions to make. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #142130;
+  --muted: #5a6878;
+  --line: #dbe2ea;
+  --accent: #0069a4;
+  --accent-ink: #ffffff;
+  --chip: #e6eef5;
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d141b; --surface: #16202a; --fg: #e8eef4; --muted: #9aa9b8; --line: #263443;
+    --accent: #6cb6e4; --accent-ink: #0b1620; --chip: #1e2b38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141b; --surface: #16202a; --fg: #e8eef4; --muted: #9aa9b8; --line: #263443;
+  --accent: #6cb6e4; --accent-ink: #0b1620; --chip: #1e2b38; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 1680px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.intro { display: grid; gap: 10px; max-width: 760px; }
+.intro h1 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.intro p { margin: 0; color: var(--muted); font-size: 16px; }
+.brand-notes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.swatch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.swatch i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: end; }
+.control { display: grid; gap: 6px; }
+.control > span { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.seg button {
+  font: inherit; font-weight: 600; font-size: 14px; border: 0; background: transparent; color: var(--fg);
+  padding: 8px 14px; border-radius: 8px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg button:focus-visible { outline: 3px solid #fdda25; outline-offset: 2px; }
+.mock :focus-visible { outline: 2px solid var(--m-primary); outline-offset: 2px; }
+.mock .side :focus-visible, .mock .wpa-bar :focus-visible { outline: 2px solid #fdda25; }
+.dir-blurb { margin: 0; color: var(--muted); max-width: 820px; min-height: 3em; }
+.dir-blurb strong { color: var(--fg); }
+
+/* ===================== The mock ===================== */
+.mock {
+  --m-bg: #f5f8fb; --m-surface: #ffffff; --m-ink: #10222f; --m-muted: #566676; --m-line: #dbe3eb;
+  --m-primary: #0069a4; --m-primary-deep: #004c76; --m-on-primary: #ffffff; --m-yellow: #fdda25;
+  --m-tint: #e7f1f8; --m-radius: 12px; --m-head: "Plus Jakarta Sans", system-ui, sans-serif;
+  --m-body: "Atkinson Hyperlegible", system-ui, sans-serif; --m-size: 15px;
+  --ok-bg: #e3f4ea; --ok-fg: #17663a; --warn-bg: #fff2cc; --warn-fg: #7a5200; --none-bg: #edf0f3; --none-fg: #4a5662;
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--m-bg);
+  color: var(--m-ink); font-family: var(--m-body); font-size: var(--m-size); line-height: 1.5;
+  box-shadow: 0 20px 50px -30px rgba(10, 30, 50, 0.45);
+  /* A real screen: fixed device size, scaled to fit the board by script */
+  width: var(--dev-w, 1920px); height: var(--dev-h, 1080px); transform-origin: 0 0;
+  display: flex; flex-direction: column; container: mock / inline-size;
+}
+.stage { position: relative; width: 100%; min-width: 0; overflow: hidden; }
+.stage.actual { overflow-x: auto; }
+.stage-cap { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.mock[data-dir="b"] { --m-head: "Figtree", system-ui, sans-serif; --m-body: "Figtree", system-ui, sans-serif; --m-radius: 8px; --m-size: 14px; --m-bg: #eef2f6; }
+.mock[data-dir="c"] { --m-head: "Poppins", system-ui, sans-serif; --m-radius: 22px; --m-size: 16px; --m-bg: #ffffff; --m-tint: #eef5fb; }
+.mock[data-dir="d"] { --m-head: "Poppins", system-ui, sans-serif; --m-radius: 16px; --m-size: 15px; --m-bg: #f1f5f9; --m-tint: #e8f1f8; }
+
+.browser { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #e4e9ef; border-bottom: 1px solid #d3dae2; }
+.browser .dots { display: flex; gap: 6px; }
+.browser .dots i { width: 11px; height: 11px; border-radius: 50%; background: #c2cad3; display: block; }
+.browser .url { flex: 1; min-width: 0; background: #fff; border-radius: 7px; padding: 4px 12px; font: 12px/1.6 var(--font-ui); color: #4c5966; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.app { display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); flex: 1; min-height: 0; }
+.mock:is([data-dir="b"], [data-dir="d"]) .app { grid-template-columns: 232px minmax(0, 1fr); }
+.main { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+
+.mock h1, .mock h2, .mock h3 { font-family: var(--m-head); color: var(--m-ink); }
+.mock a { color: var(--m-primary); text-decoration: underline; text-underline-offset: 2px; }
+.mock button { font: inherit; cursor: pointer; }
+
+/* Brand mark (a stand-in, not their logo file) */
+.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--m-head); font-weight: 700; color: inherit; text-decoration: none !important; }
+.mark .disc { width: 34px; height: 34px; border-radius: 50%; background: var(--m-primary); position: relative; flex: none; }
+.mark .disc::before { content: ""; position: absolute; left: 10px; top: 7px; width: 3px; height: 11px; background: var(--m-yellow); border-radius: 2px; }
+.mark .disc::after { content: "cab"; position: absolute; left: 9px; top: 15px; font: 700 10px/1 var(--m-head); color: var(--m-yellow); }
+.mark small { display: block; font-weight: 500; font-size: 12px; opacity: 0.75; font-family: var(--m-body); }
+.mark span { line-height: 1.15; font-size: 15px; }
+
+/* Top bar (A, C) */
+.top { display: flex; align-items: center; gap: 18px; padding: 12px 24px; background: var(--m-surface); border-bottom: 1px solid var(--m-line); }
+.top nav { display: flex; gap: 4px; margin-left: 12px; }
+.top nav a { text-decoration: none; color: var(--m-muted); font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 8px; }
+.top nav a.on { color: var(--m-ink); background: var(--m-tint); }
+.top .spacer { flex: 1; }
+.handout-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--m-line); background: var(--m-surface); color: var(--m-ink); border-radius: 99px; padding: 6px 8px 6px 14px; font-weight: 700; font-size: 14px; }
+.handout-pill b { min-width: 24px; height: 24px; border-radius: 99px; background: var(--m-yellow); color: #1a1a1a; display: inline-grid; place-items: center; font-size: 13px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--m-primary-deep); color: #fff; display: grid; place-items: center; font: 700 13px var(--m-head); flex: none; }
+.mock:is([data-dir="b"], [data-dir="d"]) .top { display: none; }
+.mock[data-dir="c"] .top { background: var(--m-primary); border-bottom: 0; color: #fff; }
+.mock[data-dir="c"] .top nav a { color: rgba(255,255,255,0.82); }
+.mock[data-dir="c"] .top nav a.on { color: var(--m-primary-deep); background: var(--m-yellow); }
+.mock[data-dir="c"] .mark .disc { background: #fff; }
+.mock[data-dir="c"] .mark .disc::after { color: var(--m-primary); }
+.mock[data-dir="c"] .mark .disc::before { background: var(--m-primary); }
+.mock[data-dir="c"] .handout-pill { border-color: transparent; }
+
+/* Sidebar (B) */
+.side { display: none; min-height: 0; background: #0b2a3f; color: #dce8f1; padding: 18px 12px; flex-direction: column; gap: 4px; }
+.mock:is([data-dir="b"], [data-dir="d"]) .side { display: flex; }
+.side .mark { color: #fff; padding: 0 8px 18px; }
+.side a { color: #c6d6e3; text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 10px; border-radius: 7px; display: flex; align-items: center; gap: 10px; }
+.side a svg { width: 18px; height: 18px; flex: none; }
+.side a.on { background: rgba(255,255,255,0.1); color: #fff; }
+.side a .n { margin-left: auto; background: var(--m-yellow); color: #1a1a1a; border-radius: 99px; padding: 0 8px; font-size: 12px; font-weight: 700; }
+.side a .n.soft { background: rgba(255,255,255,0.14); color: #fff; }
+.side .sep { height: 1px; background: rgba(255,255,255,0.1); margin: 10px 6px; }
+.side .who { margin-top: 12px;display: flex; gap: 10px; align-items: center; padding: 10px 8px 0; font-size: 13px; color: #9fb4c5; }
+.side .who b { color: #fff; display: block; font-size: 14px; }
+
+/* Screens */
+.screen { display: none; padding: 28px; gap: 22px; min-width: 0; }
+.mock[data-screen="finder"] .s-finder,
+.mock[data-screen="service"] .s-service,
+.mock[data-screen="handout"] .s-handout { display: grid; }
+.mock:is([data-dir="b"], [data-dir="d"]) .screen { padding: 22px 26px; gap: 18px; }
+
+/* Finder: hero + search */
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 800; max-width: 22ch; }
+.hero p { margin: 0; color: var(--m-muted); }
+.mock[data-dir="b"] .hero h1 { font-size: 20px; max-width: none; font-weight: 700; }
+.mock[data-dir="b"] .hero p { display: none; }
+.mock[data-dir="c"] .hero { background: var(--m-primary); color: #fff; margin: -28px -28px 0; padding: 30px 28px 34px; position: relative; overflow: hidden; }
+.mock[data-dir="c"] .hero::after { content: ""; position: absolute; right: -70px; top: -90px; width: 280px; height: 280px; border-radius: 50%; border: 3px solid var(--m-yellow); opacity: 0.85; pointer-events: none; }
+.mock[data-dir="c"] .hero::before { content: ""; position: absolute; right: 60px; bottom: -120px; width: 200px; height: 200px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); pointer-events: none; }
+.mock[data-dir="c"] .hero h1 { color: #fff; font-weight: 600; font-size: 32px; }
+.mock[data-dir="c"] .hero p { color: rgba(255,255,255,0.85); }
+
+.search { display: flex; align-items: center; gap: 12px; background: var(--m-surface); border: 2px solid var(--m-primary); border-radius: var(--m-radius); padding: 0 8px 0 16px; max-width: 760px; position: relative; z-index: 1; }
+.search svg { width: 20px; height: 20px; color: var(--m-muted); flex: none; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 17px; padding: 14px 0; color: var(--m-ink); background: transparent; }
+.search kbd { font: 600 12px var(--font-ui); border: 1px solid var(--m-line); border-radius: 6px; padding: 2px 7px; color: var(--m-muted); }
+.search .go { border: 0; background: var(--m-primary); color: #fff; font-weight: 700; border-radius: calc(var(--m-radius) - 4px); padding: 10px 18px; }
+.mock[data-dir="b"] .search { border-width: 1px; border-color: var(--m-line); max-width: none; }
+.mock[data-dir="b"] .search input { font-size: 15px; padding: 10px 0; }
+.mock[data-dir="c"] .search { border-color: transparent; }
+.mock[data-dir="c"] .search .go { background: var(--m-yellow); color: #1a1a1a; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--m-line); background: var(--m-surface); color: var(--m-ink); border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 700; }
+.chip .k { color: var(--m-muted); font-weight: 400; }
+.chip.add { border-style: dashed; color: var(--m-primary); background: transparent; }
+.mock[data-dir="c"] .chip.add { color: #fff; border-color: rgba(255,255,255,0.6); }
+
+/* Needs tiles */
+.needs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.need { display: flex; align-items: center; gap: 10px; background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); padding: 10px 12px; font-weight: 700; font-size: 14px; color: var(--m-ink); text-align: left; }
+.need svg { width: 20px; height: 20px; color: var(--m-primary); flex: none; }
+.need .c { margin-left: auto; color: var(--m-muted); font-weight: 400; font-size: 12px; font-variant-numeric: tabular-nums; }
+.need[aria-pressed="true"] { border-color: var(--m-primary); background: var(--m-tint); }
+.mock[data-dir="b"] .needs { display: none; }
+.mock[data-dir="c"] .needs { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.mock[data-dir="c"] .need { flex-direction: column; align-items: flex-start; padding: 16px; background: var(--m-tint); border-color: transparent; font-size: 15px; }
+.mock[data-dir="c"] .need svg { width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: #fff; }
+.mock[data-dir="c"] .need .c { margin-left: 0; }
+.mock[data-dir="c"] .need[aria-pressed="true"] { background: var(--m-yellow); }
+
+/* Results */
+.res-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.res-head h2 { font-size: 18px; font-weight: 700; }
+.res-head span { color: var(--m-muted); font-size: 14px; }
+.res-head .sort { margin-left: auto; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+.card { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+.card h3 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.card h3 a { color: var(--m-ink); text-decoration: none; }
+.card .org { margin: 2px 0 0; color: var(--m-muted); font-size: 13px; }
+.card .sum { margin: 0; font-size: 14px; color: #33414e; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 13px; }
+.facts div { display: flex; gap: 6px; }
+.facts dt { color: var(--m-muted); }
+.facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--m-line); }
+.badge { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.badge.none { background: var(--none-bg); color: var(--none-fg); }
+.add-h { border: 1.5px solid var(--m-primary); color: var(--m-primary); background: transparent; border-radius: calc(var(--m-radius) - 4px); padding: 5px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.add-h[aria-pressed="true"] { background: var(--m-yellow); border-color: var(--m-yellow); color: #1a1a1a; }
+.add-h[aria-pressed="true"]::before { content: "\2713  "; }
+
+.mock[data-dir="b"] .layout { grid-template-columns: minmax(0, 1fr); }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .results { grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--m-line); border-radius: var(--m-radius); background: var(--m-surface); overflow: hidden; }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .card { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: center; border: 0; border-radius: 0; border-bottom: 1px solid var(--m-line); padding: 12px 16px; gap: 6px 18px; }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .card:last-child { border-bottom: 0; }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .card .sum { display: none; }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .card h3 { font-size: 15px; }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .card-foot { border: 0; padding: 0; justify-content: flex-end; flex-wrap: nowrap; }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .facts { flex-direction: column; gap: 2px; }
+.mock[data-dir="b"] .callout { display: none; }
+.mock[data-dir="c"] .card { border-width: 2px; padding: 20px; }
+
+.callout { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); padding: 18px; display: grid; gap: 10px; }
+.callout .lbl { font-size: 12px; font-weight: 700; color: var(--m-primary); text-transform: uppercase; letter-spacing: 0.06em; }
+.callout h3 { font-size: 17px; }
+.callout ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }
+.mock[data-dir="c"] .callout { background: var(--m-tint); border: 0; }
+
+/* Service detail */
+.crumbs { font-size: 13px; color: var(--m-muted); }
+.svc-head { display: grid; gap: 10px; }
+.svc-head h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }
+.mock[data-dir="c"] .svc-head h1 { font-weight: 600; }
+.mock[data-dir="b"] .svc-head h1 { font-size: 22px; }
+.svc-head .org { color: var(--m-muted); margin: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1.5px solid var(--m-line); background: var(--m-surface); color: var(--m-ink); border-radius: calc(var(--m-radius) - 4px); padding: 8px 14px; font-weight: 700; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+.btn svg { width: 16px; height: 16px; }
+.btn.primary { background: var(--m-primary); border-color: var(--m-primary); color: #fff; }
+.btn.primary[aria-pressed="true"] { background: var(--m-surface); border-color: var(--m-line); color: var(--m-ink); }
+.svc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.svc-main { display: grid; gap: 22px; }
+.svc-main section { display: grid; gap: 8px; }
+.svc-main h2 { font-size: 17px; font-weight: 700; }
+.svc-main p { margin: 0; max-width: 62ch; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.checks li::before { content: ""; width: 18px; height: 18px; border: 2px solid var(--m-primary); border-radius: 5px; flex: none; margin-top: 2px; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.steps li { counter-increment: s; display: flex; gap: 12px; }
+.steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--m-tint); color: var(--m-primary-deep); font: 700 13px/26px var(--m-head); text-align: center; flex: none; }
+.contact { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); padding: 18px; display: grid; gap: 14px; }
+.mock[data-dir="c"] .contact { background: var(--m-tint); border: 0; }
+.contact .big { font: 800 26px/1.1 var(--m-head); color: var(--m-ink); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.contact .lbl { font-size: 12px; color: var(--m-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.contact dl { margin: 0; display: grid; gap: 10px; font-size: 14px; }
+.contact dt { color: var(--m-muted); font-size: 12px; }
+.contact dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.verify { font-size: 13px; color: var(--m-muted); border-top: 1px solid var(--m-line); padding-top: 12px; display: grid; gap: 6px; }
+
+/* Handout */
+.ho-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; justify-content: space-between; }
+.ho-bar h1 { font-size: 24px; font-weight: 800; }
+.mock[data-dir="c"] .ho-bar h1 { font-weight: 600; }
+.ho-bar label { display: grid; gap: 4px; font-size: 13px; color: var(--m-muted); font-weight: 700; }
+.ho-bar input { font: inherit; border: 1.5px solid var(--m-line); border-radius: 8px; padding: 8px 10px; width: 220px; max-width: 100%; color: var(--m-ink); background: var(--m-surface); }
+.ho-note { margin: 0; font-size: 13px; color: var(--m-muted); }
+.paper-wrap { background: #d9dee4; border-radius: var(--m-radius); padding: 28px 16px; display: grid; place-items: center; overflow-x: auto; }
+.paper { width: 100%; max-width: 620px; aspect-ratio: 210 / 297; background: #fff; color: #111; box-shadow: 0 8px 30px -10px rgba(0,0,0,0.35); padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-size: 12.5px; line-height: 1.45; }
+.paper header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; border-bottom: 2px solid #0069a4; }
+.paper header .mark { color: #111; }
+.paper header .mark .disc { background: #0069a4; }
+.paper header .mark .disc::after { color: #fdda25; }
+.paper header .mark .disc::before { background: #fdda25; }
+.paper .meta { text-align: right; font-size: 11px; color: #444; }
+.paper h2 { font: 700 19px/1.25 "Plus Jakarta Sans", system-ui, sans-serif; color: #111; margin: 0; }
+.paper .ho-intro { margin: 0; color: #333; }
+.paper .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid #ccd3da; }
+.paper .item h3 { font: 700 14px/1.3 "Plus Jakarta Sans", system-ui, sans-serif; color: #111; margin: 0; }
+.paper .item .ph { font: 800 17px/1.2 "Plus Jakarta Sans", system-ui, sans-serif; text-align: right; font-variant-numeric: tabular-nums; }
+.paper .item .ph small { display: block; font: 400 10.5px "Atkinson Hyperlegible", sans-serif; color: #555; }
+.paper .item p { margin: 0; grid-column: 1 / -1; color: #333; }
+.paper .item p b { color: #111; }
+.paper .notes { border: 1px solid #ccd3da; border-radius: 6px; padding: 10px 12px; flex: 1; min-height: 70px; color: #777; }
+.paper footer { font-size: 10.5px; color: #555; display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #ccd3da; padding-top: 10px; }
+.paper .empty { color: #666; padding: 30px 0; text-align: center; }
+
+/* Decisions */
+.decisions { display: grid; gap: 14px; }
+.decisions > h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.dcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.dcard h3 { font-size: 16px; font-weight: 700; }
+.dcard p { margin: 0; color: var(--muted); font-size: 14px; }
+.opts { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.opts li { display: flex; gap: 8px; align-items: baseline; }
+.opts li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--muted); flex: none; transform: translateY(-1px); }
+.opts li.rec::before { background: var(--accent); border-color: var(--accent); }
+.opts li.rec b::after { content: " Recommended"; font-size: 11px; font-weight: 700; color: var(--accent); margin-left: 6px; letter-spacing: 0.02em; }
+
+/* D: Workspace shell + Community warmth */
+.viewtog { display: none; gap: 2px; padding: 3px; border: 1px solid var(--m-line); border-radius: 10px; background: var(--m-surface); }
+.viewtog button { border: 0; background: transparent; color: var(--m-muted); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 7px; }
+.viewtog button[aria-pressed="true"] { background: var(--m-tint); color: var(--m-ink); }
+.mock[data-dir="d"] .viewtog { display: inline-flex; }
+.mock[data-dir="d"] .res-head .sort { margin-left: 0; }
+.mock[data-dir="d"] .res-head .viewtog { margin-left: auto; }
+/* D is deliberately quiet: one blue, yellow only for the handout, no decoration. */
+.mock[data-dir="d"] { --m-bg: #f7f9fb; }
+.mock[data-dir="d"] .side a { border-radius: 10px; }
+/* The logo's circles, kept as quiet line work: one in the sidebar, two behind the search */
+.mock[data-dir="d"] .side { position: relative; overflow: clip; }
+.mock[data-dir="d"] .side > * { position: relative; z-index: 1; }
+.mock[data-dir="d"] .side::before { content: ""; position: absolute; left: -120px; bottom: 70px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid var(--m-yellow); opacity: 0.4; pointer-events: none; }
+.mock[data-dir="d"] .side::after { content: ""; position: absolute; right: -130px; top: 150px; width: 200px; height: 200px; border-radius: 50%; border: 2px solid var(--m-yellow); opacity: 0.4; pointer-events: none; }
+.mock[data-dir="d"] .side > * { position: relative; z-index: 1; }
+.mock[data-dir="d"] .s-finder { position: relative; overflow: clip; }
+.mock[data-dir="d"] .s-finder::before, .mock[data-dir="d"] .s-finder::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.mock[data-dir="d"] .s-finder::before { right: -90px; top: -200px; width: 300px; height: 300px; border: 2px solid var(--m-primary); opacity: 0.14; }
+.mock[data-dir="d"] .s-finder::after { right: 120px; top: -80px; width: 130px; height: 130px; border: 2px solid var(--m-yellow); opacity: 0.8; }
+.mock[data-dir="d"] .s-finder > * { position: relative; z-index: 1; }
+.mock[data-dir="d"] .s-finder .sheet { position: sticky; }
+.mock[data-dir="d"] .side a .n.soft { display: none; }
+.mock[data-dir="d"] .side .sep, .mock[data-dir="d"] .side .sep + a { display: none; }
+.mock[data-dir="d"] .hero { gap: 12px; }
+.mock[data-dir="d"] .hero h1 { font-weight: 600; font-size: 22px; max-width: none; }
+.mock[data-dir="d"] .hero p { display: none; }
+.mock[data-dir="d"] .search { max-width: none; border-width: 1.5px; }
+.mock[data-dir="d"] .search input { font-size: 16px; padding: 12px 0; }
+.mock[data-dir="d"] .search kbd, .mock[data-dir="d"] .search .go { display: none; }
+.mock[data-dir="d"] .chips { display: none; }
+.mock[data-dir="d"] .needs { display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: -10px -6px -4px; padding: 4px 6px; }
+.mock[data-dir="d"] .needs::-webkit-scrollbar { display: none; }
+.mock[data-dir="d"] .need { border-radius: 99px; padding: 6px 12px; font-size: 14px; font-weight: 600; background: transparent; border-color: transparent; color: var(--m-muted); white-space: nowrap; flex: none; }
+.mock[data-dir="d"] .need:hover { color: var(--m-ink); background: var(--m-tint); }
+.mock[data-dir="d"] .need svg, .mock[data-dir="d"] .need .c { display: none; }
+.mock[data-dir="d"] .need[aria-pressed="true"] { background: var(--m-tint); border-color: transparent; color: var(--m-primary-deep); }
+.mock[data-dir="d"] .res-head h2 { font-size: 16px; }
+.mock[data-dir="d"] .res-head > span:not(.viewtog, .ctl-hint) { display: none; }
+.res-head .ctl-hint { font-size: 12px; color: var(--m-muted); margin-left: auto; }
+.mock[data-dir="d"] .res-head .ctl-hint + .viewtog { margin-left: 0; }
+.mock[data-dir="d"] .layout { grid-template-columns: minmax(0, 1fr); }
+.mock[data-dir="d"] .callout { display: none; }
+.mock[data-dir="d"] .res-path { display: inline-flex; }
+.mock[data-dir="d"] .facts > div:nth-child(3) { display: none; }
+.mock[data-dir="d"] .badge.ok { display: none; }
+.mock[data-dir="d"] .card-foot { justify-content: flex-end; }
+.mock[data-dir="d"] .svc-head h1 { font-weight: 600; font-size: 26px; }
+.mock[data-dir="d"] .ho-bar h1 { font-weight: 600; }
+.mock[data-dir="d"] .contact .big { color: var(--m-primary-deep); }
+.pathway-link { display: none; margin: 0; font-size: 14px; color: var(--m-muted); }
+.res-path { display: none; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: none !important; color: var(--m-primary); background: var(--m-tint); border-radius: 99px; padding: 4px 12px 4px 10px; }
+.res-path svg { width: 15px; height: 15px; }
+.res-path:hover { text-decoration: underline !important; }
+.mock[data-dir="d"] .res-head { align-items: center; }
+
+/* Printout tray in the sidebar: a drop target, like an in-tray */
+.tray { margin-top: auto;border: 1.5px dashed rgba(255,255,255,0.28); border-radius: 14px; padding: 12px; background: #0b2a3f; display: grid; gap: 10px; transition: border-color 0.15s, background-color 0.15s; }
+.mock.is-dragging .tray { border-color: var(--m-yellow); background: #18333a; }
+.mock.is-dragging .tray.over { border-style: solid; background: #2c4234; }
+.tray-drop { display: none; margin: 0; font-size: 13px; font-weight: 700; color: var(--m-yellow); }
+.mock.is-dragging .tray-drop { display: block; }
+.mock.is-dragging .tray-empty { display: none; }
+.mock.is-dragging .card { cursor: grabbing; }
+.drag-chip {
+  position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; max-width: 260px;
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px;
+  background: #10222f; color: #fff; font: 600 13px/1.3 var(--font-ui);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5); transition: opacity 0.18s;
+}
+.drag-chip svg { width: 15px; height: 15px; flex: none; color: #fdda25; }
+.drag-chip.landing { transition: opacity 0.2s, transform 0.2s; }
+.mock .card.dragging { opacity: 0.45; }
+.tray-head { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; font-size: 14px; }
+.tray-head svg { width: 18px; height: 18px; }
+.tray-head .n { margin-left: auto; background: var(--m-yellow); color: #1a1a1a; border-radius: 99px; padding: 0 8px; font-size: 12px; font-weight: 700; }
+.tray-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tray-list li { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.07); border-radius: 8px; padding: 6px 4px 6px 10px; font-size: 13px; color: #e6eef5; line-height: 1.3; }
+.tray-list li span { flex: 1; min-width: 0; }
+.tray-list button { border: 0; background: transparent; color: #9fb4c5; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; flex: none; }
+.tray-list button:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.tray-list button svg { width: 14px; height: 14px; }
+.tray-empty { margin: 0; font-size: 13px; color: #9fb4c5; }
+.tray-open { border: 0; border-radius: 9px; background: var(--m-yellow); color: #1a1a1a; font-weight: 700; font-size: 14px; padding: 8px 12px; }
+.tray-open:disabled { background: rgba(255,255,255,0.1); color: #7f95a8; cursor: default; }
+.side .who { background: #0b2a3f; padding-bottom: 4px; }
+
+/* Row marker: a small printer dot with a real tooltip */
+.mock .card { position: relative; }
+.mock .card[data-id] { -webkit-user-select: none; user-select: none; touch-action: pan-y; }
+.mock .card.dragging { opacity: 0.5; }
+.mock[data-dir="b"] .card { padding-right: 46px; }
+/* D list: one fixed grid so every column lines up, headings once, status as icons */
+.list-head { display: none; }
+.mock[data-dir="d"][data-view="list"] .list-head, .mock[data-dir="d"][data-view="list"] .card { grid-template-columns: minmax(0, 1fr) 150px 160px 60px; gap: 0 20px; }
+.mock[data-dir="d"][data-view="list"] .list-head { display: grid; padding: 9px 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--m-muted); background: var(--m-bg); border-bottom: 1px solid var(--m-line); }
+.mock[data-dir="d"][data-view="list"] .card { padding: 13px 16px; min-height: 66px; }
+.mock[data-dir="d"][data-view="list"] .facts { display: contents; }
+.mock[data-dir="d"][data-view="list"] .facts dt { display: none; }
+.mock[data-dir="d"][data-view="list"] .facts dd { font-weight: 600; font-size: 14px; white-space: normal; }
+.mock[data-dir="d"][data-view="list"] .facts > div:first-child dd { white-space: nowrap; }
+.mock[data-dir="d"][data-view="list"] .facts > div:nth-child(2) dd { font-weight: 400; color: var(--m-muted); }
+.mock[data-dir="d"][data-view="list"] .card-foot { gap: 6px; justify-content: flex-end; }
+.mock[data-dir="d"][data-view="list"] .card-foot .badge { display: none; }
+.stat { display: none; width: 24px; height: 24px; border-radius: 50%; place-items: center; position: relative; flex: none; }
+.stat svg { width: 14px; height: 14px; }
+.stat.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.stat.none { background: var(--none-bg); color: var(--none-fg); }
+.mock[data-dir="d"][data-view="list"] .stat:is(.warn, .none) { display: grid; }
+.has-tip .tip { position: absolute; right: 0; bottom: calc(100% + 8px); background: #10222f; color: #fff; font: 600 12px/1 var(--font-ui); padding: 7px 9px; border-radius: 7px; white-space: nowrap; opacity: 0; transform: translateY(2px); pointer-events: none; transition: opacity 0.12s, transform 0.12s; z-index: 5; }
+.has-tip .tip::after { content: ""; position: absolute; right: 8px; top: 100%; border: 5px solid transparent; border-top-color: #10222f; }
+.has-tip:hover .tip, .has-tip:focus-visible .tip { opacity: 1; transform: none; }
+.mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .facts dd { white-space: nowrap; }
+
+
+/* ===================== WordPress admin, branded ===================== */
+.wpa { display: none; flex: 1; min-height: 0; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 13px; color: #1d2b36; }
+.mock[data-screen="login"] .app, .mock[data-screen^="admin"] .app { display: none; }
+.mock[data-screen="login"] .wpa-login { display: grid; }
+.mock[data-screen="admin-list"] .wpa-list { display: flex; flex-direction: column; }
+.mock[data-screen="admin-edit"] .wpa-edit { display: flex; flex-direction: column; }
+.wpa h1, .wpa h2 { font-family: "Poppins", system-ui, sans-serif; color: #10222f; }
+.wpa .disc { width: 26px; height: 26px; border-radius: 50%; background: #0069a4; position: relative; flex: none; display: inline-block; }
+.wpa .disc::before { content: ""; position: absolute; left: 8px; top: 5px; width: 2px; height: 8px; background: #fdda25; border-radius: 2px; }
+.wpa .disc::after { content: "cab"; position: absolute; left: 7px; top: 11px; font: 700 8px/1 "Poppins", sans-serif; color: #fdda25; }
+.wpa-btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 7px 14px; border: 1px solid #0069a4; color: #0069a4; background: #fff; cursor: pointer; white-space: nowrap; }
+.wpa-btn.primary { background: #0069a4; color: #fff; }
+.wpa input, .wpa select, .wpa textarea { font: inherit; color: #1d2b36; border: 1px solid #c7d2dc; border-radius: 8px; padding: 7px 10px; background: #fff; }
+.wpa select { padding-right: 28px; }
+
+/* Sign in */
+.wpa-login { place-items: center; background: #0b2a3f; position: relative; overflow: hidden; }
+.wpa-login::before, .wpa-login::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.wpa-login::before { width: 760px; height: 760px; right: -220px; top: -300px; border: 2px solid rgba(255,255,255,0.08); }
+.wpa-login::after { width: 420px; height: 420px; left: -120px; bottom: -160px; border: 3px solid rgba(253,218,37,0.55); }
+.login-card { position: relative; z-index: 1; width: 420px; background: #fff; border-radius: 18px; padding: 40px 40px 32px; display: grid; gap: 18px; }
+.login-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.login-brand .disc { width: 48px; height: 48px; }
+.login-brand .disc::before { left: 14px; top: 9px; width: 3px; height: 14px; }
+.login-brand .disc::after { left: 12px; top: 20px; font-size: 14px; }
+.login-brand b { display: block; font: 600 20px/1.2 "Poppins", sans-serif; color: #10222f; }
+.login-brand span { color: #566676; font-size: 14px; }
+.login-card label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.login-card input[type="text"], .login-card input[type="password"] { font-size: 16px; padding: 11px 12px; }
+.login-row { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.login-row label { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.login-card .wpa-btn.primary { padding: 12px; font-size: 15px; width: 100%; }
+.login-card, .wpa { color-scheme: light; }
+.login-h { font: 600 22px/1.2 "Poppins", sans-serif; color: #10222f; margin: 0; }
+.login-sub { margin: 4px 0 0; color: #566676; font-size: 14px; }
+.ms-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 12px 16px; border: 1px solid #8c8c8c; border-radius: 8px; background: #fff; color: #2f2f2f; font: 600 15px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.ms-btn:hover { background: #f3f3f3; }
+.ms-btn svg { width: 20px; height: 20px; flex: none; }
+.login-chk { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; }
+.login-chk input { width: 18px; height: 18px; margin-top: 2px; accent-color: #0069a4; flex: none; }
+.login-chk span { display: grid; gap: 2px; }
+.login-chk small { color: #566676; font-size: 13px; line-height: 1.4; }
+.login-admin { border-top: 1px solid #dbe3eb; padding-top: 14px; }
+.login-admin summary { cursor: pointer; color: #566676; font-size: 13px; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.login-admin summary::-webkit-details-marker { display: none; }
+.login-admin summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.login-admin[open] summary::before { transform: rotate(45deg); }
+.login-admin-body { display: grid; gap: 12px; margin-top: 12px; }
+.login-admin-body p { margin: 0; font-size: 13px; color: #566676; }
+.login-admin-body .wpa-btn { width: 100%; padding: 10px; }
+.login-foot { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.65); font-size: 13px; z-index: 1; }
+.login-foot a { color: #fff; }
+
+/* Admin shell */
+.wpa-bar { height: 34px; flex: none; background: #082133; color: #dce8f1; display: flex; align-items: center; gap: 18px; padding: 0 12px; font-size: 13px; }
+.wpa-bar .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
+.wpa-bar .disc { width: 20px; height: 20px; }
+.wpa-bar .disc::before { left: 6px; top: 4px; height: 6px; }
+.wpa-bar .disc::after { left: 5px; top: 9px; font-size: 6px; }
+.wpa-bar .sp { flex: 1; }
+.wpa-bar .me { display: flex; align-items: center; gap: 8px; }
+.wpa-bar .me i { width: 22px; height: 22px; border-radius: 50%; background: #0069a4; color: #fff; font: 700 10px/22px "Poppins", sans-serif; text-align: center; font-style: normal; }
+.wpa-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.wpa-menu { background: #0b2a3f; padding: 10px 0; display: flex; flex-direction: column; gap: 1px; overflow: clip; position: relative; }
+.wpa-menu::after { content: ""; position: absolute; left: -90px; bottom: -110px; width: 240px; height: 240px; border-radius: 50%; border: 2px solid rgba(253,218,37,0.4); pointer-events: none; }
+.wpa-menu a { color: #c6d6e3; text-decoration: none; padding: 9px 16px; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; }
+.wpa-menu a svg { width: 18px; height: 18px; flex: none; opacity: 0.85; }
+.wpa-menu a.cur { background: #0069a4; color: #fff; font-weight: 600; }
+.wpa-menu a .n { margin-left: auto; background: #fdda25; color: #1a1a1a; border-radius: 99px; padding: 0 7px; font-size: 11px; font-weight: 700; }
+.wpa-menu .sub { background: #08202f; padding: 6px 0; }
+.wpa-menu .sub a { padding: 6px 16px 6px 44px; font-size: 13px; color: #a9bccb; }
+.wpa-menu .sub a.cur { background: transparent; color: #fff; font-weight: 600; }
+.wpa-menu .gap { height: 12px; }
+.wpa-main { background: #f1f5f9; padding: 26px 32px; overflow-y: auto; display: grid; gap: 16px; align-content: start; }
+.wpa-title { display: flex; align-items: center; gap: 14px; }
+.wpa-title h1 { font-size: 26px; font-weight: 600; margin: 0; }
+.subsub { display: flex; gap: 6px; font-size: 13px; color: #566676; }
+.subsub a { color: #0069a4; text-decoration: none; }
+.subsub b { color: #10222f; }
+.wpa-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wpa-filters .sp { flex: 1; }
+.wpa-table { background: #fff; border: 1px solid #dbe3eb; border-radius: 12px; overflow: hidden; }
+.wpa-table table { width: 100%; border-collapse: collapse; font-size: 14px; color: #1d2b36; font-family: inherit; }
+.wpa-table th { text-align: left; font-weight: 600; font-size: 12px; color: #566676; text-transform: uppercase; letter-spacing: 0.04em; padding: 11px 14px; background: #f7f9fb; border-bottom: 1px solid #dbe3eb; }
+.wpa-table td { padding: 12px 14px; border-bottom: 1px solid #e8edf2; vertical-align: top; }
+.wpa-table tr:last-child td { border-bottom: 0; }
+.wpa-table td:first-child, .wpa-table th:first-child { width: 36px; padding-right: 0; }
+.wpa-table .t a { font-weight: 600; color: #0069a4; text-decoration: none; font-size: 15px; }
+.wpa-table .acts { font-size: 12px; color: #566676; margin-top: 4px; }
+.wpa-table .acts a { color: #0069a4; text-decoration: none; }
+.wpa-table .acts .del { color: #b32d2e; }
+.wpa-table .muted { color: #566676; }
+.vs { font-weight: 600; white-space: nowrap; }
+.vs.ok { color: #17663a; } .vs.warn { color: #7a5200; } .vs.none { color: #566676; }
+.vs::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 7px; vertical-align: 1px; }
+
+/* Block editor, branded */
+.wpe-top { height: 60px; flex: none; background: #fff; border-bottom: 1px solid #e0e6ec; display: flex; align-items: center; gap: 8px; padding-right: 14px; }
+.wpe-logo { width: 60px; height: 60px; background: #0b2a3f; display: grid; place-items: center; flex: none; }
+.wpe-logo .disc { width: 32px; height: 32px; }
+.wpe-logo .disc::before { left: 10px; top: 6px; height: 10px; }
+.wpe-logo .disc::after { left: 8px; top: 14px; font-size: 10px; }
+.wpe-icon { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; color: #1d2b36; }
+.wpe-icon svg { width: 20px; height: 20px; }
+.wpe-icon.blue { background: #0069a4; color: #fff; }
+.wpe-doc { flex: 1; display: flex; justify-content: center; }
+.wpe-doc span { background: #f1f5f9; border-radius: 8px; padding: 7px 18px; color: #10222f; font-weight: 500; min-width: 360px; text-align: center; }
+.wpe-doc span em { font-style: normal; color: #566676; }
+.wpe-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.wpe-canvas { overflow-y: auto; background: #f1f5f9; display: grid; align-content: start; }
+.wpe-page { background: #fff; padding: 56px 0 40px; display: grid; justify-items: center; }
+.wpe-page > * { width: 100%; max-width: 680px; }
+.wpe-page h1 { font-size: 36px; font-weight: 600; margin: 0 0 18px; }
+.wpe-page p { margin: 0; font-family: "Atkinson Hyperlegible", sans-serif; font-size: 17px; line-height: 1.6; color: #10222f; }
+.wpe-box { margin: 20px 28px 32px; background: #fff; border: 1px solid #dbe3eb; border-radius: 12px; }
+.wpe-box h2 { margin: 0; padding: 14px 20px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #e8edf2; display: flex; justify-content: space-between; }
+.wpe-box h2 span { font: 400 13px -apple-system, system-ui, sans-serif; color: #566676; }
+.wpe-fields { padding: 18px 20px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
+.wpe-fields label { display: grid; gap: 5px; font-weight: 600; font-size: 13px; min-width: 0; }
+.wpe-fields label.w2 { grid-column: span 2; }
+.wpe-fields label.w3 { grid-column: 1 / -1; }
+.wpe-fields small { font-weight: 400; color: #566676; }
+.wpe-fields textarea { resize: none; line-height: 1.45; }
+.wpe-fields .inline { display: flex; gap: 8px; }
+.wpe-fields .inline input { flex: 1; min-width: 0; }
+.wpe-fields .grp { grid-column: 1 / -1; font: 600 12px -apple-system, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: #566676; padding-top: 6px; border-top: 1px solid #e8edf2; }
+.wpe-fields .grp:first-child { border-top: 0; padding-top: 0; }
+.wpe-side { background: #fff; border-left: 1px solid #e0e6ec; overflow-y: auto; }
+.wpe-tabs { display: flex; border-bottom: 1px solid #e0e6ec; }
+.wpe-tabs span { padding: 14px 16px; font-weight: 600; color: #566676; }
+.wpe-tabs span.on { color: #10222f; box-shadow: inset 0 -2px 0 #0069a4; }
+.wpe-panel { padding: 16px; border-bottom: 1px solid #e8edf2; display: grid; gap: 10px; }
+.wpe-panel h3 { margin: 0; font: 600 13px -apple-system, system-ui, sans-serif; color: #10222f; }
+.wpe-panel .kv { display: flex; justify-content: space-between; color: #566676; }
+.wpe-panel .kv b { color: #0069a4; font-weight: 500; }
+.wpe-panel .checks2 { display: grid; gap: 6px; }
+.wpe-panel .checks2 label { display: flex; gap: 8px; align-items: center; }
+.wpe-panel .checks2 input { width: 16px; height: 16px; accent-color: #0069a4; }
+.wpe-panel textarea { width: 100%; resize: none; }
+
+.wpe2 { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.wpe2-main, .wpe2-side { display: grid; gap: 16px; min-width: 0; }
+.wpe2 .wpe-box { margin: 0; }
+.wpe2-name { display: grid; gap: 6px; }
+.wpe2-name input { font: 600 24px/1.2 "Poppins", system-ui, sans-serif; padding: 12px 14px; border-radius: 10px; }
+.wpe2-name span { font-size: 13px; color: #566676; }
+.wpe2-name a { color: #0069a4; }
+.wpa-edit .wpe-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+
+/* ===================== Referral record on the printout ===================== */
+.ho-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 24px; align-items: start; }
+.rec-form { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); padding: 22px; display: grid; gap: 16px; }
+.rec-form h2 { font-size: 18px; font-weight: 600; }
+.rec-form > p { margin: -10px 0 0; font-size: 13px; color: var(--m-muted); }
+.rec-form label { display: grid; gap: 5px; font-size: 14px; font-weight: 700; color: var(--m-ink); min-width: 0; }
+.rec-form label small { font-weight: 400; color: var(--m-muted); font-size: 12px; }
+.rec-form input:not([type="checkbox"]), .rec-form select, .rec-form textarea { font: inherit; font-size: 14px; color: var(--m-ink); background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 9px; padding: 9px 11px; width: 100%; }
+.rec-form textarea { resize: none; line-height: 1.45; }
+.rec-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rec-form .chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.rec-form .chk input { width: 18px; height: 18px; accent-color: var(--m-primary); margin-top: 2px; flex: none; }
+.rec-form .chk span { display: grid; gap: 2px; }
+.rec-form .chk b { font-weight: 700; }
+.flabel { font-size: 14px; font-weight: 700; }
+.seg2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.seg2 button { border: 1px solid var(--m-line); background: var(--m-surface); color: var(--m-ink); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 14px; }
+.seg2 button[aria-pressed="true"] { background: var(--m-tint); border-color: var(--m-primary); color: var(--m-primary-deep); }
+.rec-form .btn.big { justify-content: center; padding: 12px; font-size: 15px; }
+.saved { margin: 0; font-size: 14px; color: var(--ok-fg); background: var(--ok-bg); border-radius: 9px; padding: 10px 12px; }
+.paper .ref { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border: 1.5px solid #111; border-radius: 6px; padding: 8px 12px; }
+.paper .ref span { font-size: 11px; color: #444; }
+.paper .ref b { font: 700 16px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.06em; }
+.code { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.06em; }
+
+/* ===================== Referral lookup ===================== */
+.mock[data-screen="referral"] .s-referral, .mock[data-screen="analytics"] .s-analytics { display: grid; }
+.s-referral { align-content: start; }
+.ref-top { display: grid; gap: 10px; }
+.ref-top h1 { font-size: 22px; font-weight: 600; }
+.ref-top .search { max-width: 640px; }
+.ref-top .search input { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.ref-msg { margin: 0; font-size: 14px; font-weight: 600; min-height: 1.5em; }
+.ref-msg.ok { color: var(--ok-fg); } .ref-msg.bad { color: #b3261e; } .ref-msg.wait { color: var(--m-muted); font-weight: 400; }
+.ref-rec { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); overflow: hidden; }
+.ref-rec[hidden] { display: none; }
+.ref-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--m-line); }
+.ref-head .code { font-size: 22px; font-weight: 700; color: var(--m-ink); }
+.ref-head .meta { color: var(--m-muted); font-size: 14px; }
+.ref-head .row { margin-left: auto; }
+.ref-body { display: grid; grid-template-columns: minmax(0, 1fr) 420px; }
+.ref-col { padding: 22px 24px; display: grid; gap: 18px; align-content: start; min-width: 0; }
+.ref-col + .ref-col { border-left: 1px solid var(--m-line); background: var(--m-bg); }
+.ref-col h2 { font-size: 15px; font-weight: 700; }
+.ref-svc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--m-line); }
+.ref-svc:first-of-type { border-top: 0; padding-top: 0; }
+.ref-svc h3 { font-size: 15px; font-weight: 600; }
+.ref-svc .ph { font: 600 15px var(--m-head); font-variant-numeric: tabular-nums; }
+.ref-svc p { margin: 0; grid-column: 1 / -1; font-size: 14px; color: var(--m-muted); }
+.ref-svc p b { color: var(--m-ink); font-weight: 600; }
+.kvs { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+.kvs dt { color: var(--m-muted); }
+.kvs dd { margin: 0; font-weight: 600; }
+.note-item { display: grid; gap: 4px; font-size: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--m-line); }
+.note-item span { font-size: 12px; color: var(--m-muted); }
+.ref-col select, .ref-col textarea { font: inherit; font-size: 14px; color: var(--m-ink); background: var(--m-surface); border: 1px solid var(--m-line); border-radius: 9px; padding: 9px 11px; width: 100%; resize: none; }
+.small-muted { font-size: 12px; color: var(--m-muted); margin: 0; }
+.visit { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 14px; }
+.visit-dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--m-head); background: var(--m-tint); color: var(--m-primary-deep); }
+.visit.latest .visit-dot { background: var(--m-primary); color: #fff; }
+.visit-line { grid-column: 1; justify-self: center; width: 2px; background: var(--m-line); margin: 4px 0; }
+.visit-main { grid-row: span 2; display: grid; gap: 10px; padding-bottom: 22px; min-width: 0; }
+.visit:last-of-type .visit-line { display: none; }
+.visit:last-of-type .visit-main { padding-bottom: 0; }
+.visit-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.visit-head h3 { font-size: 16px; font-weight: 700; }
+.visit-head span { font-size: 13px; color: var(--m-muted); }
+.visit .ref-svc { padding: 10px 0; }
+.visit .ref-svc:first-of-type { padding-top: 0; }
+.int-note { font-size: 14px; background: var(--warn-bg); border-radius: 9px; padding: 10px 12px; }
+.int-note b { display: block; font-size: 12px; color: var(--warn-fg); margin-bottom: 2px; }
+
+/* ===================== Analytics ===================== */
+.s-analytics { align-content: start; }
+.an-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.an-top h1 { font-size: 22px; font-weight: 600; margin-right: auto; }
+.an-top .viewtog { display: inline-flex; }
+.an-note { margin: -6px 0 0; font-size: 13px; color: var(--m-muted); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tile { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); padding: 16px 18px; display: grid; gap: 4px; }
+.tile span { font-size: 13px; color: var(--m-muted); font-weight: 600; }
+.tile b { font: 600 30px/1.1 var(--m-head); color: var(--m-ink); font-variant-numeric: tabular-nums; }
+.tile small { font-size: 12px; color: var(--m-muted); }
+.panel { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); padding: 18px 20px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.panel h2 { font-size: 15px; font-weight: 700; }
+.an-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .ax { font: 12px var(--m-body); fill: var(--m-muted); }
+.chart .grid { stroke: var(--m-line); stroke-width: 1; }
+.chart .bar { fill: var(--m-primary); }
+.chart .bar.hot, .chart .hit:hover + .bar { fill: var(--m-primary-deep); }
+.chart .hit { fill: transparent; cursor: default; }
+.ch-tip { position: absolute; pointer-events: none; background: #10222f; color: #fff; font: 600 12px/1.35 var(--font-ui); padding: 7px 9px; border-radius: 7px; white-space: nowrap; transform: translate(-50%, -100%); }
+.ch-tip[hidden] { display: none; }
+.ch-tip span { display: block; font-weight: 400; color: #c6d6e3; }
+.hbars { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.hbars li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px 10px; font-size: 14px; align-items: center; }
+.hbars .lbl { min-width: 0; display: flex; gap: 8px; align-items: center; }
+.hbars .val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hbars .track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--m-tint); }
+.hbars .fill { height: 100%; border-radius: 4px; background: var(--m-primary); }
+.flag { font-size: 11px; font-weight: 700; color: var(--warn-fg); background: var(--warn-bg); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+
+/* ===================== Printout modal (opened from the sidebar tray) ===================== */
+.app { position: relative; }
+.pm { position: absolute; inset: 0; z-index: 40; display: none; place-items: center; padding: 40px; background: rgba(16, 34, 47, 0.45); }
+.mock.pm-open .pm { display: grid; }
+.pm-box { width: min(820px, 100%); max-height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-radius); overflow: hidden; }
+.pm-head { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--m-line); }
+.pm-head h2 { font-size: 20px; font-weight: 600; }
+.pm-head p { margin: 2px 0 0; font-size: 13px; color: var(--m-muted); }
+.pm-head .ibtn { margin-left: auto; }
+.pm-body { overflow: auto; padding: 6px 22px 18px; display: grid; gap: 0; align-content: start; }
+.pm-body h3.grp { font-size: 13px; font-weight: 700; color: var(--m-muted); margin: 16px 0 4px; }
+.pm-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--m-line); align-items: start; }
+.pm-item:first-of-type { border-top: 0; }
+.pm-item h4 { font: 600 16px/1.3 var(--m-head); margin: 0; }
+.pm-item h4 small { display: block; font: 400 13px var(--m-body); color: var(--m-muted); }
+.pm-item .ph { font: 600 15px var(--m-head); font-variant-numeric: tabular-nums; text-align: right; }
+.pm-item textarea { grid-column: 1 / -1; font: inherit; font-size: 14px; color: var(--m-ink); background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 9px; padding: 8px 10px; resize: none; width: 100%; }
+.pm-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pm-acts .seg2 { margin: 0; }
+.pm-acts select { font: inherit; font-size: 14px; border: 1px solid var(--m-line); border-radius: 9px; padding: 6px 10px; background: var(--m-surface); color: var(--m-ink); }
+.pm-item.off h4, .pm-item.off .ph { color: var(--m-muted); }
+.tag-new { font: 700 11px var(--m-body); color: var(--m-primary-deep); background: var(--m-tint); border-radius: 99px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+.pm-foot { display: flex; gap: 10px; align-items: center; padding: 14px 22px; border-top: 1px solid var(--m-line); background: var(--m-bg); }
+.pm-foot .sp { flex: 1; font-size: 13px; color: var(--m-muted); }
+.pm-empty { padding: 30px 0; text-align: center; color: var(--m-muted); margin: 0; }
+.tray-visit { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #dce8f1; background: rgba(255,255,255,0.08); border-radius: 8px; padding: 6px 6px 6px 10px; }
+.tray-visit[hidden] { display: none; }
+.tray-visit b { white-space: nowrap; color: #fff; font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.04em; }
+.tray-visit span { flex: 1; min-width: 0; }
+.tray-visit button { border: 0; background: transparent; color: #9fb4c5; font: 600 12px var(--m-body); padding: 2px 6px; border-radius: 6px; }
+.tray-visit button:hover { color: #fff; background: rgba(255,255,255,0.12); }
+.tray-list li { cursor: pointer; padding: 7px 10px; }
+.tray-list li:hover { background: rgba(255,255,255,0.12); }
+.paper .tag-new { font: 700 10px "Atkinson Hyperlegible", sans-serif; color: #111; background: none; border: 1px solid #111; }
+
+/* ===================== Accessibility, kept quiet ===================== */
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: 12px; z-index: 60; background: var(--m-yellow); color: #10222f; font-weight: 700; padding: 8px 14px; border-radius: 9px; }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; }
+.tray-list li { padding: 0; }
+.tray-list li button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 7px 10px; cursor: pointer; border-radius: 8px; }
+.tray-list li button:focus-visible { outline: 3px solid #fdda25; outline-offset: 1px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.linkbtn { border: 0; background: none; padding: 2px 4px; font: 600 13px var(--m-body); color: var(--m-primary); text-decoration: underline; text-underline-offset: 3px; }
+.wk-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.wk-table th, .wk-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--m-line); font-variant-numeric: tabular-nums; }
+.wk-table th { color: var(--m-muted); font-weight: 600; }
+.chart[data-table] svg, .wk-table[hidden] { display: none; }
+.paper.large { font-size: 15px; }
+.paper.large h2 { font-size: 23px; }
+.paper.large .item h3 { font-size: 17px; }
+.paper.large .item .ph { font-size: 21px; }
+.paper.large .item .ph small, .paper.large footer, .paper.large .meta { font-size: 13px; }
+.paper .item .ph small, .paper footer, .paper .meta { font-size: 11.5px; }
+
+/* ===================== Tour: one step at a time, anchored to the real screen ===================== */
+.mock { position: relative; }
+.tour-ring { position: absolute; z-index: 70; pointer-events: none; border: 2px solid var(--m-primary); border-radius: 12px; box-shadow: 0 0 0 4000px rgba(8, 22, 33, 0.55); transition: all 0.2s ease; }
+.tour-ring.dark { border-color: #fdda25; }
+.tour-pop { position: absolute; z-index: 71; width: 340px; background: #10222f; color: #fff; border-radius: 12px; padding: 16px 18px 14px; display: grid; gap: 10px; transition: left 0.2s ease, top 0.2s ease; }
+.tour-pop[hidden], .tour-ring[hidden] { display: none; }
+.tour-pop h2 { font: 600 16px/1.3 var(--m-head); margin: 0; color: #fff; }
+.tour-pop p { margin: 0; font-size: 14px; line-height: 1.5; color: #dce8f1; }
+.tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.tour-foot .n { font-size: 12px; color: #9fb4c5; margin-right: auto; white-space: nowrap; }
+.tour-foot button { white-space: nowrap; }
+.tour-foot button { border: 0; border-radius: 8px; padding: 7px 12px; font: 700 13px var(--m-body); background: rgba(255,255,255,0.1); color: #fff; }
+.tour-foot button.next { background: #fdda25; color: #10222f; }
+.tour-foot button.end { background: none; color: #9fb4c5; padding: 7px 6px; }
+.tour-foot button:focus-visible { outline: 2px solid #fdda25; outline-offset: 2px; }
+.tour-dots { display: flex; gap: 4px; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+.tour-dots i.on { background: #fdda25; }
+.who .tour-btn { margin-left: auto; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #dce8f1; border-radius: 99px; padding: 4px 11px; font: 600 12px var(--m-body); }
+.who .tour-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .tour-ring, .tour-pop { transition: none; } }
+
+/* ===================== Pick checkbox: first column of each result ===================== */
+.pick { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; display: grid; place-items: center; cursor: pointer; z-index: 2; }
+.pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.pick .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #74879a; background: var(--m-surface); display: grid; place-items: center; transition: background-color 0.12s, border-color 0.12s; }
+.pick .box svg { width: 15px; height: 15px; color: #fff; opacity: 0; transform: scale(0.6); transition: opacity 0.12s, transform 0.15s; }
+.pick:hover .box { border-color: var(--m-primary); }
+.pick input:checked + .box { background: var(--m-primary); border-color: var(--m-primary); }
+.pick input:checked + .box svg { opacity: 1; transform: none; }
+.pick input:focus-visible + .box { outline: 2px solid var(--m-primary); outline-offset: 2px; }
+.mock .card { padding-right: 52px; }
+.mock[data-dir="d"][data-view="list"] .card { padding-right: 16px; }
+.mock[data-dir="d"][data-view="list"] .pick { position: relative; top: auto; right: auto; order: 99; justify-self: end; }
+.mock[data-dir="d"][data-view="list"] .list-head, .mock[data-dir="d"][data-view="list"] .card { grid-template-columns: minmax(0, 1fr) 150px 160px 40px 32px; }
+@container mock (max-width: 680px) {
+  .mock[data-dir="d"][data-view="list"] .card { grid-template-columns: minmax(0, 1fr) auto; padding-right: 52px; }
+  .mock[data-dir="d"][data-view="list"] .pick { position: absolute; top: 12px; right: 12px; }
+}
+
+/* ===================== Motion: the CAB circle, drawn ===================== */
+.boot { position: absolute; inset: 0; z-index: 90; background: #0b2a3f; display: none; place-items: center; }
+.mock.booting .boot { display: grid; }
+.boot-mark { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+.boot-mark .disc { width: 108px; height: 108px; }
+.boot-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.boot-mark circle { fill: none; stroke: #fdda25; stroke-width: 2.5; stroke-linecap: round; }
+.boot-ripple { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fdda25; opacity: 0; }
+.cab-spin { width: 18px; height: 18px; flex: none; }
+.cab-spin circle { fill: none; stroke: currentColor; stroke-width: 3; }
+.cab-spin .trk { opacity: 0.22; }
+.cab-spin .arc { stroke-linecap: round; stroke-dasharray: 16 60; }
+.skel { display: grid; grid-template-columns: minmax(0, 1fr) 150px 160px 40px 32px; gap: 0 20px; align-items: center; padding: 13px 16px; min-height: 66px; border-bottom: 1px solid var(--m-line); background: var(--m-surface); }
+.skel i { display: block; height: 11px; border-radius: 6px; background: var(--m-tint); }
+.skel i.sq { width: 24px; height: 24px; border-radius: 7px; }
+.skel .two { display: grid; gap: 8px; }
+.skel .two i:last-child { width: 45%; }
+.mock[data-view="cards"] .skel { grid-template-columns: minmax(0, 1fr); border: 1px solid var(--m-line); border-radius: var(--m-radius); gap: 10px; min-height: 150px; align-content: start; }
+.mock[data-view="cards"] .skel > :not(.two) { display: none; }
+.btn .cab-spin { color: currentColor; }
+.tray-head .n { position: relative; }
+.tray-head .n::after { content: ""; position: absolute; inset: -4px; border-radius: 99px; border: 2px solid var(--m-yellow); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mock.booting .boot-mark circle { stroke-dasharray: 440; stroke-dashoffset: 440; animation: cab-draw 0.7s cubic-bezier(.6,0,.2,1) 0.1s forwards; }
+  .mock.booting .boot-mark .disc { opacity: 0; transform: scale(0.85); animation: cab-in 0.45s cubic-bezier(.2,.8,.2,1) 0.25s forwards; }
+  .mock.booting .boot-ripple { animation: cab-ripple 0.7s ease-out 0.75s; }
+  .mock.booting .boot { animation: cab-out 0.35s ease 1.15s forwards; }
+  .mock.settling .side, .mock.settling .main > * { animation: cab-rise 0.45s cubic-bezier(.2,.8,.2,1) both; }
+  .mock.settling .main > :nth-child(2) { animation-delay: 0.05s; }
+  .mock.settling .main > :nth-child(3) { animation-delay: 0.1s; }
+  .cab-spin { animation: cab-rot 0.9s linear infinite; }
+  .skel i { background: linear-gradient(90deg, var(--m-tint) 0%, #f4f8fb 50%, var(--m-tint) 100%) 0 0 / 200% 100%; animation: cab-shim 1.1s ease-in-out infinite; }
+  .tray-head .n.pop { animation: cab-pop 0.35s cubic-bezier(.2,.8,.2,1); }
+  .tray-head .n.pop::after { animation: cab-ring 0.6s ease-out; }
+}
+@keyframes cab-draw { to { stroke-dashoffset: 0; } }
+@keyframes cab-in { to { opacity: 1; transform: none; } }
+@keyframes cab-ripple { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes cab-out { to { opacity: 0; visibility: hidden; } }
+@keyframes cab-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes cab-rot { to { transform: rotate(360deg); } }
+@keyframes cab-shim { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes cab-pop { 40% { transform: scale(1.25); } }
+@keyframes cab-ring { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+/* Preview sheet: opens beside the list, steps through results without leaving it */
+.mock .card[data-open] { cursor: pointer; }
+.mock .card.active { background: var(--m-tint); }
+.mock[data-view="cards"] .card.active, .mock[data-dir="a"] .card.active, .mock[data-dir="c"] .card.active { box-shadow: 0 0 0 2px var(--m-primary); }
+.sheet { display: none; }
+.mock.sheet-open .callout { display: none; }
+.mock.sheet-open:not([data-dir="d"]) .results { grid-template-columns: minmax(0, 1fr); }
+.mock[data-dir="d"][data-view="cards"] .results { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+/* Docked panel: a full-height column on the right of the app, flat, one hairline edge */
+.mock.sheet-open[data-screen="finder"] .app { grid-template-columns: minmax(0, 1fr) 460px; }
+.mock.sheet-open[data-screen="finder"]:is([data-dir="b"], [data-dir="d"]) .app { grid-template-columns: 232px minmax(0, 1fr) 460px; }
+.mock:not([data-screen="finder"]) .sheet { display: none !important; }
+.mock.sheet-open .sheet {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  background: var(--m-surface); border-left: 1px solid var(--m-line);
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 12px 28px; border-bottom: 1px solid var(--m-line); }
+.sheet-head .pos { font-size: 13px; color: var(--m-muted); font-variant-numeric: tabular-nums; }
+.sheet-head .icons { display: flex; gap: 2px; }
+.ibtn { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--m-ink); display: grid; place-items: center; position: relative; text-decoration: none !important; }
+.sheet-head .has-tip .tip { bottom: auto; top: calc(100% + 8px); }
+.sheet-head .has-tip .tip::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #10222f; }
+.ibtn:hover { background: var(--m-tint); }
+.ibtn svg { width: 18px; height: 18px; }
+.ibtn:disabled { opacity: 0.35; cursor: default; background: transparent; }
+.sheet-body { flex: 1; min-height: 0; padding: 28px; overflow-y: auto; display: grid; gap: 22px; align-content: start; }
+.sheet-body h2 { font-size: 24px; font-weight: 600; line-height: 1.25; }
+.sheet-body .org { margin: 2px 0 0; color: var(--m-muted); font-size: 14px; }
+.sheet-body .big { font: 600 28px/1.1 var(--m-head); color: var(--m-primary-deep); font-variant-numeric: tabular-nums; }
+.sheet-body .sub { font-size: 13px; color: var(--m-muted); margin-top: 2px; }
+.sheet-body h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.sheet-body p { margin: 0; font-size: 14px; }
+.sheet-body .checks, .sheet-body .steps { font-size: 14px; }
+.sheet-body .checks { gap: 6px; }
+.sheet-body .checks li::before { content: "\2713"; width: auto; height: auto; border: 0; margin-top: 0; color: var(--m-primary); font-weight: 700; }
+.sheet-body .steps { gap: 8px; }
+.sheet-body .steps li::before { width: 22px; height: 22px; font-size: 12px; line-height: 22px; }
+.sheet-body .row { gap: 0; }
+.sheet-body .row .badge { background: transparent; padding: 0; border-radius: 0; font-size: 13px; font-weight: 600; color: var(--m-muted); }
+.sheet-body .row .badge.ok { color: var(--ok-fg); }
+.sheet-body .row .badge.warn { color: var(--warn-fg); }
+.sheet-body .row .badge + .badge::before { content: "\00b7"; margin: 0 8px; color: var(--m-muted); }
+.sheet-foot { display: flex; padding: 16px 28px 20px; border-top: 1px solid var(--m-line); }
+.sheet-foot .btn { flex: 1; justify-content: center; padding: 12px 16px; font-size: 15px; }
+.sheet-foot { flex-direction: column; gap: 0; }
+/* Note drawer: grows up out of the footer once the service is on the printout */
+.note-wrap { display: grid; grid-template-rows: 0fr; }
+.note-inner { overflow: hidden; min-height: 0; display: grid; gap: 6px; }
+.sheet.on-printout .note-wrap { grid-template-rows: 1fr; }
+.sheet.on-printout .note-inner { padding-bottom: 14px; }
+.note-inner label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; color: var(--m-ink); padding-top: 2px; }
+.note-inner label span { font-weight: 400; color: var(--m-muted); font-size: 13px; }
+.note-inner textarea { font: inherit; font-size: 14px; line-height: 1.45; color: var(--m-ink); background: var(--m-bg); border: 1px solid var(--m-line); border-radius: 10px; padding: 10px 12px; resize: none; min-height: 84px; }
+.note-inner textarea:focus { outline: 0; border-color: var(--m-primary); background: var(--m-surface); }
+.note-inner .help { font-size: 12px; color: var(--m-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .note-wrap { transition: grid-template-rows 0.22s ease; }
+}
+.paper .item .note { background: #f3f6f9; border-radius: 4px; padding: 6px 8px; }
+.sheet-foot .hint { margin-left: auto; font-size: 12px; color: var(--m-muted); }
+.sheet-foot kbd { font: 600 11px var(--font-ui); border: 1px solid var(--m-line); border-radius: 5px; padding: 1px 5px; }
+@container mock (max-width: 960px) {
+  .mock.sheet-open[data-screen="finder"] .app, .mock.sheet-open[data-screen="finder"]:is([data-dir="b"], [data-dir="d"]) .app { grid-template-columns: minmax(0, 1fr); }
+  .mock.sheet-open .sheet { border-left: 0; border-top: 1px solid var(--m-line); box-shadow: 0 -12px 30px -18px rgba(10, 30, 50, 0.35); position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 72%; border-radius: 18px 18px 0 0; z-index: 20; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .sheet-foot .hint { display: none; }
+}
+
+@container mock (max-width: 960px) {
+  .layout, .svc-grid { grid-template-columns: minmax(0, 1fr); }
+  .mock:is([data-dir="b"], [data-dir="d"]) .app { grid-template-columns: minmax(0, 1fr); }
+  .mock:is([data-dir="b"], [data-dir="d"]) .side { display: none; }
+  .mock:is([data-dir="b"], [data-dir="d"]) .top { display: flex; }
+}
+@media (max-width: 680px) {
+  .dgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@container mock (max-width: 680px) {
+  .results { grid-template-columns: minmax(0, 1fr); }
+  .mock[data-dir="d"][data-view="list"] .list-head { display: none; }
+  .mock[data-dir="d"][data-view="list"] .card { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .mock[data-dir="d"][data-view="list"] .facts > div:nth-child(2) { display: none; }
+  .mock[data-dir="d"][data-view="list"] .card-foot { grid-column: 2; grid-row: 1; }
+  .top nav { display: none; }
+  .screen { padding: 18px; }
+  .mock[data-dir="c"] .hero { margin: -18px -18px 0; padding: 24px 18px 28px; }
+  .hero h1 { font-size: 24px; }
+  .mock[data-dir="c"] .hero h1 { font-size: 25px; }
+  .mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .card { grid-template-columns: minmax(0, 1fr); }
+  .mock:is([data-dir="b"], [data-dir="d"][data-view="list"]) .card-foot { justify-content: space-between; }
+  .search kbd { display: none; }
+  .paper { aspect-ratio: auto; padding: 22px; }
+  .handout-pill span { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seg button, .add-h, .need, .btn { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+}
+
+/* The real CAB logo replaces the stand-in disc everywhere */
+.mock { --logo: url("data:image/webp;base64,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"); }
+.mock .disc { background: var(--logo) center / contain no-repeat !important; border-radius: 0 !important; }
+.mock .disc::before, .mock .disc::after { content: none !important; }
+.mark .disc { width: 42px; height: 42px; }
+.login-brand .disc { width: 72px; height: 72px; }
+.wpe-logo .disc { width: 40px; height: 40px; }
+.wpa-bar .disc { width: 22px; height: 22px; }
+.paper header .mark .disc { width: 52px; height: 52px; }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>CABWA Information and Referral Tool: design directions</h1>
+    <p>Three takes on the same internal tool, built from CABWA's own brand so it still feels like theirs. Switch direction and screen below. Every screen is clickable: in D, drag a result into the Printout tray in the sidebar, then open the printout.</p>
+    <div class="brand-notes">
+      <span>Kept from the current site:</span>
+      <span class="swatch"><i style="background:#0069a4"></i>CAB blue</span>
+      <span class="swatch"><i style="background:#fdda25"></i>CAB yellow</span>
+      <span class="swatch"><i style="background:#004c76"></i>Deep blue</span>
+      <span>and the circle from the logo. Dropped: stock photo sliders, mega menus, the bolted-on accessibility toolbar.</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="control">
+      <span id="lbl-dir">Direction</span>
+      <div class="seg" role="group" aria-labelledby="lbl-dir">
+        <button type="button" data-dir="d" aria-pressed="true">D. Workspace + Community</button>
+        <button type="button" data-dir="a" aria-pressed="false">A. Clear Desk</button>
+        <button type="button" data-dir="b" aria-pressed="false">B. Workspace</button>
+        <button type="button" data-dir="c" aria-pressed="false">C. Community</button>
+      </div>
+    </div>
+    <div class="control">
+      <span id="lbl-screen">Screen</span>
+      <div class="seg" role="group" aria-labelledby="lbl-screen">
+        <button type="button" data-screen="finder" aria-pressed="true">Find a service</button>
+        <button type="button" data-tour>Tour</button>
+        <button type="button" data-screen="service" aria-pressed="false">Service page</button>
+        <button type="button" data-screen="handout" aria-pressed="false">Printout</button>
+        <button type="button" data-screen="referral" aria-pressed="false">Referral lookup</button>
+        <button type="button" data-screen="analytics" aria-pressed="false">Analytics</button>
+        <button type="button" data-screen="login" aria-pressed="false">Sign in</button>
+        <button type="button" data-screen="admin-list" aria-pressed="false">Admin: services</button>
+        <button type="button" data-screen="admin-edit" aria-pressed="false">Admin: edit service</button>
+      </div>
+    </div>
+    <div class="control">
+      <span id="lbl-dev">Screen size</span>
+      <div class="seg" role="group" aria-labelledby="lbl-dev">
+        <button type="button" data-dev="1920x1080" aria-pressed="true">Desktop 1920 x 1080</button>
+        <button type="button" data-dev="1440x900" aria-pressed="false">Laptop 1440 x 900</button>
+        <button type="button" data-dev="820x1180" aria-pressed="false">Tablet</button>
+        <button type="button" data-dev="390x844" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+    <div class="control">
+      <span id="lbl-motion">Motion</span>
+      <div class="seg" role="group" aria-labelledby="lbl-motion">
+        <button type="button" data-motion="boot">Replay page load</button>
+        <button type="button" data-motion="load">Show loading</button>
+      </div>
+    </div>
+    <div class="control">
+      <span id="lbl-zoom">Zoom</span>
+      <div class="seg" role="group" aria-labelledby="lbl-zoom">
+        <button type="button" data-zoom="fit" aria-pressed="true">Fit</button>
+        <button type="button" data-zoom="actual" aria-pressed="false">Actual size</button>
+      </div>
+    </div>
+  </div>
+  <p class="dir-blurb" id="dir-blurb"></p>
+
+  <!-- ===================== MOCK ===================== -->
+  <div class="stage" id="stage">
+  <div class="mock" id="mock" data-dir="d" data-screen="finder" data-view="list">
+    <div class="browser" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="url">referral.cabwa.com.au/?q=behind+on+rent</div></div>
+    <div class="boot" id="boot" aria-hidden="true"><div class="boot-mark"><span class="boot-ripple"></span><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70"/></svg><span class="disc"></span></div></div>
+    <div class="tour-ring" id="tour-ring" hidden></div>
+    <div class="tour-pop" id="tour-pop" role="dialog" aria-labelledby="tour-h" aria-describedby="tour-p" hidden>
+      <h2 id="tour-h"></h2><p id="tour-p"></p>
+      <div class="tour-foot"><span class="n" id="tour-n"></span>
+        <button type="button" class="end" data-tour-end>End tour</button><button type="button" data-tour-back>Back</button><button type="button" class="next" data-tour-next>Next</button></div>
+    </div>
+    <div class="app">
+      <a class="skip" href="#main-content">Skip to content</a>
+      <aside class="side" aria-label="Main">
+        <a class="mark" href="#" data-go="finder"><span class="disc"></span><span>Referral Tool<small>Citizens Advice Bureau</small></span></a>
+        <a href="#" class="on" data-go="finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Find a service</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12M18 9v12M6 15a6 6 0 0 0 12-6"/></svg>Referral pathways<span class="n soft">14</span></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg>Organisations</a>
+        <a href="#" data-go="referral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4zM8 10h8M8 14h5"/></svg>Look up referral</a>
+        <a href="#" data-go="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+        <div class="sep"></div>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Needs checking<span class="n soft">7</span></a>
+        <section class="tray" id="tray" aria-label="Printout tray">
+          <div class="tray-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Printout<span class="n" data-count>0</span></div>
+          <div class="tray-visit" id="tray-visit" hidden><span>Visit <i id="tv-n" style="font-style:normal">2</i><br><b id="tv-code"></b></span><button type="button" id="stop-visit">Stop</button></div>
+          <ul class="tray-list" id="tray-list"></ul>
+          <p class="tray-empty" id="tray-empty">Tick a result, drag one here, or press P in a preview.</p>
+          <p class="tray-drop">Drop here to add</p>
+          <button type="button" class="tray-open" data-pm>Open printout</button>
+        </section>
+        <div class="who"><span class="avatar">JM</span><span><b>Jo M.</b>Volunteer, Perth</span><button type="button" class="tour-btn" data-tour>Tour</button></div>
+      </aside>
+
+      <div class="main" id="main-content" tabindex="-1">
+        <header class="top">
+          <a class="mark" href="#" data-go="finder"><span class="disc"></span><span>Referral Tool<small>Citizens Advice Bureau</small></span></a>
+          <nav aria-label="Main"><a href="#" class="on" data-go="finder">Find</a><a href="#">Pathways</a><a href="#">Organisations</a></nav>
+          <span class="spacer"></span>
+          <button type="button" class="handout-pill" data-go="handout"><span>Printout</span><b data-count>0</b></button>
+          <span class="avatar" title="Jo M., volunteer">JM</span>
+        </header>
+
+        <!-- FINDER -->
+        <section class="screen s-finder" aria-label="Find a service">
+          <div class="hero">
+            <h1>What does your client need help with?</h1>
+            <p>Search by situation, service or organisation. Results update as you type.</p>
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="q" value="behind on rent" aria-label="Search services">
+              <kbd>/</kbd>
+              <button type="button" class="go">Search</button>
+            </div>
+            <div class="chips">
+              <span class="chip"><span class="k">Need</span> Housing</span>
+              <span class="chip"><span class="k">Area</span> Perth metro</span>
+              <span class="chip"><span class="k">For</span> Families</span>
+              <button type="button" class="chip add">+ Add filter</button>
+            </div>
+          </div>
+
+          <div class="needs" role="group" aria-label="Browse by need">
+            <button type="button" class="need" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>Housing<span class="c">38</span></button>
+            <button type="button" class="need" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2.1-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6.5V8m0 8v1.5"/></svg>Money and debt<span class="c">41</span></button>
+            <button type="button" class="need" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Legal<span class="c">52</span></button>
+            <button type="button" class="need" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Family and domestic violence<span class="c">23</span></button>
+            <button type="button" class="need" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Health and wellbeing<span class="c">47</span></button>
+            <button type="button" class="need" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16v11H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg>Centrelink and payments<span class="c">19</span></button>
+            <button type="button" class="need" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h18v12H3zM8 8V5h8v3"/></svg>Work and employment<span class="c">16</span></button>
+            <button type="button" class="need" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 21V3c2 1 3 4 3 7h-3"/></svg>Food and emergency relief<span class="c">27</span></button>
+          </div>
+
+          <div class="res-head"><h2>6 services match</h2><span>Housing, Perth metro, families</span><span class="sort">Sorted by best match</span><a class="res-path" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v12M18 9v12M6 15a6 6 0 0 0 12-6"/></svg>Pathway: Client is behind on rent</a><span class="ctl-hint" id="ctl-hint">Ctrl-click a service to add it to the printout</span><span class="viewtog" role="group" aria-label="Show results as"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="cards" aria-pressed="false">Cards</button></span></div>
+          <p class="pathway-link">There is a referral pathway for this: <a href="#">Client is behind on rent</a></p>
+          <div class="layout">
+            <div class="results" id="results"></div>
+            <aside class="callout">
+              <span class="lbl">Referral pathway</span>
+              <h3>Client is behind on rent</h3>
+              <ol>
+                <li>Check for a termination notice and its date</li>
+                <li>Refer to tenancy advice if a notice has been served</li>
+                <li>Book financial counselling for a payment plan</li>
+                <li>Check emergency relief and hardship grants</li>
+                <li>Note follow-up on the handout</li>
+              </ol>
+              <a href="#">Open full pathway</a>
+            </aside>
+            <div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+              <div class="pm-box">
+                <div class="pm-head"><div><h2 id="pm-title">Printout</h2><p id="pm-sub">What goes on the client's sheet</p></div>
+                  <button type="button" class="ibtn has-tip" data-pm-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="tip" role="tooltip">Close</span></button></div>
+                <div class="pm-body" id="pm-body"></div>
+                <div class="pm-foot"><span class="sp" id="pm-count"></span>
+                  <button type="button" class="btn" data-find-more><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Find more services</button>
+                  <button type="button" class="btn primary" data-pm-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Continue to print</button></div>
+              </div>
+            </div>
+            <aside class="sheet" id="sheet" aria-label="Service preview">
+              <div class="sheet-head">
+                <span class="pos" id="sheet-pos"></span>
+                <div class="icons">
+                  <a href="#" class="ibtn has-tip" data-go="service" aria-label="Open full page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-8 8M18 14v6H4V6h6"/></svg><span class="tip" role="tooltip">Open full page</span></a>
+                  <button type="button" class="ibtn" data-step="-1" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
+                  <button type="button" class="ibtn" data-step="1" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+                  <button type="button" class="ibtn" data-close aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+              </div>
+              <div class="sheet-body" id="sheet-body"></div>
+              <div class="sheet-foot">
+                <div class="note-wrap"><div class="note-inner">
+                  <label for="sheet-note">Note on the printout <span>Optional</span></label>
+                  <textarea id="sheet-note" rows="3" placeholder="For example: ask for the Midland office, bring your lease and rent ledger."></textarea>
+                  <span class="help">Prints under this service. Saved only on this printout.</span>
+                </div></div>
+                <button type="button" class="btn primary" id="sheet-add" data-toggle="">Add to printout</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SERVICE -->
+        <section class="screen s-service" aria-label="Service page">
+          <div class="crumbs"><a href="#" data-go="finder">Find a service</a> / Money and debt</div>
+          <div class="svc-head">
+            <h1>Financial counselling</h1>
+            <p class="org">National Debt Helpline</p>
+            <div class="row">
+              <span class="badge ok">Verified 14/10/26</span>
+              <span class="badge none">Self-referral</span>
+              <span class="badge none">Free</span>
+            </div>
+            <div class="row">
+              <button type="button" class="btn primary" data-toggle="ndh" aria-pressed="false">Add to handout</button>
+              <button type="button" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print this page</button>
+              <button type="button" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Copy details</button>
+            </div>
+          </div>
+          <div class="svc-grid">
+            <div class="svc-main">
+              <section>
+                <h2>What it is</h2>
+                <p>Free, confidential phone advice from qualified financial counsellors. They help clients work out a budget, deal with debt collectors, set up payment plans and apply for hardship arrangements with utilities, banks and landlords.</p>
+              </section>
+              <section>
+                <h2>Who is eligible</h2>
+                <ul class="checks">
+                  <li>Anyone in Australia with money problems</li>
+                  <li>No Centrelink or income test</li>
+                  <li>Client can call for themselves or with a worker on the line</li>
+                </ul>
+              </section>
+              <section>
+                <h2>How to refer</h2>
+                <ol class="steps">
+                  <li>Ask the client to have recent bills, letters from creditors and income details ready.</li>
+                  <li>Client calls the number. For face-to-face help in WA, ask for a local financial counsellor.</li>
+                  <li>If rent is the issue, also refer to tenancy advice before the counselling appointment.</li>
+                </ol>
+              </section>
+            </div>
+            <aside class="contact">
+              <div><div class="lbl">Phone</div><div class="big">1800 007 007</div></div>
+              <dl>
+                <div><dt>Hours</dt><dd>Mon to Fri, 9.30am to 4.30pm</dd></div>
+                <div><dt>Website</dt><dd><a href="#">ndh.org.au</a></dd></div>
+                <div><dt>Cost</dt><dd>Free</dd></div>
+                <div><dt>Interpreters</dt><dd>Via TIS National, 131 450</dd></div>
+                <div><dt>Area</dt><dd>Australia-wide, phone</dd></div>
+              </dl>
+              <div class="verify">
+                <span>Checked by Sam R. on 14/10/26 against the provider's website.</span>
+                <a href="#">Report a problem with this record</a>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- HANDOUT -->
+        <section class="screen s-handout" aria-label="Printout">
+          <div class="ho-bar">
+            <div>
+              <h1>Printout</h1>
+              <p class="ho-note" id="ho-note">Saving makes a referral record and a reference code for the client. Every contact detail is optional.</p>
+            </div>
+            <div class="row"><button type="button" class="btn" data-pm>Edit services</button><button type="button" class="btn" data-find-more><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Find more services</button></div>
+          </div>
+          <div class="ho-grid">
+            <div class="paper-wrap">
+              <article class="paper" aria-label="A4 printout preview">
+                <header>
+                  <span class="mark"><span class="disc"></span><span id="ho-org">Citizens Advice Bureau<small>Free information and referral</small></span></span>
+                  <div class="meta" id="ho-meta">Prepared 02/12/26<br>by Jo M., volunteer</div>
+                </header>
+                <div class="ref"><div><span>Your reference</span><br><b id="ref-code">CAB-7KQ-M3P-410</b></div><span>Quote this if you call us or come back.</span></div>
+                <h2 id="ho-title">Services that can help you, Maria</h2>
+                <p class="ho-intro">We talked about these today. Call them directly. If you get stuck, call us back and we will help.</p>
+                <div id="ho-items"></div>
+                <div class="notes">Notes from today</div>
+                <footer><span>Details checked 02/12/26. Services can change, so call ahead.</span><span>cabwa.com.au</span></footer>
+              </article>
+            </div>
+            <aside class="rec-form" aria-label="Referral record">
+              <h2 id="rec-title">Referral record</h2>
+              <p id="rec-sub">Saved when you print. Only staff can look it up.</p>
+              <div><span class="flabel">How they got in touch</span>
+                <div class="seg2" role="group" aria-label="How they got in touch"><button type="button" aria-pressed="true">Walk-in</button><button type="button" aria-pressed="false">Phone</button><button type="button" aria-pressed="false">Outreach</button><button type="button" aria-pressed="false">Email</button></div></div>
+              <div id="rec-client" style="display:grid;gap:16px">
+              <label>Client first name <small>Optional</small><input id="client" value="Maria"></label>
+              <label class="chk"><input type="checkbox" id="consent" checked><span><b>Client agreed to us keeping contact details</b><small>Removed automatically after 12 months</small></span></label>
+              <div class="two"><label>Phone <small>Optional</small><input id="c-ph" placeholder="0400 000 000"></label><label>Email <small>Optional</small><input id="c-em" placeholder="Optional"></label></div>
+              <div class="two"><label>Postcode <small>Optional</small><input id="c-pc" value="6056"></label><label>Age <small>Optional</small><select id="c-age"><option>Prefer not to say</option><option>Under 25</option><option>25 to 34</option><option selected>35 to 54</option><option>55 to 64</option><option>65 and over</option></select></label></div>
+              </div>
+              <label>Internal note <small>Staff only, never printed</small><textarea id="c-int" rows="3" data-first="Six weeks behind on rent, no notice served yet. Follow up in two weeks.">Six weeks behind on rent, no notice served yet. Follow up in two weeks.</textarea></label>
+              <label class="chk"><input type="checkbox" id="large"><span><b>Large print</b><small>Bigger text on the sheet, for clients who find small print hard</small></span></label>
+              <label class="chk"><input type="checkbox" id="safe"><span><b>No identifying details on the sheet</b><small>Leaves off the client's name and who prepared it, for when carrying the sheet may not be safe</small></span></label>
+              <button type="button" class="btn primary big" id="save-ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Save referral and print</button>
+              <p class="saved" id="saved" role="status" hidden></p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- REFERRAL LOOKUP -->
+        <section class="screen s-referral" aria-label="Look up a referral">
+          <div class="ref-top">
+            <h1>Look up a referral</h1>
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="ref-q" aria-label="Reference code" placeholder="CAB-___-___-___" autocomplete="off" spellcheck="false">
+            </div>
+            <p class="ref-msg wait" id="ref-msg" aria-live="polite">Type the code from the client's printout. The last digit checks the rest, so a misheard character is caught.</p>
+          </div>
+          <article class="ref-rec" id="ref-rec">
+            <div class="ref-head">
+              <span class="code" id="rec-code"></span>
+              <span class="meta">2 visits, first 18/11/26 &middot; Housing, Money and debt</span>
+              <div class="row"><button type="button" class="btn">Reprint</button><button type="button" class="btn primary" id="start-visit">Record a visit</button></div>
+            </div>
+            <div class="ref-body">
+              <div class="ref-col">
+                <h2>Visits</h2>
+                <div class="visit latest">
+                  <span class="visit-dot">2</span>
+                  <div class="visit-main">
+                    <div class="visit-head"><h3>Came back with the printout</h3><span>02/12/26, 2.15pm, Priya S. &middot; Walk-in</span></div>
+                    <div class="ref-svc"><h3>Legal information line<br><span style="font:400 13px var(--m-body);color:var(--m-muted)">Legal Aid WA</span></h3><div class="ph">1300 650 579</div><p><b>Note on printout:</b> Bring the landlord's letter dated 28/11.</p></div>
+                    <div class="int-note"><b>Internal note</b>Landlord has now sent a breach notice. Counsellor appointment booked for 05/12. Referred on for legal information on the notice.</div>
+                  </div>
+                  <span class="visit-line"></span>
+                </div>
+                <div class="visit">
+                  <span class="visit-dot">1</span>
+                  <div class="visit-main">
+                    <div class="visit-head"><h3>First visit</h3><span>18/11/26, 10.42am, Jo M. &middot; Walk-in</span></div>
+                    <div class="ref-svc"><h3>Financial counselling<br><span style="font:400 13px var(--m-body);color:var(--m-muted)">National Debt Helpline</span></h3><div class="ph">1800 007 007</div><p><b>Note on printout:</b> Ask for a WA financial counsellor and mention the rent arrears.</p></div>
+                    <div class="ref-svc"><h3>Homelessness entry point<br><span style="font:400 13px var(--m-body);color:var(--m-muted)">Entrypoint Perth</span></h3><div class="ph">1800 124 684</div><p>No note on printout.</p></div>
+                    <div class="int-note"><b>Internal note</b>Six weeks behind on rent, no notice served yet. Follow up in two weeks.</div>
+                  </div>
+                  <span class="visit-line"></span>
+                </div>
+              </div>
+              <div class="ref-col">
+                <h2>What happened?</h2>
+                <select id="rec-outcome" aria-label="Outcome"><option>Not followed up yet</option><option selected>Client got help</option><option>Could not get through</option><option>Not eligible</option><option>Client did not go ahead</option></select>
+                <p class="small-muted">Outcomes feed the analytics. Recorded by Priya S. on 02/12/26. Record a visit to add services, print a new sheet and keep the same code.</p>
+                <h2>Client</h2>
+                <dl class="kvs"><dt>First name</dt><dd>Maria</dd><dt>Contact</dt><dd>Phone held, <a href="#">show</a></dd><dt>Postcode</dt><dd>6056</dd><dt>Age</dt><dd>35 to 54</dd></dl>
+                <p class="small-muted">Contact details are removed automatically on 18/11/27. Each time someone opens them it is logged.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="screen s-analytics" aria-label="Analytics">
+          <div class="an-top">
+            <h1>Analytics</h1>
+            <span class="viewtog" role="group" aria-label="Period"><button type="button" aria-pressed="false">30 days</button><button type="button" aria-pressed="true">Quarter</button><button type="button" aria-pressed="false">Financial year</button></span>
+            <button type="button" class="btn">Export CSV</button>
+          </div>
+          <p class="an-note">Sample numbers for the prototype. 01/09/26 to 30/11/26, all offices.</p>
+          <div class="tiles">
+            <div class="tile"><span>Referrals</span><b>542</b><small>Up 12% on the previous quarter</small></div>
+            <div class="tile"><span>Outcome recorded</span><b>64%</b><small>347 of 542</small></div>
+            <div class="tile"><span>Came back</span><b>91</b><small>17% of referrals had a second visit</small></div>
+            <div class="tile"><span>Contact details kept</span><b>38%</b><small>The rest saved with no contact</small></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Referrals per week</h2><button type="button" class="linkbtn" id="wk-toggle" aria-pressed="false">Show as table</button></div>
+            <div class="chart" id="wk-chart"><div class="ch-tip" id="wk-tip" hidden></div></div>
+          </div>
+          <div class="an-grid">
+            <div class="panel"><h2>Top needs</h2><ul class="hbars" id="hb-needs"></ul></div>
+            <div class="panel"><h2>Services referred to most</h2><ul class="hbars" id="hb-svcs"></ul></div>
+            <div class="panel"><h2>What happened</h2><ul class="hbars" id="hb-out"></ul></div>
+            <div class="panel"><h2>How clients got in touch</h2><ul class="hbars" id="hb-chan"></ul></div>
+            <div class="panel"><h2>Where clients live</h2><ul class="hbars" id="hb-area"></ul></div>
+            <div class="panel"><h2>Age</h2><ul class="hbars" id="hb-age"></ul></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- WP: sign in (wp-login.php) -->
+    <div class="wpa wpa-login" aria-label="Sign in">
+      <form class="login-card" onsubmit="return false">
+        <div class="login-brand"><span class="disc"></span><div><b>Referral Tool</b><span>Citizens Advice Bureau</span></div></div>
+        <div><h1 class="login-h">Sign in</h1><p class="login-sub">Use your Citizens Advice Bureau Microsoft 365 account.</p></div>
+        <button type="button" class="ms-btn" data-go="finder"><svg viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>Sign in with Microsoft</button>
+        <label class="login-chk"><input type="checkbox" id="lg-shared"><span><b>This is a shared computer</b><small>Asks which account every time, and signs you out of Microsoft too when you sign out here.</small></span></label>
+        <details class="login-admin">
+          <summary>Administrator sign-in</summary>
+          <div class="login-admin-body">
+            <p>For the site administrator only, when Microsoft sign-in is unavailable.</p>
+            <label>Username<input type="text" id="lg-user" autocomplete="username"></label>
+            <label>Password<input type="password" id="lg-pass" autocomplete="current-password"></label>
+            <button type="button" class="wpa-btn" data-go="admin-list">Sign in as administrator</button>
+          </div>
+        </details>
+      <div class="login-foot">Need access? Ask your coordinator.</div>
+    </div>
+
+    <!-- WP: Services list (edit.php?post_type=cabwa_service) -->
+    <div class="wpa wpa-list" aria-label="Admin services list">
+      <div class="wpa-bar"><span class="brand"><span class="disc"></span>Referral Tool</span><a href="#" data-go="finder" style="color:#dce8f1;text-decoration:none">Open the tool</a><span style="color:#dce8f1">+ New service</span><span class="sp"></span><span class="me"><i>SR</i>Sam R., Coordinator</span></div>
+      <div class="wpa-body">
+        <nav class="wpa-menu" aria-label="Admin menu">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Dashboard</a>
+          <a href="#" class="cur" data-go="admin-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Services</a>
+          <div class="sub"><a href="#" class="cur" data-go="admin-list">All services</a><a href="#" data-go="admin-edit">Add service</a><a href="#">Needs</a><a href="#">Regions</a><a href="#">Who it is for</a></div>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg>Organisations</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v12M18 9v12M6 15a6 6 0 0 0 12-6"/></svg>Referral pathways</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>Needs checking<span class="n">7</span></a>
+          <div class="gap"></div>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5"/></svg>Files</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-2-2.8M4 19v-1a3 3 0 0 1 2-2.8"/></svg>Staff and volunteers</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.4-1.4M5.6 18.4 7 17M17 17l1.4 1.4M5.6 5.6 7 7"/></svg>Settings</a>
+        </nav>
+        <main class="wpa-main">
+          <div class="wpa-title"><h1>Services</h1><button type="button" class="wpa-btn" data-go="admin-edit">Add service</button></div>
+          <div class="subsub"><b>All (148)</b> | <a href="#">Published (140)</a> | <a href="#">Drafts (8)</a> | <a href="#">Needs checking (7)</a></div>
+          <div class="wpa-filters">
+            <select aria-label="Bulk actions"><option>Bulk actions</option></select><button type="button" class="wpa-btn">Apply</button>
+            <select aria-label="Need"><option>All needs</option></select>
+            <select aria-label="Verification"><option>Any verification</option></select>
+            <button type="button" class="wpa-btn">Filter</button>
+            <span class="sp"></span>
+            <input type="search" placeholder="Search services" aria-label="Search services" style="width:260px">
+          </div>
+          <div class="wpa-table"><table>
+            <thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Service</th><th>Run by</th><th>Needs</th><th>Area</th><th>Last verified</th><th>Updated</th></tr></thead>
+            <tbody><tr><td><input type="checkbox" aria-label="Select Financial counselling"></td><td class="t"><a href="#" data-go="admin-edit">Financial counselling</a><div class="acts"><a href="#" data-go="admin-edit">Edit</a> | <a href="#">Quick edit</a> | <a href="#" class="del">Bin</a> | <a href="#" data-go="service">View</a></div></td><td>National Debt Helpline</td><td class="muted">Money and debt</td><td class="muted">Australia-wide</td><td><span class="vs ok">Verified 14/10/26</span></td><td class="muted">02/12/26</td></tr><tr><td><input type="checkbox" aria-label="Select Hardship Utility Grant Scheme"></td><td class="t"><a href="#" data-go="admin-edit">Hardship Utility Grant Scheme</a></td><td>WA Department of Communities</td><td class="muted">Money and debt, Housing</td><td class="muted">All of WA</td><td><span class="vs ok">Verified 02/09/26</span></td><td class="muted">02/09/26</td></tr><tr><td><input type="checkbox" aria-label="Select Legal information line"></td><td class="t"><a href="#" data-go="admin-edit">Legal information line</a></td><td>Legal Aid WA</td><td class="muted">Legal</td><td class="muted">All of WA</td><td><span class="vs warn">Overdue, last 21/08/25</span></td><td class="muted">21/08/25</td></tr><tr><td><input type="checkbox" aria-label="Select Homelessness entry point"></td><td class="t"><a href="#" data-go="admin-edit">Homelessness entry point</a></td><td>Entrypoint Perth</td><td class="muted">Housing</td><td class="muted">Perth metro</td><td><span class="vs ok">Verified 30/11/26</span></td><td class="muted">30/11/26</td></tr><tr><td><input type="checkbox" aria-label="Select Emergency food relief"></td><td class="t"><a href="#" data-go="admin-edit">Emergency food relief</a></td><td>Foodbank WA</td><td class="muted">Food and emergency relief</td><td class="muted">Perth and regional</td><td><span class="vs none">Not yet verified</span></td><td class="muted">18/11/26</td></tr><tr><td><input type="checkbox" aria-label="Select Interpreter service"></td><td class="t"><a href="#" data-go="admin-edit">Interpreter service</a></td><td>TIS National</td><td class="muted">Centrelink and payments, Health</td><td class="muted">Australia-wide</td><td><span class="vs ok">Verified 05/11/26</span></td><td class="muted">05/11/26</td></tr></tbody>
+          </table></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- WP: edit a service (classic screen, fields only, no block editor) -->
+    <div class="wpa wpa-edit" aria-label="Edit service">
+      <div class="wpa-bar"><span class="brand"><span class="disc"></span>Referral Tool</span><a href="#" data-go="finder" style="color:#dce8f1;text-decoration:none">Open the tool</a><span style="color:#dce8f1">+ New service</span><span class="sp"></span><span class="me"><i>SR</i>Sam R., Coordinator</span></div>
+      <div class="wpa-body">
+        <nav class="wpa-menu" aria-label="Admin menu">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Dashboard</a>
+          <a href="#" class="cur" data-go="admin-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Services</a>
+          <div class="sub"><a href="#" class="cur" data-go="admin-list">All services</a><a href="#" data-go="admin-edit">Add service</a><a href="#">Needs</a><a href="#">Regions</a><a href="#">Who it is for</a></div>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg>Organisations</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v12M18 9v12M6 15a6 6 0 0 0 12-6"/></svg>Referral pathways</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>Needs checking<span class="n">7</span></a>
+          <div class="gap"></div>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5"/></svg>Files</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-2-2.8M4 19v-1a3 3 0 0 1 2-2.8"/></svg>Staff and volunteers</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.4-1.4M5.6 18.4 7 17M17 17l1.4 1.4M5.6 5.6 7 7"/></svg>Settings</a>
+        </nav>
+        <main class="wpa-main">
+          <div class="wpa-title"><h1>Edit service</h1><button type="button" class="wpa-btn">Add service</button><a href="#" data-go="admin-list" style="margin-left:auto;color:#0069a4;text-decoration:none;font-weight:600">Back to all services</a></div>
+          <div class="wpe2">
+            <div class="wpe2-main">
+              <div class="wpe2-name">
+                <input id="f-title" value="Financial counselling" aria-label="Service name">
+                <span>Link: referral.cabwa.com.au/services/financial-counselling/ <a href="#" data-go="service">View</a></span>
+              </div>
+              <section class="wpe-box">
+                <h2>About <span>What volunteers read first</span></h2>
+                <div class="wpe-fields">
+                  <label class="w3">Summary <small>One line, shown in search results</small><input id="f-ex" value="Free phone advice on debts, payment plans and hardship arrangements."></label>
+                  <label class="w3">What it is <small>Plain language, two or three sentences</small><textarea id="f-about" rows="3">Free, confidential phone advice from qualified financial counsellors on debts, payment plans and hardship arrangements with landlords, banks and utilities.</textarea></label>
+                </div>
+              </section>
+              <section class="wpe-box">
+                <h2>Referral details <span>Shown on the service page, the preview panel and the printout</span></h2>
+                <div class="wpe-fields">
+                  <div class="grp">Who and how</div>
+                  <label>Run by<select id="f-org"><option>National Debt Helpline</option></select></label>
+                  <label>How clients get in<select id="f-ref"><option>Self-referral</option></select></label>
+                  <label>Cost<input id="f-cost" value="Free"></label>
+                  <label class="w2">Who is eligible <small>One per line, prints as a checklist</small><textarea id="f-elig" rows="3">Anyone in Australia with money problems
+No income test</textarea></label>
+                  <label>Languages and interpreters<input id="f-lang" value="Via TIS National, 131 450"></label>
+                  <label class="w3">How to refer <small>One step per line</small><textarea id="f-how" rows="2">Have bills, creditor letters and income details ready
+Call and ask for a WA financial counsellor for face-to-face help</textarea></label>
+                  <div class="grp">Contact</div>
+                  <label>Phone<input id="f-ph" value="1800 007 007"></label>
+                  <label>Other phone<input id="f-ph2" placeholder="After hours or freecall"></label>
+                  <label>Opening hours<input id="f-hrs" value="Mon to Fri, 9.30am to 4.30pm"></label>
+                  <label>Website<input id="f-web" value="ndh.org.au"></label>
+                  <label class="w2">Email<input id="f-em" placeholder="Optional"></label>
+                  <div class="grp">Accuracy</div>
+                  <label>Last verified<span class="inline"><input id="f-ver" value="14/10/2026"><button type="button" class="wpa-btn">Verified today</button></span></label>
+                  <label class="w2">Verification notes <small>Staff only, never shown to volunteers</small><input id="f-vn" value="Checked hours against the provider's website."></label>
+                </div>
+              </section>
+            </div>
+            <aside class="wpe2-side">
+              <section class="wpe-box">
+                <h2>Publish</h2>
+                <div class="wpe-panel"><div class="kv">Status <b>Published</b></div><div class="kv">Last changed <b>02/12/26 by Sam R.</b></div><div class="kv">History <b>6 earlier versions</b></div></div>
+                <div class="wpe-panel" style="border-bottom:0;display:flex;justify-content:space-between;align-items:center"><a href="#" style="color:#b32d2e;text-decoration:none">Move to bin</a><button type="button" class="wpa-btn primary">Update</button></div>
+              </section>
+              <section class="wpe-box"><h2>Needs</h2><div class="wpe-panel" style="border-bottom:0"><div class="checks2">
+                <label><input type="checkbox" checked> Money and debt</label><label><input type="checkbox" checked> Housing</label><label><input type="checkbox"> Legal</label><label><input type="checkbox"> Centrelink and payments</label><label><input type="checkbox"> Food and emergency relief</label></div></div></section>
+              <section class="wpe-box"><h2>Who it is for</h2><div class="wpe-panel" style="border-bottom:0"><div class="checks2">
+                <label><input type="checkbox" checked> Everyone</label><label><input type="checkbox"> Families</label><label><input type="checkbox"> Seniors</label></div></div></section>
+              <section class="wpe-box"><h2>Regions</h2><div class="wpe-panel" style="border-bottom:0"><div class="checks2"><label><input type="checkbox" checked> Australia-wide</label><label><input type="checkbox"> Perth metro</label><label><input type="checkbox"> Regional WA</label></div></div></section>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  <div class="stage-cap"><span id="stage-size">Shown at 1920 x 1080</span><span>Use Actual size to see it 1:1 and scroll sideways.</span></div>
+
+  <!-- ===================== DECISIONS ===================== -->
+  <section class="decisions">
+    <h2>Choices to make</h2>
+    <div class="dgrid">
+      <article class="dcard">
+        <h3>1. Overall direction</h3>
+        <p>How the tool feels day to day. Mixing is fine: a direction's layout with another's type.</p>
+        <ul class="opts">
+          <li class="rec"><b>D. Workspace + Community</b> your pick: app shell, friendly finish</li>
+          <li><b>A. Clear Desk</b> calm, light, brand blue, works on a front-desk tablet</li>
+          <li><b>B. Workspace</b> dense, sidebar app, fastest for phone-line volunteers</li>
+          <li><b>C. Community</b> warm, big type, closest to the current brand</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>2. How results are shown</h3>
+        <p>Cards are easier to scan by eye. A list fits more on screen during a call.</p>
+        <ul class="opts">
+          <li class="rec"><b>List with a cards toggle</b> remembered per person</li>
+          <li><b>Cards only</b></li>
+          <li><b>List only</b></li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>2b. Previewing a result</h3>
+        <p>Going through options fast without losing your place in the list.</p>
+        <ul class="opts">
+          <li class="rec"><b>Side sheet</b> beside the list, keyboard to step, bottom sheet on tablets and phones</li>
+          <li><b>Full page</b> every click leaves the list</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>3. Typeface</h3>
+        <p>Atkinson Hyperlegible was designed by the Braille Institute so similar letters are hard to confuse. Good for older volunteers and clients reading over a shoulder.</p>
+        <ul class="opts">
+          <li class="rec"><b>Poppins + Atkinson Hyperlegible</b> keeps today's heading font</li>
+          <li><b>Plus Jakarta Sans + Atkinson Hyperlegible</b></li>
+          <li><b>Figtree throughout</b> one family, more compact</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>4. Where the yellow goes</h3>
+        <p>CAB yellow on white fails contrast for text, so it can't carry words. It works as a highlight.</p>
+        <ul class="opts">
+          <li class="rec"><b>Highlights only</b> focus rings, "on handout" state, counts</li>
+          <li><b>Also decorative</b> logo circles and hero rings, as in C</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>5. Printing</h3>
+        <p>What a client walks out with. Both print cleanly in black and white.</p>
+        <ul class="opts">
+          <li class="rec"><b>A4 client handout</b> chosen services, big phone numbers, notes box</li>
+          <li><b>Plus a single-service print</b> full details for staff files</li>
+          <li><b>Plus a pathway print</b> step list for training</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>6. Keeping information accurate</h3>
+        <p>The brief asks for accurate, consistent information. Every record carries who checked it and when.</p>
+        <ul class="opts">
+          <li class="rec"><b>12-month check cycle</b> amber "check before use" after that; verified records show no badge in lists</li>
+          <li><b>6-month cycle</b> for helplines and crisis services only</li>
+          <li><b>"Report a problem" link</b> on every record, goes to the editors' queue</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>7. Who can see and edit</h3>
+        <p>Internal only, so every page needs a sign-in.</p>
+        <ul class="opts">
+          <li class="rec"><b>Volunteers read, coordinators edit</b> WordPress roles</li>
+          <li><b>Everyone can suggest edits</b> coordinators approve</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>9. Branded admin</h3>
+        <p>Coordinators keep content up to date in WordPress. It should feel like part of the same tool.</p>
+        <ul class="opts">
+          <li class="rec"><b>Own colour scheme and sign-in page</b> plain CSS, survives WordPress updates</li>
+          <li class="rec"><b>Fields only, no block editor</b> for services, organisations and pathways: every record has the same shape, nothing to lay out</li>
+          <li class="rec"><b>Trimmed menu</b> hide Posts, Comments, Appearance and Tools for coordinators</li>
+          <li><b>Fully custom admin pages</b> more work, harder to maintain</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>11. Signing in</h3>
+        <p>CABWA runs Microsoft 365, so staff sign in with their work account through Microsoft's own page. Their password never touches this site.</p>
+        <ul class="opts">
+          <li class="rec"><b>Sign in with Microsoft</b> roles come from 365 groups; leaving CAB removes access</li>
+          <li class="rec"><b>Shared computer option</b> always asks which account, full sign-out</li>
+          <li class="rec"><b>One administrator sign-in</b> a local account for when Microsoft is unavailable</li>
+          <li><b>Volunteers without 365</b> free Entra accounts, or local accounts with email codes</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>10. Referral records</h3>
+        <p>Every printout saves a referral, so the numbers come from real referrals, not page views.</p>
+        <ul class="opts">
+          <li class="rec"><b>All contact details optional</b> a referral can be saved with no name at all</li>
+          <li class="rec"><b>Code CAB-XXX-XXX-NNN</b> about 550 billion codes; the last digit is a check digit</li>
+          <li class="rec"><b>Remove contact details after 12 months</b> keep the de-identified numbers</li>
+          <li class="rec"><b>Return visits stay under one code</b> each visit keeps its own services, notes and staff member</li>
+          <li><b>Look up by phone too</b> only when the client agreed to keep it</li>
+        </ul>
+      </article>
+      <article class="dcard">
+        <h3>8. Dark mode</h3>
+        <p>Nice for evening shifts, but doubles the design checking.</p>
+        <ul class="opts">
+          <li class="rec"><b>Not in the first prototype</b></li>
+          <li><b>Follow the device setting</b></li>
+        </ul>
+      </article>
+    </div>
+    <p style="margin:0;color:var(--muted);font-size:13px">Sample services use real national helpline numbers for realism. Nothing here has been checked with the providers yet.</p>
+  </section>
+</div>
+
+<script>
+(() => {
+  const mock = document.getElementById('mock');
+  const urls = { finder: 'referral.cabwa.com.au/?q=behind+on+rent', service: 'referral.cabwa.com.au/services/financial-counselling/', handout: 'referral.cabwa.com.au/handout/', login: 'referral.cabwa.com.au/wp-login.php', referral: 'referral.cabwa.com.au/referrals/', analytics: 'referral.cabwa.com.au/analytics/?period=quarter', 'admin-list': 'referral.cabwa.com.au/wp-admin/edit.php?post_type=cabwa_service', 'admin-edit': 'referral.cabwa.com.au/wp-admin/post.php?post=128&action=edit' };
+  const blurbs = {
+    a: '<strong>Clear Desk.</strong> Light and calm, with lots of room. A top bar, a big search, needs as quick tiles and results as cards. CAB blue does the work; yellow only marks what you have picked. The most modern of the three without losing the brand.',
+    b: '<strong>Workspace.</strong> Feels like an app, not a website. A dark sidebar keeps handout and review counts always in view, and results are a dense list you can scan mid-call. Best for experienced volunteers doing dozens of lookups a shift.',
+    d: '<strong>Workspace + Community, calmer.</strong> The Workspace sidebar and results list, with Community\'s Poppins headings and rounded shapes. No decoration: one search box, needs as a single row of pills, one line pointing to a matching pathway. Click any result and its details open in a sheet beside the list; step through with the arrows or the Up and Down keys. The printout lives in the sidebar as an in-tray: drag rows into it, or press P in the sheet. Rows on the printout get a small yellow printer mark.',
+    c: '<strong>Community.</strong> Friendly and bold. Bigger type, rounded shapes, the logo\'s yellow circle in the header, need tiles you can hit on a touchscreen. Closest to today\'s brand, and the easiest for new volunteers.'
+  };
+  const services = [
+    { id: 'ndh', t: 'Financial counselling', o: 'National Debt Helpline', s: 'Free phone advice on debts, payment plans and hardship arrangements.', ph: '1800 007 007', acc: 'Self-referral', area: 'Australia-wide', b: ['ok', 'Verified 14/10/26'], say: 'Ask for a WA financial counsellor. Have your bills and rent ledger ready.',
+      hours: 'Mon to Fri, 9.30am to 4.30pm', cost: 'Free', about: 'Free, confidential phone advice from qualified financial counsellors on debts, payment plans and hardship arrangements with landlords, banks and utilities.',
+      elig: ['Anyone in Australia with money problems', 'No income test'], how: ['Have bills, creditor letters and income details ready', 'Call and ask for a WA financial counsellor for face-to-face help'] },
+    { id: 'hugs', t: 'Hardship Utility Grant Scheme', o: 'WA Department of Communities', s: 'Grants toward overdue power and water bills for people in hardship.', ph: 'Via a counsellor', acc: 'Professional referral', area: 'All of WA', b: ['ok', 'Verified 02/09/26'], say: 'A financial counsellor or your power company applies for you.',
+      hours: 'Applied for by a counsellor', cost: 'Free', about: 'WA Government grants toward overdue electricity, gas and water bills for households in financial hardship.',
+      elig: ['Has a utility account in WA', 'In hardship and on a payment plan with the provider'], how: ['Refer to a financial counsellor, who applies for the client', 'Or the client asks their utility provider about HUGS'] },
+    { id: 'legal', t: 'Legal information line', o: 'Legal Aid WA', s: 'Free legal information and referral, including tenancy and eviction.', ph: '1300 650 579', acc: 'Self-referral', area: 'All of WA', b: ['warn', 'Check before use, last 21/08/25'], say: 'Have any notices from your landlord with you when you call.',
+      hours: 'Mon to Fri, business hours', cost: 'Free', about: 'Free legal information and referral by phone, including tenancy, debt and family law. Can book advice appointments.',
+      elig: ['Anyone in WA', 'Advice appointments may be means tested'], how: ['Client calls and explains the issue', 'Have any notices or letters ready'] },
+    { id: 'entry', t: 'Homelessness entry point', o: 'Entrypoint Perth', s: 'Assessment and referral for people at risk of losing their home.', ph: '1800 124 684', acc: 'Self or professional', area: 'Perth metro', b: ['ok', 'Verified 30/11/26'], say: 'Call as early as you can. Tell them if you have a notice to leave.',
+      hours: 'Mon to Fri, business hours', cost: 'Free', about: 'Assessment and referral for people who are homeless or at risk of losing their home in the Perth metro area.',
+      elig: ['Homeless or at risk of homelessness', 'Living in the Perth metro area'], how: ['Client calls, or a worker refers with consent', 'Mention any notice to leave and its date'] },
+    { id: 'food', t: 'Emergency food relief', o: 'Foodbank WA', s: 'Food hampers through partner agencies and school breakfast programs.', ph: 'Through an agency', acc: 'Professional referral', area: 'Perth and regional', b: ['none', 'Not yet verified'], say: 'Ask the agency that referred you for a food voucher or hamper.',
+      hours: 'Varies by agency', cost: 'Free', about: 'Food hampers and vouchers given out through a network of partner charities and agencies.',
+      elig: ['Referred by a partner agency'], how: ['Find the nearest partner agency', 'The agency gives the hamper or voucher'] },
+    { id: 'tis', t: 'Interpreter service', o: 'TIS National', s: 'Phone interpreting in 150+ languages, free for many community services.', ph: '131 450', acc: 'Self-referral', area: 'Australia-wide', b: ['ok', 'Verified 05/11/26'], say: 'Say which language you need and the service you want to call.',
+      hours: '24 hours, 7 days', cost: 'Free for eligible services', about: 'Phone and on-site interpreting in more than 150 languages. Free for many community and non-profit services.',
+      elig: ['Anyone who needs an interpreter to use a service'], how: ['Client or worker calls and names the language', 'TIS joins an interpreter to the call'] }
+  ];
+  let openIdx = -1;
+  // Return visit: services from the last visit, each with what happened to it.
+  let visit = null;
+  const outcome = {};
+  const picked = new Set(['ndh', 'entry']);
+  const notes = { ndh: 'Ask for a WA financial counsellor and mention the rent arrears.' };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function renderResults() {
+    document.getElementById('results').innerHTML = '<div class="list-head" aria-hidden="true"><span>Service</span><span>Phone</span><span>Access</span><span></span><span></span></div>' + services.map((x, i) => `
+      <article class="card" data-open="${i}" data-id="${x.id}">
+        <label class="pick"><input type="checkbox" data-pick="${x.id}" aria-label="Add ${esc(x.t)} to printout"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+        <div><h3><a href="#" draggable="false">${esc(x.t)}</a></h3><p class="org">${esc(x.o)}</p></div>
+        <p class="sum">${esc(x.s)}</p>
+        <dl class="facts"><div><dt>Phone</dt><dd>${esc(x.ph)}</dd></div><div><dt>Access</dt><dd>${esc(x.acc)}</dd></div><div><dt>Area</dt><dd>${esc(x.area)}</dd></div></dl>
+        <div class="card-foot"><span class="badge ${x.b[0]}">${esc(x.b[1])}</span><span class="stat has-tip ${x.b[0]}" tabindex="0" aria-label="${esc(x.b[1])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">${x.b[0] === 'warn' ? '<path d="M12 7v6M12 17h.01"/>' : '<path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 17h.01"/>'}</svg><span class="tip" role="tooltip">${esc(x.b[1])}</span></span></div>
+      </article>`).join('');
+  }
+  function renderHandout() {
+    const items = services.filter(x => picked.has(x.id));
+    document.getElementById('ho-items').innerHTML = items.length ? items.map(x => `
+      <div class="item"><h3>${esc(x.t)}${visit && !visit.prev.includes(x.id) ? '<span class="tag-new">New today</span>' : ''}<br><span style="font-weight:400;font-size:12px;color:#444">${esc(x.o)}</span></h3>
+      <div class="ph">${esc(x.ph)}<small>${esc(x.acc)}</small></div>
+      <p><b>When you call:</b> ${esc(x.say)}</p>${notes[x.id] ? `<p class="note"><b>Note from us:</b> ${esc(notes[x.id])}</p>` : ''}</div>`).join('') : '<p class="empty">No services on the handout yet. Add some from the search results.</p>';
+    const safe = document.getElementById('safe').checked;
+    const name = safe ? '' : document.getElementById('client').value.trim();
+    document.getElementById('ho-title').textContent = name ? `Services that can help you, ${name}` : 'Services that can help you';
+    document.getElementById('ho-meta').innerHTML = safe ? 'Prepared 02/12/26' : 'Prepared 02/12/26<br>by Jo M., volunteer';
+    document.getElementById('ref-code').textContent = visit ? visit.code : newCode;
+    document.getElementById('rec-client').style.display = visit ? 'none' : 'grid';
+    document.getElementById('rec-title').textContent = visit ? `Visit ${visit.n}` : 'Referral record';
+    document.getElementById('rec-sub').textContent = visit ? `Adds to ${visit.code}. Client details are already on file.` : 'Saved when you print. Only staff can look it up.';
+    document.getElementById('save-ref').lastChild.textContent = visit ? `Save visit ${visit.n} and print` : 'Save referral and print';
+    document.getElementById('ho-note').textContent = visit ? 'Same reference code as last time. The new sheet lists everything still current.' : 'Saving makes a referral record and a reference code for the client. Every contact detail is optional.';
+  }
+  function openSheet(i) {
+    if (i < 0 || i >= services.length) return;
+    openIdx = i;
+    const x = services[i];
+    document.getElementById('sheet-pos').textContent = `${i + 1} of ${services.length}`;
+    document.getElementById('sheet-body').innerHTML = `
+      <div><h2>${esc(x.t)}</h2><p class="org">${esc(x.o)}</p></div>
+      <div class="row"><span class="badge ${x.b[0]}" style="display:inline-block">${esc(x.b[1])}</span><span class="badge none">${esc(x.acc)}</span><span class="badge none">${esc(x.cost)}</span></div>
+      <div><div class="big">${esc(x.ph)}</div><div class="sub">${esc(x.hours)}</div></div>
+      <p>${esc(x.about)}</p>
+      <div><h3>Who is eligible</h3><ul class="checks">${x.elig.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>
+      <div><h3>How to refer</h3><ol class="steps">${x.how.map(e => `<li>${esc(e)}</li>`).join('')}</ol></div>`;
+    document.getElementById('sheet-add').dataset.toggle = x.id;
+    document.getElementById('sheet-note').value = notes[x.id] || '';
+    document.querySelector('[data-step="-1"]').disabled = i === 0;
+    document.querySelector('[data-step="1"]').disabled = i === services.length - 1;
+    mock.classList.add('sheet-open');
+    document.querySelectorAll('.card[data-open]').forEach(c => c.classList.toggle('active', +c.dataset.open === i));
+    const active = document.querySelector('.card.active');
+    const scroller = mock.querySelector('.main');
+    if (active && scroller) {
+      const a = active.getBoundingClientRect(), r = scroller.getBoundingClientRect(), sc = a.height / active.offsetHeight || 1;
+      if (a.top < r.top) scroller.scrollTop -= (r.top - a.top) / sc + 8;
+      else if (a.bottom > r.bottom) scroller.scrollTop += (a.bottom - r.bottom) / sc + 8;
+    }
+    syncCounts();
+  }
+  function closeSheet() {
+    openIdx = -1;
+    mock.classList.remove('sheet-open');
+    document.querySelectorAll('.card.active').forEach(c => c.classList.remove('active'));
+  }
+  document.addEventListener('keydown', e => {
+    if (openIdx < 0 || mock.dataset.screen !== 'finder') return;
+    if (e.key === 'Escape') { if (e.target.id === 'sheet-note') { e.target.blur(); return; } closeSheet(); return; }
+    if (e.target.matches('input, textarea')) return;
+    if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); openSheet(openIdx + 1); }
+    else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); openSheet(openIdx - 1); }
+    else if (e.key === 'p') { const id = services[openIdx].id; picked.has(id) ? picked.delete(id) : picked.add(id); syncCounts(); }
+  });
+
+  // Drag a result row into the sidebar tray. Pointer-based: a small label follows
+  // the pointer, the tray lights up as soon as a drag starts, and a short move
+  // under 6px still counts as a click that opens the preview.
+  const tray = document.getElementById('tray');
+  const printerSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>';
+  let drag = null;
+  let suppressClick = false;
+  function endDrag(commit) {
+    const d = drag;
+    drag = null;
+    if (!d || !d.ghost) return;
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 0);
+    d.card.classList.remove('dragging');
+    mock.classList.remove('is-dragging');
+    tray.classList.remove('over');
+    if (commit && d.over) {
+      picked.add(d.id);
+      syncCounts();
+      const r = tray.getBoundingClientRect();
+      d.ghost.classList.add('landing');
+      d.ghost.style.transform = `translate(${r.left + 12}px, ${r.top + 12}px) scale(0.6)`;
+    }
+    d.ghost.style.opacity = '0';
+    setTimeout(() => d.ghost.remove(), 220);
+  }
+  document.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.pointerType === 'touch') return;
+    const card = e.target.closest('.card[data-id]');
+    if (!card || e.target.closest('.pick')) return;
+    drag = { card, id: card.dataset.id, x: e.clientX, y: e.clientY, ghost: null, over: false };
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.ghost) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      const s = services.find(x => x.id === drag.id);
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'drag-chip';
+      drag.ghost.innerHTML = `${printerSvg}<span>${esc(s.t)}</span>`;
+      document.body.appendChild(drag.ghost);
+      drag.card.classList.add('dragging');
+      mock.classList.add('is-dragging');
+    }
+    drag.ghost.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 10}px)`;
+    const r = tray.getBoundingClientRect();
+    drag.over = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    tray.classList.toggle('over', drag.over);
+  });
+  document.addEventListener('pointerup', () => endDrag(true));
+  document.addEventListener('pointercancel', () => endDrag(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag && drag.ghost) { drag.over = false; endDrag(false); } });
+
+  document.getElementById('sheet-note').addEventListener('input', e => {
+    if (openIdx < 0) return;
+    const id = services[openIdx].id;
+    if (e.target.value.trim()) notes[id] = e.target.value; else delete notes[id];
+  });
+  // Adding from the panel opens the note straight away
+  document.getElementById('sheet-add').addEventListener('click', () => {
+    setTimeout(() => { if (document.getElementById('sheet').classList.contains('on-printout')) document.getElementById('sheet-note').focus({ preventScroll: true }); }, 0);
+  });
+
+  let lastCount = -1;
+  function syncCounts() {
+    document.querySelectorAll('[data-pick]').forEach(cb => { cb.checked = picked.has(cb.dataset.pick); });
+    if (lastCount >= 0 && picked.size > lastCount) {
+      const n = document.querySelector('.tray-head .n');
+      n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
+    }
+    lastCount = picked.size;
+    if (openIdx >= 0) document.getElementById('sheet').classList.toggle('on-printout', picked.has(services[openIdx].id));
+    document.querySelectorAll('[data-count]').forEach(el => el.textContent = picked.size);
+    document.querySelectorAll('[data-toggle]').forEach(b => {
+      const on = picked.has(b.dataset.toggle);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'Remove from printout' : 'Add to printout';
+    });
+    document.querySelectorAll('.card[data-id]').forEach(c => c.classList.toggle('picked', picked.has(c.dataset.id)));
+    const items = services.filter(x => picked.has(x.id));
+    document.getElementById('tray-list').innerHTML = items.map(x => `<li><button type="button" data-pm>${esc(x.t)}</button></li>`).join('');
+    document.getElementById('tray-visit').hidden = !visit;
+    if (visit) { document.getElementById('tv-code').textContent = visit.code; document.getElementById('tv-n').textContent = visit.n; }
+    if (mock.classList.contains('pm-open')) renderModal();
+    document.getElementById('tray-empty').hidden = items.length > 0;
+    document.querySelector('.tray-open').disabled = items.length === 0 && !visit;
+  }
+  function setScreen(s) {
+    mock.dataset.screen = s;
+    document.getElementById('url').textContent = urls[s];
+    document.querySelectorAll('[data-screen]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.screen === s); });
+    document.querySelectorAll('.top nav a, .side a').forEach(a => a.classList.toggle('on', !a.classList.contains('mark') && (a.dataset.go === s || (['finder', 'service'].includes(s) && a.dataset.go === 'finder'))));
+    if (s === 'handout') renderHandout();
+  }
+  function setDir(d) {
+    mock.dataset.dir = d;
+    document.querySelectorAll('[data-dir]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.dir === d); });
+    document.getElementById('dir-blurb').innerHTML = blurbs[d];
+    try { localStorage.setItem('cabwa-dir2', d); } catch (e) {}
+  }
+
+
+  // ----- Reference codes: CAB-XXX-XXX-NNC, C is a check digit -----
+  const ALPHA = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // 32 symbols, no 0 O 1 I
+  const W = [3, 7, 9, 1, 3, 7, 9, 1];
+  function checkDigit(mixed6, two) {
+    const vals = [...mixed6].map(c => ALPHA.indexOf(c)).concat([...two].map(Number));
+    return vals.reduce((a, v, i) => a + v * W[i], 0) % 10;
+  }
+  const makeCode = (m, d) => `CAB-${m.slice(0, 3)}-${m.slice(3)}-${d}${checkDigit(m, d)}`;
+  const newCode = makeCode('7KQM3P', '41');
+  const oldCode = makeCode('R8W2HT', '07');
+  document.getElementById('ref-code').textContent = newCode;
+  document.getElementById('rec-code').textContent = oldCode;
+
+  function checkCode(raw) {
+    const t = raw.toUpperCase().replace(/[\s-]/g, '');
+    if (!t) return ['wait', 'Type the code from the client\'s printout. The last digit checks the rest, so a misheard character is caught.'];
+    const body = t.startsWith('CAB') ? t.slice(3) : t;
+    if (/[01OI]/.test(body.slice(0, 6))) return ['bad', 'Codes never use O, 0, I or 1 in the first two groups. Check those characters.'];
+    if (body.length < 9) return ['wait', 'Keep typing...'];
+    const m = body.match(/^([2-9A-HJ-NP-Z]{6})(\d{2})(\d)$/);
+    if (!m) return ['bad', 'That doesn\'t look like a reference code. It should look like CAB-7KQ-M3P-418.'];
+    if (checkDigit(m[1], m[2]) !== Number(m[3])) return ['bad', 'That code doesn\'t check out. A character was probably misheard; read it back to the client.'];
+    const code = makeCode(m[1], m[2]);
+    return code === oldCode ? ['ok', 'Found: 2 visits, last on 02/12/26.'] : ['bad', 'That is a valid code, but no referral uses it. Check it with the client.'];
+  }
+  const refQ = document.getElementById('ref-q');
+  function runLookup() {
+    const [state, msg] = checkCode(refQ.value);
+    const el = document.getElementById('ref-msg');
+    el.className = 'ref-msg ' + state;
+    el.textContent = msg;
+    document.getElementById('ref-rec').hidden = state !== 'ok';
+  }
+  refQ.value = oldCode;
+  refQ.addEventListener('input', runLookup);
+  runLookup();
+
+
+  // ----- Printout modal -----
+  const OUT = [['keep', 'Still needed'], ['done', 'Done'], ['nohelp', "Didn't help"]];
+  function pmItem(x, off) {
+    const prev = visit && visit.prev.includes(x.id);
+    const acts = prev
+      ? `<div class="seg2" role="group" aria-label="What happened with ${esc(x.t)}">${OUT.map(([k, l]) => `<button type="button" data-out="${x.id}:${k}" aria-pressed="${(outcome[x.id] || 'keep') === k}">${l}</button>`).join('')}</div>${outcome[x.id] === 'nohelp' ? '<select aria-label="Why"><option>Could not get through</option><option>Not eligible</option><option>Waitlist too long</option><option>Client changed their mind</option></select>' : ''}`
+      : `<button type="button" class="btn" data-toggle="${x.id}">Remove from printout</button>`;
+    return `<div class="pm-item${off ? ' off' : ''}"><h4>${esc(x.t)}${visit && !prev ? '<span class="tag-new">New today</span>' : ''}<small>${esc(x.o)}</small></h4><div class="ph">${esc(x.ph)}</div>
+      ${off ? '' : `<textarea rows="2" data-note="${x.id}" placeholder="Note for the client (optional)">${esc(notes[x.id] || '')}</textarea>`}
+      <div class="pm-acts">${acts}</div></div>`;
+  }
+  function renderModal() {
+    const on = services.filter(x => picked.has(x.id));
+    const off = visit ? services.filter(x => visit.prev.includes(x.id) && !picked.has(x.id)) : [];
+    document.getElementById('pm-title').textContent = visit ? `Printout, visit ${visit.n}` : 'Printout';
+    document.getElementById('pm-sub').textContent = visit ? `${visit.code}. Say what happened with each service from last time, then add anything new.` : "What goes on the client's sheet";
+    let h = on.length ? (visit ? '<h3 class="grp">On the new sheet</h3>' : '') + on.map(x => pmItem(x, false)).join('') : '<p class="pm-empty">Nothing on the sheet yet. Find a service and add it.</p>';
+    if (off.length) h += '<h3 class="grp">Taken off this sheet</h3>' + off.map(x => pmItem(x, true)).join('');
+    document.getElementById('pm-body').innerHTML = h;
+    document.getElementById('pm-count').textContent = `${on.length} on the sheet`;
+    document.querySelector('[data-pm-print]').disabled = !on.length;
+  }
+  let pmReturn = null;
+  function openModal() {
+    pmReturn = document.activeElement;
+    closeSheet(); renderModal(); mock.classList.add('pm-open');
+    document.getElementById('pm-title').setAttribute('tabindex', '-1');
+    document.getElementById('pm-title').focus({ preventScroll: true });
+  }
+  function closeModal() {
+    if (!mock.classList.contains('pm-open')) return;
+    mock.classList.remove('pm-open');
+    if (pmReturn && document.contains(pmReturn)) pmReturn.focus({ preventScroll: true });
+  }
+  document.getElementById('pm').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...document.querySelectorAll('#pm button:not([disabled]), #pm textarea, #pm select')];
+    if (!f.length) return;
+    if (e.shiftKey && (document.activeElement === f[0] || document.activeElement.id === 'pm-title')) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  document.getElementById('pm-body').addEventListener('input', e => { const t = e.target.closest('[data-note]'); if (t) notes[t.dataset.note] = t.value; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mock.classList.contains('pm-open')) { e.stopImmediatePropagation(); closeModal(); } }, true);
+
+  function startVisit() {
+    visit = { code: oldCode, n: 3, prev: ['ndh', 'entry', 'legal'] };
+    picked.clear(); visit.prev.forEach(id => picked.add(id));
+    Object.keys(outcome).forEach(k => delete outcome[k]);
+    notes.legal = "Bring the landlord's letter dated 28/11.";
+    const ci = document.getElementById('c-int'); ci.value = '';
+    syncCounts(); setScreen('finder'); openModal();
+  }
+  function stopVisit() {
+    visit = null; picked.clear(); ['ndh', 'entry'].forEach(id => picked.add(id));
+    const ci = document.getElementById('c-int'); ci.value = ci.dataset.first;
+    syncCounts(); closeModal(); if (mock.dataset.screen === 'handout') renderHandout();
+  }
+  document.getElementById('start-visit').addEventListener('click', startVisit);
+  document.getElementById('stop-visit').addEventListener('click', stopVisit);
+
+
+  // ----- Tour: a few short steps for new volunteers, on the real screens -----
+  const TOUR = [
+    { screen: 'finder', el: '.s-finder .search', h: 'Start with what they need', p: 'Type it in the client\'s own words. "Behind on rent" finds the same services as "tenancy".' },
+    { screen: 'finder', el: '.needs', h: 'Or browse by need', p: 'Pick one or more to narrow the list.' },
+    { screen: 'finder', el: '#results .card', h: 'One row per service', p: 'Tick the box to add a service to the printout. Click anywhere else on the row to preview it; the Up and Down keys step through the rest.' },
+    { screen: 'finder', sheet: true, el: '.sheet-foot', h: 'Add it to the printout', p: 'Add to printout puts it on the client\'s sheet. A note box opens for anything you want to tell them.' },
+    { screen: 'finder', el: '#tray', dark: true, h: 'Your printout collects here', p: 'Open it to check the list, write notes, or take services off. You can also drag a row straight in.' },
+    { screen: 'handout', el: '.rec-form', h: 'Saving makes a referral', p: 'Everything about the client is optional. Internal notes stay with staff and never print.' },
+    { screen: 'handout', el: '.paper .ref', h: 'The client keeps this code', p: 'If they come back, you can see what they were given last time.' },
+    { screen: 'referral', el: '.ref-top .search', h: 'When they come back', p: 'Type their code here, then press Record a visit. You can restart this tour any time from Tour, next to your name.' }
+  ];
+  let tourIdx = -1, tourReturn = null;
+  const tRing = document.getElementById('tour-ring'), tPop = document.getElementById('tour-pop');
+  function placeTour() {
+    if (tourIdx < 0) return;
+    const st = TOUR[tourIdx], target = mock.querySelector(st.el);
+    if (!target) return;
+    const mr = mock.getBoundingClientRect(), sc = mr.width / mock.offsetWidth || 1, r = target.getBoundingClientRect();
+    const x = (r.left - mr.left) / sc, y = (r.top - mr.top) / sc, w = r.width / sc, h = r.height / sc, pad = 6;
+    Object.assign(tRing.style, { left: x - pad + 'px', top: y - pad + 'px', width: w + pad * 2 + 'px', height: h + pad * 2 + 'px' });
+    tRing.classList.toggle('dark', !!st.dark);
+    const W = mock.offsetWidth, H = mock.offsetHeight, pw = 340, ph = tPop.offsetHeight, gap = 18;
+    let px, py;
+    if (x + w + gap + pw < W - 16) { px = x + w + gap; py = y; }
+    else if (y + h + gap + ph < H - 16) { px = x; py = y + h + gap; }
+    else if (x - gap - pw > 16) { px = x - gap - pw; py = y; }
+    else { px = x; py = y - gap - ph; }
+    tPop.style.left = Math.max(16, Math.min(px, W - pw - 16)) + 'px';
+    tPop.style.top = Math.max(16, Math.min(py, H - ph - 16)) + 'px';
+  }
+  function showTour(i) {
+    tourIdx = Math.max(0, Math.min(i, TOUR.length - 1));
+    const st = TOUR[tourIdx];
+    closeModal();
+    if (mock.dataset.screen !== st.screen) setScreen(st.screen);
+    if (st.screen === 'finder') st.sheet ? openSheet(0) : closeSheet();
+    document.getElementById('tour-h').textContent = st.h;
+    document.getElementById('tour-p').textContent = st.p;
+    document.getElementById('tour-n').textContent = `${tourIdx + 1} of ${TOUR.length}`;
+    tPop.querySelector('[data-tour-back]').hidden = tourIdx === 0;
+    tPop.querySelector('[data-tour-next]').textContent = tourIdx === TOUR.length - 1 ? 'Finish' : 'Next';
+    tPop.setAttribute('aria-label', `Tour, step ${tourIdx + 1} of ${TOUR.length}`);
+    tRing.hidden = tPop.hidden = false;
+    placeTour();
+    tPop.querySelector('[data-tour-next]').focus({ preventScroll: true });
+  }
+  function startTour() { tourReturn = document.activeElement; showTour(0); }
+  function endTour() {
+    tourIdx = -1; tRing.hidden = tPop.hidden = true;
+    setScreen('finder'); closeSheet();
+    if (tourReturn && document.contains(tourReturn)) tourReturn.focus({ preventScroll: true });
+  }
+  tPop.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); endTour(); }
+    else if (e.key === 'ArrowRight') showTour(tourIdx + 1);
+    else if (e.key === 'ArrowLeft' && tourIdx > 0) showTour(tourIdx - 1);
+  });
+  window.addEventListener('resize', () => requestAnimationFrame(placeTour));
+
+
+  // ----- Motion -----
+  const SPIN = '<svg class="cab-spin" viewBox="0 0 20 20" aria-hidden="true"><circle class="trk" cx="10" cy="10" r="8"/><circle class="arc" cx="10" cy="10" r="8"/></svg>';
+  let bootT;
+  function playBoot() {
+    clearTimeout(bootT);
+    mock.classList.remove('booting', 'settling'); void mock.offsetWidth;
+    mock.classList.add('booting');
+    bootT = setTimeout(() => {
+      mock.classList.remove('booting'); mock.classList.add('settling');
+      bootT = setTimeout(() => mock.classList.remove('settling'), 600);
+    }, 1500);
+  }
+  function showResultsLoading(ms = 650) {
+    if (mock.dataset.screen !== 'finder') setScreen('finder');
+    const res = document.getElementById('results');
+    const row = '<div class="skel"><span class="two"><i></i><i></i></span><i></i><i></i><i></i><i class="sq"></i></div>';
+    res.setAttribute('aria-busy', 'true');
+    res.innerHTML = '<div class="list-head" aria-hidden="true"><span>Service</span><span>Phone</span><span>Access</span><span></span><span></span></div>' + row.repeat(5);
+    setTimeout(() => { renderResults(); syncCounts(); res.removeAttribute('aria-busy'); }, ms);
+  }
+  document.getElementById('results').addEventListener('change', e => {
+    const cb = e.target.closest('[data-pick]'); if (!cb) return;
+    cb.checked ? picked.add(cb.dataset.pick) : picked.delete(cb.dataset.pick);
+    syncCounts();
+  });
+
+
+  // Ctrl-click (Cmd-click on a Mac) adds a service without opening it
+  if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById('ctl-hint').textContent = 'Cmd-click a service to add it to the printout';
+
+  // ----- Printout: record form -----
+  document.querySelectorAll('.seg2').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  document.getElementById('safe').addEventListener('change', renderHandout);
+  document.getElementById('large').addEventListener('change', e => document.querySelector('.s-handout .paper').classList.toggle('large', e.target.checked));
+  document.getElementById('save-ref').addEventListener('click', e => {
+    const b = e.currentTarget, el = document.getElementById('saved');
+    if (b.dataset.busy) return;
+    const html = b.innerHTML, w = b.offsetWidth;
+    b.dataset.busy = '1'; b.style.width = w + 'px'; b.setAttribute('aria-busy', 'true');
+    b.innerHTML = SPIN + 'Saving';
+    setTimeout(() => {
+      b.innerHTML = html; b.style.width = ''; delete b.dataset.busy; b.removeAttribute('aria-busy');
+      el.innerHTML = `Saved as <b class="code">${visit ? visit.code : newCode}</b>. Printing now.`;
+      el.hidden = false;
+    }, 900);
+  });
+
+  // ----- Analytics (sample data) -----
+  const weeks = [['08/09', 38], ['15/09', 41], ['22/09', 36], ['29/09', 44], ['06/10', 47], ['13/10', 39], ['20/10', 42], ['27/10', 45], ['03/11', 40], ['10/11', 49], ['17/11', 51], ['24/11', 46]];
+  (function drawWeeks() {
+    const host = document.getElementById('wk-chart');
+    const Wd = 1200, H = 220, L = 36, B = 28, T = 10, max = 60;
+    const bw = (Wd - L) / weeks.length;
+    const y = v => T + (H - T - B) * (1 - v / max);
+    let g = '';
+    [0, 20, 40, 60].forEach(t => { g += `<line class="grid" x1="${L}" x2="${Wd}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`; });
+    weeks.forEach(([wk, v], i) => {
+      const w = Math.min(44, bw * 0.5), x = L + i * bw + (bw - w) / 2, top = y(v), base = y(0);
+      g += `<rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${base - T}" data-i="${i}"/>`;
+      g += `<path class="bar" d="M${x},${base} V${top + 4} q0,-4 4,-4 h${w - 8} q4,0 4,4 V${base} Z"/>`;
+      g += `<text class="ax" x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${wk}</text>`;
+    });
+    host.insertAdjacentHTML('beforeend', `<table class="wk-table" hidden><caption class="sr">Referrals per week</caption><thead><tr><th scope="col">Week of</th><th scope="col">Referrals</th></tr></thead><tbody>${weeks.map(([w, v]) => `<tr><td>${w}/26</td><td>${v}</td></tr>`).join('')}</tbody></table>`);
+    document.getElementById('wk-toggle').addEventListener('click', e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Show as chart' : 'Show as table'; host.toggleAttribute('data-table', on); host.querySelector('.wk-table').hidden = !on; });
+    host.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Referrals per week, 12 weeks, between 36 and 51 a week">${g}</svg>`);
+    const tip = document.getElementById('wk-tip');
+    host.addEventListener('mousemove', e => {
+      const hit = e.target.closest('.hit');
+      if (!hit) { tip.hidden = true; return; }
+      const i = +hit.dataset.i, r = host.getBoundingClientRect(), sc = r.width / host.offsetWidth || 1;
+      tip.innerHTML = `${weeks[i][1]} referrals<span>Week of ${weeks[i][0]}/26</span>`;
+      tip.style.left = ((e.clientX - r.left) / sc) + 'px';
+      tip.style.top = ((e.clientY - r.top) / sc - 10) + 'px';
+      tip.hidden = false;
+    });
+    host.addEventListener('mouseleave', () => { tip.hidden = true; });
+  })();
+  function hbars(id, rows, total) {
+    const max = Math.max(...rows.map(r => r[1]));
+    document.getElementById(id).innerHTML = rows.map(([label, v, flag]) => `
+      <li><span class="lbl">${esc(label)}${flag ? ' <span class="flag">Check overdue</span>' : ''}</span><span class="val">${total ? Math.round(v / total * 100) + '%' : v}</span>
+      <span class="track"><span class="fill" style="width:${(v / max * 100).toFixed(1)}%"></span></span></li>`).join('');
+  }
+  hbars('hb-needs', [['Money and debt', 214], ['Housing', 187], ['Legal', 142], ['Family and domestic violence', 66], ['Centrelink and payments', 58], ['Food and emergency relief', 51]]);
+  hbars('hb-svcs', [['Financial counselling', 131], ['Legal information line', 97, true], ['Homelessness entry point', 74], ['Hardship Utility Grant Scheme', 52], ['Emergency food relief', 44]]);
+  hbars('hb-out', [['Client got help', 198], ['Not followed up yet', 195], ['Could not get through', 61], ['Client did not go ahead', 52], ['Not eligible', 36]], 542);
+  hbars('hb-chan', [['Walk-in', 271], ['Phone', 206], ['Outreach', 43], ['Email', 22]], 542);
+  hbars('hb-area', [['6056 Midland area', 63], ['6000 Perth', 48], ['6107 Cannington area', 41], ['6168 Rockingham area', 37], ['Not given', 214]]);
+  hbars('hb-age', [['Under 25', 58], ['25 to 34', 103], ['35 to 54', 176], ['55 to 64', 71], ['65 and over', 62], ['Not given', 72]]);
+
+  // Scale the fixed-size screen to fit the board
+  const stage = document.getElementById('stage');
+  let dev = [1920, 1080], zoom = 'fit';
+  function fit() {
+    const [w, h] = dev;
+    mock.style.setProperty('--dev-w', w + 'px');
+    mock.style.setProperty('--dev-h', h + 'px');
+    const avail = stage.clientWidth;
+    const maxH = Math.max(420, window.innerHeight * 0.88);
+    const sc = zoom === 'actual' ? 1 : Math.min(avail / w, maxH / h, 1.25);
+    mock.style.transform = `scale(${sc})`;
+    mock.style.marginLeft = zoom === 'actual' ? '0' : Math.max(0, (avail - w * sc) / 2) + 'px';
+    stage.style.height = Math.ceil(h * sc) + 'px';
+    stage.classList.toggle('actual', zoom === 'actual');
+    if (typeof placeTour === 'function') requestAnimationFrame(placeTour);
+    document.getElementById('stage-size').textContent = `Shown at ${w} x ${h}` + (zoom === 'actual' ? ', actual size' : `, scaled to ${Math.round(sc * 100)}%`);
+  }
+  new ResizeObserver(fit).observe(stage);
+  window.addEventListener('resize', fit);
+
+  document.addEventListener('click', e => {
+    if (suppressClick) { e.preventDefault(); return; }
+    const devBtn = e.target.closest('button[data-dev]');
+    if (devBtn) { dev = devBtn.dataset.dev.split('x').map(Number); devBtn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === devBtn)); fit(); return; }
+    const zBtn = e.target.closest('button[data-zoom]');
+    if (zBtn) { zoom = zBtn.dataset.zoom; zBtn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === zBtn)); fit(); return; }
+    const dirBtn = e.target.closest('button[data-dir]');
+    if (dirBtn) return setDir(dirBtn.dataset.dir);
+    const scrBtn = e.target.closest('button[data-screen]');
+    if (scrBtn) return setScreen(scrBtn.dataset.screen);
+    const mo = e.target.closest('[data-motion]');
+    if (mo) { mo.dataset.motion === 'boot' ? playBoot() : showResultsLoading(1400); return; }
+    if (e.target.closest('[data-tour]')) { e.preventDefault(); startTour(); return; }
+    if (e.target.closest('[data-tour-end]')) { endTour(); return; }
+    if (e.target.closest('[data-tour-back]')) { showTour(tourIdx - 1); return; }
+    if (e.target.closest('[data-tour-next]')) { tourIdx === TOUR.length - 1 ? endTour() : showTour(tourIdx + 1); return; }
+    if (e.target.closest('[data-pm-close]') || e.target.classList.contains('pm')) { closeModal(); return; }
+    if (e.target.closest('[data-pm-print]')) { closeModal(); setScreen('handout'); return; }
+    if (e.target.closest('[data-find-more]')) { closeModal(); setScreen('finder'); return; }
+    if (e.target.closest('[data-pm]')) { openModal(); return; }
+    const out = e.target.closest('[data-out]');
+    if (out) { const [id, k] = out.dataset.out.split(':'); outcome[id] = k; k === 'keep' ? picked.add(id) : picked.delete(id); syncCounts(); return; }
+    const tog = e.target.closest('[data-toggle]');
+    if (tog) { const id = tog.dataset.toggle; picked.has(id) ? picked.delete(id) : picked.add(id); syncCounts(); return; }
+    const rm = e.target.closest('[data-remove]');
+    if (rm) { picked.delete(rm.dataset.remove); syncCounts(); return; }
+    if (e.target.closest('.pick')) return;
+    const step = e.target.closest('[data-step]');
+    if (step) { openSheet(openIdx + Number(step.dataset.step)); return; }
+    if (e.target.closest('[data-close]')) { closeSheet(); return; }
+    const row = e.target.closest('[data-open]');
+    if (row && (e.ctrlKey || e.metaKey) && row.dataset.id) {
+      e.preventDefault();
+      const id = row.dataset.id; picked.has(id) ? picked.delete(id) : picked.add(id); syncCounts(); return;
+    }
+    if (row) { e.preventDefault(); +row.dataset.open === openIdx ? closeSheet() : openSheet(+row.dataset.open); return; }
+    const viewBtn = e.target.closest('button[data-view]');
+    if (viewBtn) { mock.dataset.view = viewBtn.dataset.view; viewBtn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === viewBtn)); return; }
+    const go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); setScreen(go.dataset.go); return; }
+    const need = e.target.closest('.need');
+    if (need) { need.setAttribute('aria-pressed', need.getAttribute('aria-pressed') !== 'true'); showResultsLoading(); return; }
+    if (e.target.closest('.mock a[href="#"]')) e.preventDefault();
+  });
+  document.getElementById('client').addEventListener('input', renderHandout);
+
+  renderResults();
+  let saved = 'd';
+  try { saved = localStorage.getItem('cabwa-dir2') || 'd'; } catch (e) {}
+  setDir(blurbs[saved] ? saved : 'd');
+  syncCounts();
+  mock.querySelector('.app').appendChild(document.getElementById('sheet'));
+  mock.querySelector('.app').appendChild(document.getElementById('pm'));
+  mock.querySelector('.app').appendChild(document.getElementById('boot'));
+  fit();
+  openSheet(0);
+  playBoot();
+})();
+</script>

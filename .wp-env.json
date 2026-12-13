@@ -1,0 +1,23 @@
+{
+	"core": null,
+	"phpVersion": "8.2",
+	"plugins": [
+		"./plugins/cabwa-core"
+	],
+	"themes": [
+		"./themes/cabwa"
+	],
+	"port": 8892,
+	"testsPort": 8893,
+	"config": {
+		"WP_ENVIRONMENT_TYPE": "local",
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": false
+	},
+	"mappings": {
+		"wp-content/cabwa-seed": "./seed",
+		"wp-content/mu-plugins": "./local-env/mu-plugins",
+		"wp-content/mail-log": "./local-env/mail-log"
+	}
+}

@@ -1,0 +1,267 @@
+[
+ {
+  "title": "Administering an estate after a grant of probate",
+  "url": "https://cabwa.com.au/help/administering-the-estate-of-the-deceased-after-a-grant-of-probate-has-been-obtained/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What an executor does once the Supreme Court has granted probate: collecting assets, paying debts and distributing the estate in Western Australia.",
+  "areas": [
+   "wills-estates",
+   "probate"
+  ]
+ },
+ {
+  "title": "Administering an estate after Letters of Administration",
+  "url": "https://cabwa.com.au/help/administering-the-estate-of-the-deceased-after-letters-of-administration-has-been-obtained/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What to do once the Supreme Court has appointed you administrator of someone who died without a will in Western Australia.",
+  "areas": [
+   "wills-estates",
+   "letters-of-administration"
+  ]
+ },
+ {
+  "title": "Applying for a family violence restraining order (FVRO)",
+  "url": "https://cabwa.com.au/help/applying-for-a-family-violence-restraining-order-fvro/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "How to apply for a family violence restraining order in Western Australia, what happens at court, and what interim orders and undertakings mean.",
+  "areas": [
+   "family-violence",
+   "restraining-orders"
+  ]
+ },
+ {
+  "title": "Applying for a Violence Restraining Order (VRO)",
+  "url": "https://cabwa.com.au/help/applying-for-a-violence-restraining-order-vro/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "For when someone who is not a relative has been abusive and you fear for your safety: how to apply, what happens in court and what happens next.",
+  "areas": [
+   "family-violence",
+   "restraining-orders"
+  ]
+ },
+ {
+  "title": "Applying for letters of administration",
+  "url": "https://cabwa.com.au/help/applying-for-letters-of-administration/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "For when someone has died without a will, or with no executor able to act: who can apply, where, which documents you need and when you do not need a grant.",
+  "areas": [
+   "wills-estates",
+   "letters-of-administration"
+  ]
+ },
+ {
+  "title": "Applying for probate",
+  "url": "https://cabwa.com.au/help/applying-for-probate/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "How an executor applies for probate in Western Australia: when, where, which documents to prepare and file, and when probate is not needed.",
+  "areas": [
+   "wills-estates",
+   "probate"
+  ]
+ },
+ {
+  "title": "Applying for property orders after separation in Western Australia",
+  "url": "https://cabwa.com.au/help/applying-for-property-orders-after-separation-in-western-australia/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Which forms to use to apply for consent orders or start property settlement proceedings in the Family Court of Western Australia.",
+  "areas": [
+   "family-law",
+   "property-settlement",
+   "family-court"
+  ]
+ },
+ {
+  "title": "Claiming criminal injuries compensation in WA",
+  "url": "https://cabwa.com.au/help/claim-criminal-injuries-compensation/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Who can claim compensation as a victim of crime in Western Australia, the three year time limit, what to include and how to apply or appeal.",
+  "areas": [
+   "criminal",
+   "criminal-injuries"
+  ]
+ },
+ {
+  "title": "Consumer issues",
+  "url": "https://cabwa.com.au/help/consumer-issues/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Useful links if you have a faulty product, a scam, a phone or credit problem, or need to complain, including who to call in Western Australia.",
+  "areas": [
+   "consumer-debt",
+   "faulty-goods"
+  ]
+ },
+ {
+  "title": "Children's matters after a separation in Western Australia",
+  "url": "https://cabwa.com.au/help/dealing-with-childrens-matters-after-a-separation-in-western-australia/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Parenting plans, parenting orders, mediation and going to the Family Court when parents separate and cannot agree.",
+  "areas": [
+   "family-law",
+   "parenting",
+   "separation-divorce"
+  ]
+ },
+ {
+  "title": "Property matters after a separation in Western Australia",
+  "url": "https://cabwa.com.au/help/dealing-with-property-matters-after-a-separation-in-western-australia/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "How property is divided when a marriage or de facto relationship ends, the time limits, and the forms and steps for consent orders or a court application.",
+  "areas": [
+   "family-law",
+   "property-settlement",
+   "separation-divorce"
+  ]
+ },
+ {
+  "title": "Disputes with your employer",
+  "url": "https://cabwa.com.au/help/disputes-with-your-employer/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "How to claim unpaid contractual benefits or challenge an unfair dismissal in Western Australia, including state and federal systems and time limits.",
+  "areas": [
+   "employment-discrimination",
+   "dismissal",
+   "wages"
+  ]
+ },
+ {
+  "title": "eLodgment of court documents",
+  "url": "https://cabwa.com.au/help/elodgment-of-court-documents/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "How to register for the eCourts Portal and lodge documents online with the WA Family Court, Magistrates Court, State Administrative Tribunal and more.",
+  "areas": [
+   "other"
+  ]
+ },
+ {
+  "title": "How to get a divorce in Western Australia",
+  "url": "https://cabwa.com.au/help/how-to-get-a-divorce-in-western-australia/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Who can apply for divorce, the one-year separation rule, short marriages, the forms, serving your spouse and when the divorce becomes final.",
+  "areas": [
+   "family-law",
+   "separation-divorce"
+  ]
+ },
+ {
+  "title": "Responsibilities of cat owners in WA",
+  "url": "https://cabwa.com.au/help/issues-with-cats/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "The rules for microchipping, sterilising and registering your cat in Western Australia, exemptions, penalties and breeding.",
+  "areas": [
+   "neighbourhood-strata",
+   "environment-animal",
+   "wildlife"
+  ]
+ },
+ {
+  "title": "Issues with dividing fences",
+  "url": "https://cabwa.com.au/help/issues-with-dividing-fences/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Who pays for a dividing fence, how to build or repair one, and what to do if your neighbour will not pay, under Western Australian law.",
+  "areas": [
+   "neighbourhood-strata",
+   "fences-trees-noise"
+  ]
+ },
+ {
+  "title": "Issues with dogs",
+  "url": "https://cabwa.com.au/help/issues-with-dogs/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Your rights and responsibilities as a dog owner, or as a neighbour of a barking or aggressive dog, under Western Australian law.",
+  "areas": [
+   "neighbourhood-strata",
+   "environment-animal",
+   "wildlife"
+  ]
+ },
+ {
+  "title": "Encroaching roots and branches",
+  "url": "https://cabwa.com.au/help/issues-with-encroaching-roots-and-branches/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What you can do when a neighbour's tree overhangs or its roots cross the boundary, including cutting, council help, damage claims and mediation.",
+  "areas": [
+   "neighbourhood-strata",
+   "fences-trees-noise"
+  ]
+ },
+ {
+  "title": "Making an Enduring Power of Attorney",
+  "url": "https://cabwa.com.au/help/making-an-enduring-power-of-attorney/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What an Enduring Power of Attorney is, who you can appoint, how to sign and register it, and how to cancel it.",
+  "areas": [
+   "wills-estates",
+   "power-of-attorney"
+  ]
+ },
+ {
+  "title": "Making an enduring power of guardianship",
+  "url": "https://cabwa.com.au/help/making-an-enduring-power-of-guardianship/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What an enduring power of guardianship is, who you can appoint, how to sign it properly, and how it differs from a power of attorney.",
+  "areas": [
+   "wills-estates",
+   "guardianship"
+  ]
+ },
+ {
+  "title": "Making a will",
+  "url": "https://cabwa.com.au/help/making-wills/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What a will is, what makes it valid, how to choose an executor, how to sign and store it, and when to change it.",
+  "areas": [
+   "wills-estates",
+   "wills"
+  ]
+ },
+ {
+  "title": "Privacy matters",
+  "url": "https://cabwa.com.au/help/privacy-matters/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What privacy protections exist in Western Australia and federally, and what you can do about photos, recordings, personal information and surveillance.",
+  "areas": [
+   "other"
+  ]
+ },
+ {
+  "title": "The differences between an FVRO and a VRO",
+  "url": "https://cabwa.com.au/help/the-differences-between-an-fvro-and-vro/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "Which restraining order to apply for when you fear for your safety, what counts as family or personal violence, and which court to use.",
+  "areas": [
+   "family-violence",
+   "restraining-orders"
+  ]
+ },
+ {
+  "title": "The duties of an executor of a will",
+  "url": "https://cabwa.com.au/help/the-duties-of-an-executor-of-a-will/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What an executor does, whether you must act, how executors are paid, and what to expect after probate, in Western Australia.",
+  "areas": [
+   "wills-estates",
+   "probate"
+  ]
+ },
+ {
+  "title": "The interaction between family law and succession law",
+  "url": "https://cabwa.com.au/help/the-interaction-between-family-law-and-succession-law/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "How separation, divorce and death affect wills, estates, powers of attorney, ashes and next of kin in Western Australia.",
+  "areas": [
+   "family-law",
+   "wills-estates",
+   "wills"
+  ]
+ },
+ {
+  "title": "Your belongings after an eviction",
+  "url": "https://cabwa.com.au/help/trash-or-treasure-know-your-rights-after-an-eviction/",
+  "publisher": "Citizens Advice Bureau of WA",
+  "summary": "What you can expect, how long you have to collect your things and what to do if you cannot, after being evicted from a rental property.",
+  "areas": [
+   "tenancy-housing",
+   "eviction"
+  ]
+ }
+]

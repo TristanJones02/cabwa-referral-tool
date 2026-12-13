@@ -1,0 +1,21 @@
+/* Printing: black on white A4, nothing depends on colour. */
+@page { size: A4; margin: 14mm; }
+body { background: #fff !important; color: #000; font-size: 12pt; }
+a { color: #000 !important; }
+[data-print-hide], .cab-finder__progress, .cab-nav, .cab-actions, .cab-email, .cab-switch, .cab-org__actions, .cab-summary .cab-link { display: none !important; }
+
+/* Finder results */
+.cab-finder { margin: 0 !important; padding: 0 !important; max-width: none; }
+.cab-finder__body { border: 0 !important; padding: 0 !important; }
+.cab-print-head { display: flex !important; gap: 12px; align-items: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+.cab-print-head strong { display: block; font-size: 16pt; }
+.cab-org { border: 1.5px solid #000 !important; break-inside: avoid; background: #fff !important; }
+.cab-org--best { display: flex !important; }
+.cab-org .cab-icon { display: none; }
+.cab-status, .cab-check, .cab-excludes { background: none !important; border: 1.5px solid #000; color: #000 !important; }
+.cab-org__why, .cab-unmet { color: #000 !important; }
+.cab-cards { display: block !important; }
+.cab-cards > * { margin-bottom: 10px; }
+.cab-phones .is-first .cab-phone__num { font-size: 16pt !important; }
+
+/* Workspace: only the A4 sheet prints */

@@ -1,0 +1,4985 @@
+[
+ {
+  "slug": "aboriginal-family-law-services",
+  "name": "Aboriginal Family Law Services",
+  "formerly": "",
+  "eligibility_text": "Aboriginal and Torres Strait Islander people who have experienced family violence or sexual assault.",
+  "services": [
+   {
+    "heading": "Family Violence:",
+    "items": [
+     "Family Violence Restraining Orders - prepare an application for a FVRO and will apply to the Court for an interim FVRO.",
+     "Advice on safety planning"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Criminal Injuries Compensation"
+    ]
+   },
+   {
+    "heading": "Family law advice (only children’s matters):",
+    "items": [
+     "Parenting arrangements",
+     "Family court applications",
+     "Recovery orders",
+     "Contested and consent orders",
+     "Advice for grandparents and other family members in relation to contact with children"
+    ]
+   },
+   {
+    "heading": "Child Protection:",
+    "items": [
+     "Family & Domestic Violence (especially children’s issues)",
+     "Liaison with Department of Child Protection and Family Support",
+     "Care Plan meetings and negotiations",
+     "Reunification and negotiations",
+     "Pre-court and Post-court matters",
+     "Signs of safety meetings",
+     "Care and protection proceedings",
+     "Advice on parent/family members rights in relation to contact with children",
+     "Advice on carers rights"
+    ]
+   },
+   {
+    "heading": "Other:",
+    "items": [
+     "Crisis intervention through refuge and counselling referrals, and applying for interim Family Violence Restraining Orders.",
+     "Attending police meetings with clients",
+     "Referrals (as appropriate) to housing & accommodation services, medical, accommodation, counselling, legal and financial.",
+     "Community engagement",
+     "Social support such as development of safety strategies, and help building social and emotional wellbeing"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "afls.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 469 246"
+   }
+  ],
+  "comments": "",
+  "excludes": [
+   "They do not act for perpetrators of violence."
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "family-violence",
+   "family-law",
+   "criminal"
+  ],
+  "topics": [
+   "restraining-orders",
+   "safety-planning",
+   "fv-support",
+   "criminal-injuries",
+   "parenting",
+   "family-court",
+   "recovery-orders",
+   "grandparents",
+   "child-protection"
+  ],
+  "rules": {
+   "aboriginal": true,
+   "women": false,
+   "family_violence": true,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": ""
+  },
+  "page": 1,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "890 Albany Hwy",
+    "town": "East Victoria Park",
+    "postcode": "6101",
+    "phones": [
+     {
+      "label": "",
+      "number": "9355 1502"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Broome",
+    "street": "",
+    "town": "Broome",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9193 5455"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Carnarvon",
+    "street": "",
+    "town": "Carnarvon",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9941 3633"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Geraldton",
+    "street": "",
+    "town": "Geraldton",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9965 4654"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Kalgoorlie",
+    "street": "",
+    "town": "Kalgoorlie",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9021 0244"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Kununurra",
+    "street": "",
+    "town": "Kununurra",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9168 2001"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Port Hedland",
+    "street": "",
+    "town": "Port Hedland",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9172 5024"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "the-aboriginal-legal-service-of-wa",
+  "name": "The Aboriginal Legal Service of WA",
+  "formerly": "",
+  "eligibility_text": "Aboriginal and Torres Strait Islander clients residing in Western Australia.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law (children matters only)",
+     "Child Protection (representation and advice for parents and other family members when the Department of Communities – Child Protection is involved or in the Family Court for parenting matters)",
+     "Criminal law (advice and representation, visit clients in prison)"
+    ]
+   },
+   {
+    "heading": "Civil matters and Human Rights (advice and representation)",
+    "items": [
+     "Coronial investigations and inquests",
+     "Police accountability",
+     "Young people in the justice system",
+     "Government accountability (includes complaints and civil action against PTA or other government agencies – poor treatment and discrimination)",
+     "False imprisonment (unlawful detention)",
+     "Prisoners’ rights",
+     "Racial discrimination"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "als.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 019 900"
+   }
+  ],
+  "comments": "*Assistance can only be provided if the case fits within ALSWA’s contract with the Australian Government and if ALSWA has staff available to help. If ALSWA is unable to help, they will refer you to another service for help.",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "criminal",
+   "youth",
+   "employment-discrimination",
+   "other"
+  ],
+  "topics": [
+   "parenting",
+   "family-court",
+   "child-protection",
+   "charged-court",
+   "prisoners",
+   "police-complaints",
+   "discrimination",
+   "human-rights"
+  ],
+  "rules": {
+   "aboriginal": true,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": ""
+  },
+  "page": 2,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "7 Aberdeen St",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "Reception",
+      "number": "9265 6666"
+     },
+     {
+      "label": "Urgent criminal matters, after hours",
+      "number": "9265 6644"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Albany",
+    "street": "",
+    "town": "Albany",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9841 7833"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-4.30pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Broome",
+    "street": "",
+    "town": "Broome",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9192 1189"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Bunbury",
+    "street": "",
+    "town": "Bunbury",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9791 2622"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Carnarvon",
+    "street": "",
+    "town": "Carnarvon",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9941 1534"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Derby",
+    "street": "",
+    "town": "Derby",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9192 1189"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Geraldton",
+    "street": "",
+    "town": "Geraldton",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9921 4938"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Halls Creek",
+    "street": "",
+    "town": "Halls Creek",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "0429 793 532"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Kalgoorlie",
+    "street": "",
+    "town": "Kalgoorlie",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9021 3666"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Kununurra",
+    "street": "",
+    "town": "Kununurra",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9168 1635"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Northam",
+    "street": "",
+    "town": "Northam",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9622 5933"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "South Hedland",
+    "street": "",
+    "town": "South Hedland",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9172 1455"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-4.30pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Meekatharra",
+    "street": "",
+    "town": "Meekatharra",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Fitzroy Crossing",
+    "street": "",
+    "town": "Fitzroy Crossing",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "ashurst",
+  "name": "Ashurst",
+  "formerly": "",
+  "eligibility_text": "Pro bono legal services for:\n- Individuals of limited means; disadvantaged or marginalised\n- Not-for-profit organisations and social enterprises that assist those disadvantaged or marginalised",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Citizenship & displacement",
+     "Gender rights & gender diversity",
+     "Climate change",
+     "Modern slavery",
+     "Racial justice",
+     "Justice gaps & community need in disaster response",
+     "Other areas of law"
+    ]
+   }
+  ],
+  "fees": "",
+  "websites": [],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [
+   "NB: NO Criminal Law or Family Law"
+  ],
+  "referral_only_via": "CABWA can provide a referral.",
+  "areas": [
+   "immigration",
+   "employment-discrimination",
+   "environment-animal",
+   "other"
+  ],
+  "topics": [
+   "citizenship",
+   "human-rights",
+   "discrimination"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "Pro bono legal services for: Individuals of limited means; disadvantaged or marginalised. Not-for-profit organisations and social enterprises that assist those disadvantaged or marginalised."
+  },
+  "page": 4,
+  "hours": [],
+  "contact_note": "",
+  "locations": []
+ },
+ {
+  "slug": "circle-green-community-legal",
+  "name": "Circle Green Community Legal",
+  "formerly": "formerly Tenancy WA, Employment Law Centre and The Humanitarian Group",
+  "eligibility_text": "Assisting people who are otherwise disadvantaged in their access to legal services.\nWorkplace/Employees.\nTenants, boarders, lodgers or people living in a long stay caravan park.\nPeople newly arrived in Australia and from a cultural and linguistically diverse (CaLD) background.\nPeople who have experienced family violence or human trafficking.",
+  "services": [
+   {
+    "heading": "Employment Matters",
+    "items": [
+     "Sexual harassment",
+     "Discrimination",
+     "Bullying",
+     "Dismissal & disciplinary action",
+     "Redundancy",
+     "Forced resignation",
+     "Pay, leave & other minimum conditions",
+     "Underpayment or non-payment of wages",
+     "Employment contracts"
+    ]
+   },
+   {
+    "heading": "Tenancy Issues",
+    "items": [
+     "Rent arrears",
+     "Terminations or evictions (including advice on court processes",
+     "Maintenance & repairs",
+     "Bond disputes",
+     "Privacy & Security in rental properties",
+     "Break lease enquiries",
+     "Public housing policy & practices (eligibility, appeals etc.)"
+    ]
+   },
+   {
+    "heading": "Legal Migration Advice",
+    "items": [
+     "Telephone legal service, particularly for people in detention",
+     "In-person appointments for legal advice & representation dependant on the legal issue",
+     "Outreach service at LUMA (FV), AMEP (Family reunion), Riverview Church (asylum seekers)",
+     "Integrated social worker for non-legal support"
+    ]
+   }
+  ],
+  "fees": "No Fee\nTenancy Advice $40 (can be waived/ hardship)\nNo Fee",
+  "websites": [
+   "circlegreen.org.au",
+   "elcwa.org.au",
+   "tenancywa.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "employment-discrimination",
+   "tenancy-housing",
+   "immigration"
+  ],
+  "topics": [
+   "sexual-harassment",
+   "discrimination",
+   "bullying",
+   "dismissal",
+   "wages",
+   "eviction",
+   "repairs",
+   "bond",
+   "private-rental",
+   "public-housing",
+   "boarding-lodging",
+   "residential-park",
+   "protection-visas",
+   "family-reunification"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "Employment: Assisting people who are otherwise disadvantaged in their access to legal services. Workplace/Employees. Tenancy: Tenants, boarders, lodgers or people living in a long stay caravan park. Migration: People newly arrived in Australia and from a cultural and linguistically diverse (CaLD) background. People who have experienced family violence or human trafficking."
+  },
+  "page": 4,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "Ground Floor\n445 Hay Street",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "",
+      "number": "08 6148 3636"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon, Thu, Fri",
+      "times": "9am-4pm"
+     },
+     {
+      "label": "",
+      "days": "Tue",
+      "times": "12pm-7pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "citizens-advice-bureau-cab",
+  "name": "Citizens Advice Bureau (CAB)",
+  "formerly": "",
+  "eligibility_text": "No income, asset or geographical restrictions.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Information & referral on a wide range of subjects",
+     "Assistance with WA NILS application",
+     "Assistance with Criminal Injury Compensation forms",
+     "Form Filling assistance (online and paper format)",
+     "Tax Help (July – October)"
+    ]
+   },
+   {
+    "heading": "Low-cost legal advice:",
+    "items": [
+     "Family law (divorce, children matters and property)",
+     "Criminal law (Defendants",
+     "Estate matters"
+    ]
+   },
+   {
+    "heading": "Document drafting:",
+    "items": [
+     "Wills",
+     "Enduring Power of Attorney and Guardianship",
+     "Probate application & requisition affidavit",
+     "Online review of completed Probate application",
+     "Letters of Administration"
+    ]
+   }
+  ],
+  "fees": "Please note, not all branches offer legal services.\nLegal advice / EPA/EPG appts $100\nConcession $80\nAll prices below include GST:\nWills $400\nEnduring Power of Attorney / Guardianship documents $120 each\nProbate application $770\nOnline review of completed Probate application $180\nLetters of Administration from $2,200\nResponding to Requisitions $500$2,200\nNo family law documents",
+  "websites": [
+   "cabwa.com.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Please view the website for other branches",
+  "excludes": [
+   "No family law documents"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "community-support",
+   "family-law",
+   "criminal",
+   "wills-estates"
+  ],
+  "topics": [
+   "nils",
+   "criminal-injuries",
+   "tax-help",
+   "separation-divorce",
+   "parenting",
+   "property-settlement",
+   "charged-court",
+   "wills",
+   "power-of-attorney",
+   "guardianship",
+   "probate",
+   "letters-of-administration"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": ""
+  },
+  "page": 5,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "Level 1\n25 Barrack Street",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "",
+      "number": "9221 5711"
+     }
+    ],
+    "hours": [
+     {
+      "label": "Reception",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     },
+     {
+      "label": "Infoline",
+      "days": "Mon-Fri",
+      "times": "9.30am-4pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Armadale",
+    "street": "",
+    "town": "Armadale",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9497 5311"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-3pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Bunbury",
+    "street": "",
+    "town": "Bunbury",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9721 6008"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon, Wed, Thu",
+      "times": "9am-1pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Busselton",
+    "street": "",
+    "town": "Busselton",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9751 1199"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon, Wed, Thu, Fri",
+      "times": "10am-1pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Fremantle",
+    "street": "",
+    "town": "Fremantle",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9335 4522"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Thu",
+      "times": "9.30am-3pm"
+     },
+     {
+      "label": "",
+      "days": "Fri",
+      "times": "9am-2pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Joondalup",
+    "street": "",
+    "town": "Joondalup",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9301 2833"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-3pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Kwinana",
+    "street": "",
+    "town": "Kwinana",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9439 1251"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Wed",
+      "times": "10am-3pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Mandurah",
+    "street": "",
+    "town": "Mandurah",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9535 3101"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Tue-Fri",
+      "times": "9am-1pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Midland",
+    "street": "",
+    "town": "Midland",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9271 2500"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-3pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Rockingham",
+    "street": "",
+    "town": "Rockingham",
+    "postcode": "",
+    "phones": [
+     {
+      "label": "",
+      "number": "9527 6671"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Thu",
+      "times": "9.30am-2.30pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "consumer-credit-legal-service",
+  "name": "Consumer Credit Legal Service",
+  "formerly": "",
+  "eligibility_text": "General\nIndividual Western Australian consumers experiencing issues in the areas of financial or consumer law\nFinancial Abuse Legal Service: -\nWomen in Western Australia who have previously, or who are currently, experiencing intimate partner financial abuse",
+  "services": [
+   {
+    "heading": "Free phone legal advice. Free ongoing assistance, based on vulnerabilities, merit and capacity. Additional support as per website.",
+    "items": []
+   },
+   {
+    "heading": "Financial Law Matters:",
+    "items": [
+     "Financial hardship",
+     "Credit products, including consumer leases and Buy Now Pay Later",
+     "Scams",
+     "Credit reports, credit repair and debt management firms",
+     "Financial abuse",
+     "Complaints to the Australian Financial Complaints Authority",
+     "Debt collection conduct",
+     "Unregulated credit: e.g. wage advance"
+    ]
+   },
+   {
+    "heading": "Australian Consumer Law:",
+    "items": [
+     "Consumer goods and services",
+     "Lemon cars & dealer misconduct",
+     "Misleading & deceptive conduct, unsolicited sales"
+    ]
+   },
+   {
+    "heading": "Financial Abuse Legal Service:",
+    "items": [
+     "Joint debts and accounts",
+     "Financial hardship",
+     "Debts accrued in the client’s name without their knowledge or consent",
+     "Pressure to sign contracts & personal guarantees",
+     "Debt collection conduct",
+     "Credit reports, credit repair & debt management firms"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "https://clswa.org.au/telephone-advice-line/",
+   "https://clswa.org.au/ourservices/financialabuselegal-service/"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "General website (request a call back): https://clswa.org.au/telephone-advice-line/\nFinancial Abuse Legal Service website (request a call back) https://clswa.org.au/ourservices/financialabuselegal-service/\nCCLS only assists individuals",
+  "excludes": [
+   "CCLS does not advise on:\n1 Disputes between individuals\n2 Superannuation\n3 Tax debts and fines\n4 Insurance claims"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "consumer-debt"
+  ],
+  "topics": [
+   "credit-banking",
+   "consumer-lease",
+   "debt-collectors",
+   "faulty-goods",
+   "payday-loans"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": "General: Individual Western Australian consumers experiencing issues in the areas of financial or consumer law. Financial Abuse Legal Service: Women in Western Australia who have previously, or who are currently, experiencing intimate partner financial abuse"
+  },
+  "page": 7,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "Level 1\n445 Hay Street",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "Telephone advice line",
+      "number": "08 9221 7066"
+     }
+    ],
+    "hours": [
+     {
+      "label": "Advice line",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": "No walk-in (unless exceptional circumstances apply). Leave a voicemail message if no answer."
+   }
+  ]
+ },
+ {
+  "slug": "environmental-defenders-office",
+  "name": "Environmental Defender’s Office",
+  "formerly": "",
+  "eligibility_text": "The matter must:\n• Relate to an environmental issue\n• Be in the public interest",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Public interest environmental law – protecting wildlife and communities",
+     "Planning law",
+     "Lawyers can provide representation to those charged with criminal offences at protests.",
+     "Taking landmark environmental cases to the court on behalf of the client",
+     "Representing community groups in public interest litigation"
+    ]
+   }
+  ],
+  "fees": "No fee for legal advice\nLow cost for representation",
+  "websites": [
+   "edo.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Limited legal representation (case by case).",
+  "excludes": [
+   "Does not assist with personal matters."
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "environment-animal"
+  ],
+  "topics": [
+   "planning-environment",
+   "wildlife"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "The matter must: Relate to an environmental issue; Be in the public interest"
+  },
+  "page": 8,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "18/2 Delhi St West",
+    "town": "Perth",
+    "postcode": "6005",
+    "phones": [
+     {
+      "label": "",
+      "number": "9420 7271"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-5pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "family-violence-prevention-legal-service",
+  "name": "Family Violence Prevention Legal Service",
+  "formerly": "Southern Aboriginal Corporation",
+  "eligibility_text": "Aboriginal adults and children that have experienced family violence or sexual assault.\nAboriginal heritage located within the Great Southern and South – West Regions of WA.",
+  "services": [
+   {
+    "heading": "Family violence and sexual assault (advice and representation)",
+    "items": [
+     "Family & Domestic Violence (especially children’s issues)",
+     "Child protection",
+     "Divorce and separation",
+     "Parenting matters in Family Court",
+     "Family Support Services"
+    ]
+   },
+   {
+    "heading": "Sexual assault advice",
+    "items": [
+     "Sexual assault",
+     "National Redress for Child Sexual Abuse applications"
+    ]
+   },
+   {
+    "heading": "Other",
+    "items": [
+     "Criminal injuries compensation claims",
+     "Violence Restraining Orders (VRO’s)",
+     "Counselling service",
+     "Document drafting on a case by case basis",
+     "Court Support",
+     "Health Promotion"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "sacorp.com.au/fvpls"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "",
+    "number": "9842 7777"
+   }
+  ],
+  "comments": "Bunbury office services the following areas:\n- Busselton\n- Brunswick\n- Collie",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-violence",
+   "family-law",
+   "criminal",
+   "other"
+  ],
+  "topics": [
+   "fv-support",
+   "child-protection",
+   "separation-divorce",
+   "parenting",
+   "family-court",
+   "restraining-orders",
+   "criminal-injuries",
+   "redress"
+  ],
+  "rules": {
+   "aboriginal": true,
+   "women": false,
+   "family_violence": true,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "great-southern",
+    "south-west"
+   ],
+   "other": "Aboriginal heritage located within the Great Southern and South – West Regions of WA."
+  },
+  "page": 8,
+  "hours": [
+   {
+    "label": "Office",
+    "days": "Mon, Tue, Thu",
+    "times": "9am-4pm"
+   },
+   {
+    "label": "Office",
+    "days": "Wed",
+    "times": "10am-4pm"
+   },
+   {
+    "label": "Phones",
+    "days": "Mon, Tue, Thu",
+    "times": "9am-2pm"
+   },
+   {
+    "label": "Phones",
+    "days": "Wed",
+    "times": "10am-2pm"
+   }
+  ],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Albany",
+    "street": "45-47 Serpentine Rd",
+    "town": "Albany",
+    "postcode": "6330",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Bunbury",
+    "street": "7/141 Victoria St",
+    "town": "Bunbury",
+    "postcode": "6230",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Narrogin",
+    "street": "119 Federal Street",
+    "town": "Narrogin",
+    "postcode": "6312",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Katanning",
+    "street": "",
+    "town": "Katanning",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Tambellup",
+    "street": "",
+    "town": "Tambellup",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Kojonup",
+    "street": "",
+    "town": "Kojonup",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Gnowangerup",
+    "street": "",
+    "town": "Gnowangerup",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Cranbrook",
+    "street": "",
+    "town": "Cranbrook",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Busselton",
+    "street": "",
+    "town": "Busselton",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "From the Bunbury office"
+   },
+   {
+    "kind": "outreach",
+    "name": "Brunswick",
+    "street": "",
+    "town": "Brunswick",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "From the Bunbury office"
+   },
+   {
+    "kind": "outreach",
+    "name": "Collie",
+    "street": "",
+    "town": "Collie",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "From the Bunbury office"
+   }
+  ]
+ },
+ {
+  "slug": "fremantle-community-legal-centre",
+  "name": "Fremantle Community Legal Centre",
+  "formerly": "",
+  "eligibility_text": "Must be within Fremantle area.\nHowever, exceptions:\n- Tenancy law – Open to Alfred Cove to Yangebup\n- Welfare rights – Open to South West\n- Evening services – Open to Metro area\nEligibility criteria:\n- Financially disadvantaged\n- Culturally and linguistically diverse\n- Homeless or at risk of homelessness\n- Victim of family violence\n- Have children at risk\n- Significant mental health issues or disability\n- Any other extenuating circumstances of vulnerability",
+  "services": [
+   {
+    "heading": "Document drafting, limited to:",
+    "items": [
+     "Family court documents - Consent applications, parenting orders",
+     "Restraining orders (applicants only)"
+    ]
+   },
+   {
+    "heading": "Family",
+    "items": [
+     "Children",
+     "Financial/property - Divorce matters",
+     "Domestic Violence",
+     "Crisis accommodation",
+     "Counselling and other support services and referrals"
+    ]
+   },
+   {
+    "heading": "Other areas of law",
+    "items": [
+     "Criminal injuries compensation",
+     "Minor criminal matters (limited)",
+     "Tenancy (tenants only)",
+     "Welfare rights (Centrelink card)"
+    ]
+   },
+   {
+    "heading": "Other services",
+    "items": [
+     "Mediation – family only",
+     "Information & referral service",
+     "Representation – decided case by case basis, includes duty lawyer at Magistrates Court for FVRO, VRO matters (applicants only)",
+     "Document drafting",
+     "Non-legal support",
+     "Community Legal education"
+    ]
+   },
+   {
+    "heading": "Tenancy (advice only)",
+    "items": []
+   }
+  ],
+  "fees": "$10 fee: (income less than $40,000)\nFees apply: (income: $40,000 - $70,000)\nIn Person: $52\nTelephone: $31\nFee increase if income over $70,000\nIn person: $104\nTelephone: $62",
+  "websites": [
+   "fremantle.wa.gov.au/fclc"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Limited court representation, including a Duty Lawyer service at Fremantle Magistrates Court for applicants in Family Violence Restraining Order and Violence Restraining Order matters.\nEvening service every fortnight on Wednesdays – initial advice only for 30 minutes. By appointment only.\n- Criminal Matters (including traffic)\n- Civil Matters (including debt)\n- Inheritance wills and estates\n- Family Matters\n- Employment Law\n- Restraining orders\n- Personal injuries",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "criminal",
+   "tenancy-housing",
+   "community-support"
+  ],
+  "topics": [
+   "family-court",
+   "parenting",
+   "property-settlement",
+   "separation-divorce",
+   "restraining-orders",
+   "fv-support",
+   "criminal-injuries",
+   "charged-court",
+   "private-rental",
+   "family-mediation"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "perth-metro"
+   ],
+   "other": "Must be within Fremantle area. However, exceptions: Tenancy law – Open to Alfred Cove to Yangebup; Welfare rights – Open to South West; Evening services – Open to Metro area. Eligibility criteria: Financially disadvantaged; Culturally and linguistically diverse; Homeless or at risk of homelessness; Victim of family violence; Have children at risk; Significant mental health issues or disability; Any other extenuating circumstances of vulnerability"
+  },
+  "page": 9,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Fremantle",
+    "street": "Level 1, Suite 31\nFremantle Malls\n35 William Street",
+    "town": "Fremantle",
+    "postcode": "6160",
+    "phones": [
+     {
+      "label": "",
+      "number": "9432 9790"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": "No walk-in, by appointment only."
+   }
+  ]
+ },
+ {
+  "slug": "goldfields-community-legal-centre",
+  "name": "Goldfields Community Legal Centre",
+  "formerly": "",
+  "eligibility_text": "Goldfields:\n- Kalgoorlie\n- Boulder\n- Coolgardie\n- Kambalda\n- Norseman\n- Salmon Gums\n- Gibson\nEsperance catchment area\nMeans test:\n$80,000 cap",
+  "services": [
+   {
+    "heading": "Family law",
+    "items": [
+     "Divorce/separation",
+     "Property settlement (advice only)",
+     "Children matters",
+     "Violence restraining orders",
+     "Misconduct Restraining Orders"
+    ]
+   },
+   {
+    "heading": "Civil law",
+    "items": [
+     "Credit and debt issues",
+     "Minor contractual dispute",
+     "Minor neighbourhood dispute",
+     "Local Council/Government issues",
+     "Enduring power of attorney and guardianship"
+    ]
+   },
+   {
+    "heading": "Traffic offences",
+    "items": [
+     "Motor vehicle accidents and licence issues (removal of life disqualification)",
+     "Removal of life disqualification applications"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Migration settlement offered to refugees, humanitarian entrants, migrants, and their families.",
+     "Tenancy issues (tenants only)"
+    ]
+   }
+  ],
+  "fees": "Admin fee $35\nConcession $20",
+  "websites": [
+   "gclc.com.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "",
+    "number": "1300 139 188"
+   }
+  ],
+  "comments": "Phone appointments available in:\n- Menzies\n- Leonora\n- Laverton",
+  "excludes": [
+   "Do not assist with:\n- Criminal Law\n- Traffic Offences\n- Personal Injuries\n- Commercial Law\n- Migration Law\n- Taxation Matters\n- Workers Compensation\n- Employment Law",
+   "Does not provide advice in legal matters already covered by Legal Aid, Aboriginal Legal Service and Aboriginal Family Law Service."
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "consumer-debt",
+   "neighbourhood-strata",
+   "wills-estates",
+   "traffic",
+   "immigration",
+   "tenancy-housing"
+  ],
+  "topics": [
+   "separation-divorce",
+   "property-settlement",
+   "parenting",
+   "restraining-orders",
+   "credit-banking",
+   "fences-trees-noise",
+   "power-of-attorney",
+   "guardianship",
+   "accidents",
+   "licence",
+   "private-rental"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "goldfields-esperance"
+   ],
+   "other": "Goldfields: Kalgoorlie, Boulder, Coolgardie, Kambalda, Norseman, Salmon Gums, Gibson. Esperance catchment area. Means test: $80,000 cap"
+  },
+  "page": 10,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Kalgoorlie",
+    "street": "23 Maritana St",
+    "town": "Kalgoorlie",
+    "postcode": "6430",
+    "phones": [
+     {
+      "label": "",
+      "number": "9021 1888"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": "No walk-in, by appointment only."
+   },
+   {
+    "kind": "outreach",
+    "name": "Menzies",
+    "street": "",
+    "town": "Menzies",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "Phone appointments"
+   },
+   {
+    "kind": "outreach",
+    "name": "Leonora",
+    "street": "",
+    "town": "Leonora",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "Phone appointments"
+   },
+   {
+    "kind": "outreach",
+    "name": "Laverton",
+    "street": "",
+    "town": "Laverton",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "Phone appointments"
+   }
+  ]
+ },
+ {
+  "slug": "red-gum-justice",
+  "name": "Red Gum Justice",
+  "formerly": "formerly Gosnells Community Legal Centre",
+  "eligibility_text": "Low-income earners\nLive close in or close to Gosnells (furthest suburbs Roleystone, Darling Downs, Serpentine)",
+  "services": [
+   {
+    "heading": "Family law (advice only)",
+    "items": [
+     "Including child support",
+     "Parenting agreements",
+     "Location and recovery orders",
+     "Breach of Court Orders",
+     "Passport and travel applications’",
+     "Divorce",
+     "Injunctions"
+    ]
+   },
+   {
+    "heading": "Document preparation",
+    "items": [
+     "Writing negotiating letters or letters in response",
+     "preparation of Form 11 Applications for Consent Orders",
+     "contacting the other party on behalf of the client to try to clarify or resolve a problem",
+     "making appropriate referrals to other services"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Domestic Violence Legal Service",
+     "Wills",
+     "Criminal injuries compensation",
+     "Financial Counselling",
+     "Representation in court for restraining order applications and defended hearings (applicant only)",
+     "Civil and general law (initial advice only)",
+     "Tenancy issues"
+    ]
+   },
+   {
+    "heading": "Mediation",
+    "items": [
+     "Family Law (children and property)",
+     "Neighbour disputes, such as fencing, trees, noise and harassment."
+    ]
+   },
+   {
+    "heading": "Armadale outreach:",
+    "items": [
+     "Tenancy advice",
+     "Victim support program",
+     "Family law (property & Children)"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Child support"
+    ]
+   }
+  ],
+  "fees": "Most of their services are free.\nMediation Services and the Victim Compensation Program have some charges attached to them.",
+  "websites": [
+   "redgumjustice.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Appointments are necessary; no more than 3 weeks in advance.",
+  "excludes": [
+   "Do not assist with:\n- Wills\n- Immigration\n- Commercial\n- Criminal matters"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "wills-estates",
+   "criminal",
+   "community-support",
+   "tenancy-housing",
+   "neighbourhood-strata"
+  ],
+  "topics": [
+   "child-support",
+   "parenting",
+   "recovery-orders",
+   "separation-divorce",
+   "property-settlement",
+   "fv-support",
+   "restraining-orders",
+   "wills",
+   "criminal-injuries",
+   "financial-counselling",
+   "private-rental",
+   "family-mediation",
+   "community-mediation",
+   "fences-trees-noise"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "perth-metro"
+   ],
+   "other": "Live close in or close to Gosnells (furthest suburbs Roleystone, Darling Downs, Serpentine)"
+  },
+  "page": 11,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Gosnells",
+    "street": "Gosnells Community Lotteries House\nSuite 1\n2232 Albany Hwy",
+    "town": "Gosnells",
+    "postcode": "6110",
+    "phones": [
+     {
+      "label": "",
+      "number": "9398 1455"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-5pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Armadale",
+    "street": "",
+    "town": "Armadale",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "great-southern-community-legal-centre",
+  "name": "Great Southern Community Legal Centre",
+  "formerly": "formerly Albany Community Legal Centre",
+  "eligibility_text": "Must be within the Great Southern region.\nFirst legal appointment open to everyone, follow up available for clients earning less than $50,000 per annum.\nFor wills, enduring power of attorney & guardianship - only Concession card holder and asset test.\nNo documents, no drafting.",
+  "services": [
+   {
+    "heading": "Cars & Driving",
+    "items": [
+     "Extraordinary Drivers Licenses",
+     "Revoking historical Driver's Licence suspension",
+     "Motor Vehicle Accidents - Damage"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Child protection",
+     "Completing Court Forms",
+     "Criminal injury compensation"
+    ]
+   },
+   {
+    "heading": "Estate matters",
+    "items": [
+     "Advanced health directives",
+     "EPA",
+     "EPG",
+     "Guardianship & Administration",
+     "Intestacy & simple LOA",
+     "Probate",
+     "Superannuation",
+     "Survivorship applications"
+    ]
+   },
+   {
+    "heading": "Money matters",
+    "items": [
+     "Credit and debit (minor case claims – under $10k)",
+     "Consumer credit"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Family law (incl. divorce, child support, parenting and property matters)",
+     "Family violence (incl. restraining orders and elder abuse)",
+     "Neighbour disputes",
+     "Disability advocacy",
+     "Tenant advocacy",
+     "Community education"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "gscls.com.au"
+  ],
+  "emails": [
+   "info@gscls.com.au"
+  ],
+  "phones": [
+   {
+    "label": "",
+    "number": "1800 606 060"
+   }
+  ],
+  "comments": "Can offer home visit, please call to discuss your situation.\nNo documents, no drafting.",
+  "excludes": [
+   "No documents, no drafting."
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "traffic",
+   "family-law",
+   "criminal",
+   "wills-estates",
+   "consumer-debt",
+   "family-violence",
+   "neighbourhood-strata",
+   "mental-health-disability",
+   "tenancy-housing"
+  ],
+  "topics": [
+   "licence",
+   "accidents",
+   "child-protection",
+   "criminal-injuries",
+   "advance-health-directive",
+   "power-of-attorney",
+   "guardianship",
+   "letters-of-administration",
+   "probate",
+   "credit-banking",
+   "separation-divorce",
+   "child-support",
+   "parenting",
+   "property-settlement",
+   "restraining-orders",
+   "elder-abuse",
+   "fences-trees-noise",
+   "disability-advocacy",
+   "private-rental"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "great-southern"
+   ],
+   "other": "First legal appointment open to everyone, follow up available for clients earning less than $50,000 per annum. For wills, enduring power of attorney & guardianship - only Concession card holder and asset test."
+  },
+  "page": 12,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Albany",
+    "street": "4/15 Peels Place",
+    "town": "Albany",
+    "postcode": "6330",
+    "phones": [
+     {
+      "label": "",
+      "number": "9842 8566"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": "Phones are generally answered between 10am-2pm, Mon-Thu."
+   },
+   {
+    "kind": "outreach",
+    "name": "Mount Barker",
+    "street": "",
+    "town": "Mount Barker",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Katanning",
+    "street": "",
+    "town": "Katanning",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Denmark",
+    "street": "",
+    "town": "Denmark",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Albany Regional Prison and Pardelup Prison Farm",
+    "street": "",
+    "town": "Albany",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Albany Hospital",
+    "street": "",
+    "town": "Albany",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "kimberley-community-legal-services-kcls",
+  "name": "Kimberley Community Legal Services (KCLS)",
+  "formerly": "",
+  "eligibility_text": "Based in Kununurra & Broome\nOperational region is the Kimberley, including main towns: Derby, Fitzroy Crossing, Halls Creek, Wyndham.\nRemote: Warmun, Balgo, Bililuna, Mulan, Kalumburu, Bidyadanga, Fitzroy Valley, & Dampier Peninsula communities.\nWe offer a holistic, integrated practice model, combining legal services, social work support services, and financial counselling (in the East Kimberley).\nWe also maintain an outreach calendar, travelling to remote communities in the Kimberley to deliver services and community education.",
+  "services": [
+   {
+    "heading": "Key legal areas we assist with (depending on eligibility, complexity, and capacity) include:",
+    "items": [
+     "Family violence / restraining orders",
+     "Family law"
+    ]
+   },
+   {
+    "heading": "Care and Protection:",
+    "items": [
+     "Tenancy matters (tenants only)",
+     "Deceased estates, probate, letters of administration",
+     "Consumer law, credit, debt, financial issues",
+     "Criminal injuries compensation",
+     "Other civil law matters where feasible"
+    ]
+   },
+   {
+    "heading": "Key Social Support areas are:",
+    "items": [
+     "Tenancy",
+     "Elder Abuse",
+     "Family Domestic Violence"
+    ]
+   },
+   {
+    "heading": "Kununurra",
+    "items": [
+     "National Redress Scheme (in East Kimberley)"
+    ]
+   }
+  ],
+  "fees": "No fee for legal, and tenancy services",
+  "websites": [
+   "kcls.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Includes drafting family court documents.\nKCLS is an independent, notfor-profit community legal and social support service in the Kimberley region of Western Australia.",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-violence",
+   "family-law",
+   "tenancy-housing",
+   "wills-estates",
+   "consumer-debt",
+   "criminal",
+   "community-support",
+   "other"
+  ],
+  "topics": [
+   "restraining-orders",
+   "fv-support",
+   "private-rental",
+   "probate",
+   "letters-of-administration",
+   "credit-banking",
+   "criminal-injuries",
+   "elder-abuse",
+   "financial-counselling",
+   "redress"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "kimberley"
+   ],
+   "other": ""
+  },
+  "page": 14,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Broome",
+    "street": "3/41 Carnarvon St",
+    "town": "Broome",
+    "postcode": "6725",
+    "phones": [
+     {
+      "label": "",
+      "number": "9192 5177"
+     },
+     {
+      "label": "",
+      "number": "1800 797 088"
+     }
+    ],
+    "hours": [
+     {
+      "label": "Office",
+      "days": "Mon-Fri",
+      "times": "8.30am-4.30pm"
+     },
+     {
+      "label": "Appointments",
+      "days": "Mon-Wed",
+      "times": "1pm-3pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Kununurra",
+    "street": "4 Papuana St",
+    "town": "Kununurra",
+    "postcode": "6743",
+    "phones": [
+     {
+      "label": "",
+      "number": "9169 3100"
+     },
+     {
+      "label": "",
+      "number": "1800 686 020"
+     }
+    ],
+    "hours": [
+     {
+      "label": "Office",
+      "days": "Mon-Fri",
+      "times": "8.30am-4.30pm"
+     },
+     {
+      "label": "Drop-in",
+      "days": "Tue-Thu",
+      "times": "8.30am-12pm"
+     },
+     {
+      "label": "Appointments",
+      "days": "Tue-Thu",
+      "times": "1pm-3pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Derby",
+    "street": "",
+    "town": "Derby",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Fitzroy Crossing",
+    "street": "",
+    "town": "Fitzroy Crossing",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Halls Creek",
+    "street": "",
+    "town": "Halls Creek",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Wyndham",
+    "street": "",
+    "town": "Wyndham",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Warmun",
+    "street": "",
+    "town": "Warmun",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Balgo",
+    "street": "",
+    "town": "Balgo",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Bililuna",
+    "street": "",
+    "town": "Bililuna",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Mulan",
+    "street": "",
+    "town": "Mulan",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Kalumburu",
+    "street": "",
+    "town": "Kalumburu",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Bidyadanga",
+    "street": "",
+    "town": "Bidyadanga",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Fitzroy Valley",
+    "street": "",
+    "town": "Fitzroy Valley",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Dampier Peninsula communities",
+    "street": "",
+    "town": "Dampier Peninsula communities",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "law-access-ltd",
+  "name": "Law Access Ltd",
+  "formerly": "",
+  "eligibility_text": "All of Western Australia\nLaw Access cannot help you if:\n• You are able to get help from other legal services\n• You can afford a lawyer or already have a lawyer helping you\n• Your matter is too urgent or complex\n• You do not have a connection to WA",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Pro Bono Referral Service: Law Access does not provide legal advice, but may be able to find a lawyer willing to help without charging their usual fees.",
+     "See their website for details on areas they may help with: Area of Law - Law Access Western Australia"
+    ]
+   }
+  ],
+  "fees": "No fees",
+  "websites": [
+   "lawaccess.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "",
+    "number": "6488 8725"
+   }
+  ],
+  "comments": "",
+  "excludes": [
+   "Law Access cannot help you if:\n• You are able to get help from other legal services\n• You can afford a lawyer or already have a lawyer helping you\n• Your matter is too urgent or complex\n• You do not have a connection to WA"
+  ],
+  "referral_only_via": "CABWA can provide a referral.",
+  "areas": [
+   "other"
+  ],
+  "topics": [],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": "Law Access cannot help you if: You are able to get help from other legal services; You can afford a lawyer or already have a lawyer helping you; Your matter is too urgent or complex; You do not have a connection to WA"
+  },
+  "page": 14,
+  "hours": [],
+  "contact_note": "Online, email and telephone service only.",
+  "locations": []
+ },
+ {
+  "slug": "legal-yarn-provided-by-legal-aid-wa",
+  "name": "Legal Yarn (provided by Legal Aid WA)",
+  "formerly": "",
+  "eligibility_text": "Phone service for Aboriginal and Torres Strait Islander People.\n“Staffed by mob, for mob” inclusive, culturallysafe information service.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law issues",
+     "Child protection matters",
+     "Criminal law matters"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "legalaid.wa.gov.au/get-legal-help/legal-yarn"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 319 803"
+   }
+  ],
+  "comments": "Interpreters available (via AIWA)\nHearing impaired: call via National Relay Service",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "criminal"
+  ],
+  "topics": [
+   "child-protection",
+   "charged-court"
+  ],
+  "rules": {
+   "aboriginal": true,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "Phone service"
+  },
+  "page": 15,
+  "hours": [
+   {
+    "label": "Phones",
+    "days": "Mon-Fri",
+    "times": "9am-4pm"
+   }
+  ],
+  "contact_note": "",
+  "locations": []
+ },
+ {
+  "slug": "marninwarntikura-fitzroy-womens-resource-centre",
+  "name": "Marninwarntikura Fitzroy Women’s Resource Centre",
+  "formerly": "",
+  "eligibility_text": "Assist indigenous women and families within Fitzroy Valley catchment area",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law advice",
+     "Support and Crisis Response (provides accommodation for women and children escaping domestic and family violence)"
+    ]
+   },
+   {
+    "heading": "Women’s Shelter:",
+    "items": [
+     "Accommodation",
+     "Referrals",
+     "Safety planning and access to supports"
+    ]
+   },
+   {
+    "heading": "Marnin Family support & Legal Unit:",
+    "items": [
+     "Free legal advice, support and representation in court for family violence and/or sexual assault in legal matters, incl Restraining orders, Family Law, Child Protection and Criminal Injuries Compensation",
+     "Assist in lodging applications for Criminal Injuries Compensation, Restraining Orders, Parenting Orders.",
+     "Referrals to for trauma, grief and relationship counselling",
+     "Legal education workshops, community education workshops",
+     "Advocacy"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Parenting support resources, including a Childhood Learning Unit and Child and Parent Centre",
+     "Community Programs"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "mwrc.com.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "criminal"
+  ],
+  "topics": [
+   "fv-support",
+   "safety-planning",
+   "restraining-orders",
+   "child-protection",
+   "parenting",
+   "criminal-injuries"
+  ],
+  "rules": {
+   "aboriginal": true,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "kimberley"
+   ],
+   "other": "Assist indigenous women and families within Fitzroy Valley catchment area"
+  },
+  "page": 15,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Fitzroy Crossing",
+    "street": "Lot 284\nBalanijangarri Rd",
+    "town": "Fitzroy Crossing",
+    "postcode": "6765",
+    "phones": [
+     {
+      "label": "",
+      "number": "9191 5284"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8.30am-4pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "mens-legal-service",
+  "name": "Men’s Legal Service",
+  "formerly": "",
+  "eligibility_text": "Low-cost legal services available to men experiencing family law events.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Primary focus on assisting fathers to have continued access & involvement with their children."
+    ]
+   },
+   {
+    "heading": "Family law advice:",
+    "items": [
+     "Parenting",
+     "Property settlements",
+     "Divorce"
+    ]
+   },
+   {
+    "heading": "Domestic Violence:",
+    "items": [
+     "Support for victims, court applications, protection orders",
+     "Support for accused, responding to allegations"
+    ]
+   },
+   {
+    "heading": "Mediation:",
+    "items": [
+     "Family law (children & property)"
+    ]
+   }
+  ],
+  "fees": "Low cost",
+  "websites": [
+   "menslegalservice.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 463 675"
+   }
+  ],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence"
+  ],
+  "topics": [
+   "parenting",
+   "property-settlement",
+   "separation-divorce",
+   "fv-support",
+   "restraining-orders",
+   "responding-allegations",
+   "family-mediation"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "Low-cost legal services available to men experiencing family law events."
+  },
+  "page": 16,
+  "hours": [],
+  "contact_note": "",
+  "locations": []
+ },
+ {
+  "slug": "mental-health-law-centre",
+  "name": "Mental Health Law Centre",
+  "formerly": "RUAH Legal Services",
+  "eligibility_text": "For people with mental health issues who are involved involuntarily in the mental health system in WA (Matters under Mental Health Act 2014)\nMust have diagnosed mental illness, priority given to involuntary Treatment Orders.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Legal advice and representation for all matters under the Mental Health Act 2014"
+    ]
+   },
+   {
+    "heading": "Guardianship and administration (subject to availability)",
+    "items": [
+     "review, change or revocation of an order",
+     "representation at hearings",
+     "appeals"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Responding to Restraining Orders",
+     "Criminal matters (breaches of VRO, no fines but exceptions apply) (incl: assault, stealing, drug related offences, disorderly conduct, breach of bail, breach of Court or Police orders)",
+     "Review boards on mental health tribunals",
+     "Assistance with the ‘Start Court’.",
+     "Various community programs to assist women and children in DV situations."
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "mhlcwa.org.au",
+   "ruahlegal.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 620 285"
+   }
+  ],
+  "comments": "Provides quick legal advice on non-complex matters.",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "mental-health-disability",
+   "criminal",
+   "family-violence",
+   "wills-estates"
+  ],
+  "topics": [
+   "mental-health-act",
+   "guardianship",
+   "restraining-orders",
+   "charged-court"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": "For people with mental health issues who are involved involuntarily in the mental health system in WA (Matters under Mental Health Act 2014). Must have diagnosed mental illness, priority given to involuntary Treatment Orders."
+  },
+  "page": 17,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Subiaco",
+    "street": "255 Hay Street",
+    "town": "Subiaco",
+    "postcode": "6008",
+    "phones": [
+     {
+      "label": "",
+      "number": "9328 8012"
+     }
+    ],
+    "hours": [
+     {
+      "label": "Office and advice line",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": "No walk-in."
+   }
+  ]
+ },
+ {
+  "slug": "midlas",
+  "name": "MIDLAS",
+  "formerly": "",
+  "eligibility_text": "Within catchment area incl. north east and the hills\nThis includes:\n- City of Swan\n- Shire of Mundaring and Kalamunda\n- Town of Bassendean\n- City of Bayswater - etc.",
+  "services": [
+   {
+    "heading": "Disability services",
+    "items": [
+     "Disability advocacy, advice and assistance (incl: help with NDIS and Centrelink)"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Financial advice and service"
+    ]
+   },
+   {
+    "heading": "Family law (City of Swan)",
+    "items": [
+     "Children’s matters, including: legal advice, assistance for application to family court, breach of court orders. Limited court representation.",
+     "Property issues",
+     "Divorce",
+     "Family violence"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Criminal injuries compensation claims (related to family violence)",
+     "Disability Discrimination Law"
+    ]
+   },
+   {
+    "heading": "Tenancy (tenants only and North East and Hills Region of Perth):",
+    "items": [
+     "Advocacy service, advice for tenant advocates"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Assistance with restraining orders VRO & FVRO (family related violence only)",
+     "Provides advice and support for NDIS users",
+     "Work and Development Permit (WDP)",
+     "Legal Guardianship Program (available to people with disability)"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "midlas.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "",
+    "number": "9250 2123"
+   }
+  ],
+  "comments": "Financial counselling – book via website\nHas G&A lawyers who can assist people to prepare Guardianship and Administration applications. Our team will help draft the application, and represent at the State Administrative Tribunal.\nAnyone seeking vouchers must have had financial counselling first.",
+  "excludes": [
+   "Generally will not assist in complaints against the police, the health sector, or other community service providers."
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "mental-health-disability",
+   "community-support",
+   "family-law",
+   "family-violence",
+   "criminal",
+   "employment-discrimination",
+   "tenancy-housing",
+   "traffic",
+   "wills-estates"
+  ],
+  "topics": [
+   "disability-advocacy",
+   "financial-counselling",
+   "parenting",
+   "family-court",
+   "property-settlement",
+   "separation-divorce",
+   "fv-support",
+   "criminal-injuries",
+   "discrimination",
+   "private-rental",
+   "restraining-orders",
+   "fines",
+   "guardianship"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "perth-metro"
+   ],
+   "other": "Within catchment area incl. north east and the hills. This includes: City of Swan; Shire of Mundaring and Kalamunda; Town of Bassendean; City of Bayswater - etc."
+  },
+  "page": 17,
+  "hours": [],
+  "contact_note": "Mobile services now available to travel across Perth to offer services to people who struggle to attend formal appointments, those with travel limitations, and people experiencing homelessness.",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Midland",
+    "street": "12 Old Great Northern Hwy",
+    "town": "Midland",
+    "postcode": "6056",
+    "phones": [],
+    "hours": [
+     {
+      "label": "Office",
+      "days": "Mon-Fri",
+      "times": "9.30am-4pm"
+     },
+     {
+      "label": "Tenancy walk-ins",
+      "days": "Fri",
+      "times": "9.30am-12pm"
+     }
+    ],
+    "note": "No walk-ins, except for tenancy matters on Friday mornings. To make an appointment, call Mon-Fri 9.30am-4pm."
+   },
+   {
+    "kind": "office",
+    "name": "Ellenbrook",
+    "street": "52a Mornington Parkway",
+    "town": "Ellenbrook",
+    "postcode": "6069",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": "No walk-ins."
+   }
+  ]
+ },
+ {
+  "slug": "encompass-legal-community-services-inc-joondalup",
+  "name": "Encompass Legal & Community Services Inc (Joondalup)",
+  "formerly": "Northern Suburbs Community Legal Centre",
+  "eligibility_text": "Northern suburbs area – metro area\nMeans tested after first appt.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law* (incl. children’s matters and Property matters)",
+     "Family and general violence restraining orders and misconduct restraining orders"
+    ]
+   },
+   {
+    "heading": "Civil law",
+    "items": [
+     "consumer law; minor contractual consumer disputes",
+     "Debts (individual only)",
+     "Motor vehicle accidents (property damage only)",
+     "Minor building disputes"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Traffic law matters",
+     "Criminal injuries compensation",
+     "Tenancy law (tenants only)",
+     "Elder Abuse",
+     "Immigration Law Advice (partner visa)",
+     "Minor criminal law"
+    ]
+   }
+  ],
+  "fees": "$30 appointment (on-site & virtual)\nDocument preparation: $20-$100",
+  "websites": [
+   "www.elcs.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "One off advice for property.\nDocuments drafting service (discretion of lawyer – not for property matters)\nPerth Metro (priority to low-income earner)",
+  "excludes": [
+   "*No advice on child support and spousal maintenance.",
+   "No court representation"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "consumer-debt",
+   "traffic",
+   "criminal",
+   "tenancy-housing",
+   "wills-estates",
+   "immigration"
+  ],
+  "topics": [
+   "parenting",
+   "property-settlement",
+   "restraining-orders",
+   "faulty-goods",
+   "accidents",
+   "criminal-injuries",
+   "private-rental",
+   "elder-abuse",
+   "family-reunification",
+   "charged-court"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "perth-metro"
+   ],
+   "other": "Northern suburbs area – metro area. Means tested after first appt."
+  },
+  "page": 19,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Joondalup",
+    "street": "Building 1, Edith Cowan University\n270 Joondalup Dr",
+    "town": "Joondalup",
+    "postcode": "6027",
+    "phones": [
+     {
+      "label": "",
+      "number": "9301 4413"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Tue-Thu",
+      "times": "9am-4pm"
+     },
+     {
+      "label": "",
+      "days": "Fri",
+      "times": "9am-3pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "encompass-legal-community-services-inc-mirrabooka",
+  "name": "Encompass Legal & Community Services Inc (Mirrabooka)",
+  "formerly": "Northern Suburbs Community Legal Centre",
+  "eligibility_text": "Northern and eastern suburbs",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law* (incl. children’s matters and Property matters)",
+     "Domestic violence issues (including retraining orders)"
+    ]
+   },
+   {
+    "heading": "Civil law",
+    "items": [
+     "consumer law; minor contractual consumer disputes",
+     "Property damage (traffic accident)",
+     "Debts",
+     "Minor building disputes"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Criminal injuries compensation",
+     "Tenancy law (tenants only)",
+     "Elder Abuse",
+     "Immigration Law Advice (partner visa)",
+     "Older People’s Rights**"
+    ]
+   }
+  ],
+  "fees": "$30 appointment (on-site & virtual) (reductions for concession)\nDocument preparation: $20100\n**No fee Older People’s Rights Service",
+  "websites": [
+   "www.elcs.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "One off advice for property.\n**No fee Older People’s Rights Service\nDocuments drafting service (discretion of lawyer – not for property matters)\nPerth Metro (priority to low-income earner)",
+  "excludes": [
+   "* No advice on child support and spousal maintenance.",
+   "No court representation"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "consumer-debt",
+   "traffic",
+   "criminal",
+   "tenancy-housing",
+   "wills-estates",
+   "immigration"
+  ],
+  "topics": [
+   "parenting",
+   "property-settlement",
+   "fv-support",
+   "restraining-orders",
+   "faulty-goods",
+   "accidents",
+   "criminal-injuries",
+   "private-rental",
+   "elder-abuse",
+   "family-reunification"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "perth-metro"
+   ],
+   "other": "Northern and eastern suburbs"
+  },
+  "page": 19,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Mirrabooka",
+    "street": "10 Cobbler Pl",
+    "town": "Mirrabooka",
+    "postcode": "6061",
+    "phones": [
+     {
+      "label": "",
+      "number": "9440 1663"
+     }
+    ],
+    "hours": [
+     {
+      "label": "Office",
+      "days": "Mon-Thu",
+      "times": "9am-4pm"
+     },
+     {
+      "label": "Office",
+      "days": "Fri",
+      "times": "9am-3pm"
+     },
+     {
+      "label": "OPR service phones",
+      "days": "Mon-Thu",
+      "times": "9am-6pm"
+     },
+     {
+      "label": "OPR service phones",
+      "days": "Sat",
+      "times": "9am-1pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "peel-community-legal-services",
+  "name": "Peel Community Legal Services",
+  "formerly": "",
+  "eligibility_text": "Must live Mandurah/Peel region\nMeans test:\nUnder $55,000 per annum",
+  "services": [
+   {
+    "heading": "Criminal Law:-",
+    "items": [
+     "DUI",
+     "Assault",
+     "Traffic Offence",
+     "Fraud (Identity, Tax)"
+    ]
+   },
+   {
+    "heading": "Civil Law:-",
+    "items": [
+     "EDLA",
+     "Credit & Debt",
+     "CIC (advice only)",
+     "VRO",
+     "FVRO",
+     "Will, EPA & EPG",
+     "Tenancy, Centrelink, NDIS"
+    ]
+   },
+   {
+    "heading": "Family Law:-",
+    "items": [
+     "Divorce",
+     "Separation",
+     "Property Marriage/Defacto",
+     "Children"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "peelcls.com.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Advice only\nNo court assistance\nAdvanced Health directive- Only Doctors will assist clients for medical advice.",
+  "excludes": [
+   "No court assistance"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "criminal",
+   "traffic",
+   "consumer-debt",
+   "family-violence",
+   "wills-estates",
+   "tenancy-housing",
+   "family-law"
+  ],
+  "topics": [
+   "charged-court",
+   "licence",
+   "credit-banking",
+   "criminal-injuries",
+   "restraining-orders",
+   "wills",
+   "power-of-attorney",
+   "guardianship",
+   "private-rental",
+   "separation-divorce",
+   "property-settlement",
+   "parenting"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "peel"
+   ],
+   "other": "Must live Mandurah/Peel region. Means test: Under $55,000 per annum"
+  },
+  "page": 20,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Mandurah",
+    "street": "61b Pinjarra Rd",
+    "town": "Mandurah",
+    "postcode": "6210",
+    "phones": [
+     {
+      "label": "",
+      "number": "9581 4511"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon, Tue, Thu, Fri",
+      "times": "9am-4.30pm"
+     }
+    ],
+    "note": "Closed for lunch 12.30pm-1pm."
+   },
+   {
+    "kind": "outreach",
+    "name": "Boddington",
+    "street": "",
+    "town": "Boddington",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Pinjarra",
+    "street": "Murray House Resource Centre\n14 James St",
+    "town": "Pinjarra",
+    "postcode": "6208",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "1st Wednesday of the month",
+      "times": "9am-4.30pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Waroona",
+    "street": "Waroona Community Resource Centre\n10 Henning St",
+    "town": "Waroona",
+    "postcode": "6215",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "2nd Wednesday of the month",
+      "times": "9am-4.30pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Byford",
+    "street": "Community Recreation Centre\n38 Mead St",
+    "town": "Byford",
+    "postcode": "6122",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "4th Wednesday of the month",
+      "times": "9am-4.30pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Falcon",
+    "street": "",
+    "town": "Falcon",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "Coming soon"
+   }
+  ]
+ },
+ {
+  "slug": "pilbara-community-legal-services-karratha",
+  "name": "Pilbara Community Legal Services (Karratha)",
+  "formerly": "",
+  "eligibility_text": "Means tested – case by case basis",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Financial counselling"
+    ]
+   },
+   {
+    "heading": "Family law (incl. children’s matters):",
+    "items": [
+     "Property settlement",
+     "Parenting",
+     "Divorce",
+     "Care and protection",
+     "Family and domestic violence"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Wills and Deceased estates",
+     "Domestic violence advocacy & victim support",
+     "Tenancy (Advice and Education Service)",
+     "Disability Advocacy",
+     "Migrant service (incl. assisting migrants settle in, housing, employment, legal, education)",
+     "Criminal injuries compensation",
+     "Redress Support",
+     "Indigenous Advancement Outreach Program"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "pcls.net.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [
+   "Does not provide legal advice on criminal law."
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "community-support",
+   "family-law",
+   "family-violence",
+   "wills-estates",
+   "tenancy-housing",
+   "mental-health-disability",
+   "immigration",
+   "criminal",
+   "other"
+  ],
+  "topics": [
+   "financial-counselling",
+   "property-settlement",
+   "parenting",
+   "separation-divorce",
+   "child-protection",
+   "fv-support",
+   "wills",
+   "probate",
+   "private-rental",
+   "disability-advocacy",
+   "criminal-injuries",
+   "redress"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "pilbara"
+   ],
+   "other": ""
+  },
+  "page": 21,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Karratha",
+    "street": "Units 52-54\n5-15 Sharpe Ave",
+    "town": "Karratha",
+    "postcode": "6714",
+    "phones": [
+     {
+      "label": "",
+      "number": "9185 5899"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8am-4pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pilbara-community-legal-centre-newman",
+  "name": "Pilbara Community Legal Centre (Newman)",
+  "formerly": "",
+  "eligibility_text": "Newman area only",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Financial Counselling",
+     "Tenancy support and advocacy",
+     "Outreach from South Headland for other areas of Law",
+     "Housing Support",
+     "Indigenous outreach"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "pcls.net.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "community-support",
+   "tenancy-housing"
+  ],
+  "topics": [
+   "financial-counselling",
+   "private-rental"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "pilbara"
+   ],
+   "other": "Newman area only"
+  },
+  "page": 22,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Newman",
+    "street": "Newman House\n4/46 Iron Ore Pde",
+    "town": "Newman",
+    "postcode": "6753",
+    "phones": [
+     {
+      "label": "",
+      "number": "9140 1613"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8am-4pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pilbara-community-legal-services-roebourne",
+  "name": "Pilbara Community Legal Services (Roebourne)",
+  "formerly": "",
+  "eligibility_text": "Means tested – case by case basis",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law – parenting, divorce, care and protection, property settlement limited assistance",
+     "Drafting simple wills",
+     "Deceased estates-Applications for EPA and EPG",
+     "Criminal injuries compensation",
+     "Financial counselling",
+     "Housing Support",
+     "Redress Support"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "pcls.net.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "wills-estates",
+   "criminal",
+   "community-support",
+   "other"
+  ],
+  "topics": [
+   "parenting",
+   "separation-divorce",
+   "child-protection",
+   "property-settlement",
+   "wills",
+   "probate",
+   "power-of-attorney",
+   "guardianship",
+   "criminal-injuries",
+   "financial-counselling",
+   "redress"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "pilbara"
+   ],
+   "other": ""
+  },
+  "page": 22,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Roebourne",
+    "street": "2 Padbury St",
+    "town": "Roebourne",
+    "postcode": "6718",
+    "phones": [
+     {
+      "label": "",
+      "number": "9185 5899"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8am-4pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pilbara-community-legal-services-south-hedland",
+  "name": "Pilbara Community Legal Services (South Hedland)",
+  "formerly": "",
+  "eligibility_text": "East Pilbara area only",
+  "services": [
+   {
+    "heading": "Family law (incl. children’s matters):",
+    "items": [
+     "Property settlement",
+     "Parenting",
+     "Divorce",
+     "Care and protection",
+     "Family and domestic violence"
+    ]
+   },
+   {
+    "heading": "",
+    "items": [
+     "Criminal injuries compensation",
+     "Housing support",
+     "Financial counselling",
+     "Will and Deceased Estates",
+     "Redress Support",
+     "Community Migrant Service",
+     "Tenancy advocacy",
+     "Disability facilitator & advocate"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "pcls.net.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "criminal",
+   "community-support",
+   "wills-estates",
+   "tenancy-housing",
+   "mental-health-disability",
+   "immigration",
+   "other"
+  ],
+  "topics": [
+   "property-settlement",
+   "parenting",
+   "separation-divorce",
+   "child-protection",
+   "fv-support",
+   "criminal-injuries",
+   "financial-counselling",
+   "wills",
+   "probate",
+   "redress",
+   "private-rental",
+   "disability-advocacy"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "pilbara"
+   ],
+   "other": "East Pilbara area only"
+  },
+  "page": 22,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "South Hedland",
+    "street": "South Hedland Lotteries House\nUnits 7 & 9\n2 Leake St",
+    "town": "South Hedland",
+    "postcode": "6722",
+    "phones": [
+     {
+      "label": "",
+      "number": "9140 1613"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "8am-4pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "regional-alliance-west",
+  "name": "Regional Alliance West",
+  "formerly": "",
+  "eligibility_text": "Geraldton",
+  "services": [
+   {
+    "heading": "Legal information, advice and support in most areas of law:",
+    "items": [
+     "Tenant advocacy",
+     "Financial counselling",
+     "Financial literacy",
+     "Financial emergency relief",
+     "Housing assistance programmes",
+     "Housing and homelessness support",
+     "Prisoner Reintegration (Community Reentry Assistance incl. counselling, budgeting and housing assistance)"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "raw.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "tenancy-housing",
+   "community-support",
+   "criminal"
+  ],
+  "topics": [
+   "private-rental",
+   "financial-counselling",
+   "homelessness",
+   "prisoners"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "mid-west",
+    "gascoyne"
+   ],
+   "other": "Geraldton"
+  },
+  "page": 23,
+  "hours": [
+   {
+    "label": "Office",
+    "days": "Mon-Thu",
+    "times": "8.30am-4.30pm"
+   }
+  ],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Geraldton",
+    "street": "1/114 Sanford St",
+    "town": "Geraldton",
+    "postcode": "6531",
+    "phones": [
+     {
+      "label": "",
+      "number": "9938 0600"
+     },
+     {
+      "label": "",
+      "number": "0491 206 480"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "office",
+    "name": "Carnarvon",
+    "street": "7 Stuart Street",
+    "town": "Carnarvon",
+    "postcode": "6701",
+    "phones": [
+     {
+      "label": "",
+      "number": "9941 1204"
+     }
+    ],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Meekatharra",
+    "street": "",
+    "town": "Meekatharra",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "For Aboriginal women (Nyarlu Miyarnumualgu)"
+   },
+   {
+    "kind": "outreach",
+    "name": "Mount Magnet",
+    "street": "",
+    "town": "Mount Magnet",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "For Aboriginal women (Nyarlu Miyarnumualgu)"
+   },
+   {
+    "kind": "outreach",
+    "name": "Cue",
+    "street": "",
+    "town": "Cue",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "For Aboriginal women (Nyarlu Miyarnumualgu)"
+   },
+   {
+    "kind": "outreach",
+    "name": "Northampton",
+    "street": "",
+    "town": "Northampton",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "For Aboriginal women (Nyarlu Miyarnumualgu)"
+   },
+   {
+    "kind": "outreach",
+    "name": "Yalgoo",
+    "street": "",
+    "town": "Yalgoo",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "For Aboriginal women (Nyarlu Miyarnumualgu)"
+   },
+   {
+    "kind": "outreach",
+    "name": "Exmouth",
+    "street": "",
+    "town": "Exmouth",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Denham",
+    "street": "",
+    "town": "Denham",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "southern-communities-advocacy-legal-education-service-scales",
+  "name": "Southern Communities Advocacy Legal Education Service (SCALES)",
+  "formerly": "",
+  "eligibility_text": "Low income people residing in Kwinana or Rockingham",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Tenancy and public housing:- (Residential tenants only)",
+     "FVRO, VRO & MRO",
+     "Debts, fines & enforcements",
+     "Traffic offences",
+     "Minor criminal offences",
+     "Children’s arrangements",
+     "Divorce/separation (NO property settlements or financial disputes",
+     "CIC applications (Limited)",
+     "Minor Case claims",
+     "Some consumer issues"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "scales.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [
+   "NO property settlements or financial disputes"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "tenancy-housing",
+   "family-violence",
+   "consumer-debt",
+   "traffic",
+   "criminal",
+   "family-law"
+  ],
+  "topics": [
+   "private-rental",
+   "public-housing",
+   "restraining-orders",
+   "fines",
+   "charged-court",
+   "parenting",
+   "separation-divorce",
+   "criminal-injuries"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "perth-metro"
+   ],
+   "other": "residing in Kwinana or Rockingham"
+  },
+  "page": 23,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Rockingham",
+    "street": "Suite 3\nSt Nicholas Community Centre\n14 Council Ave",
+    "town": "Rockingham",
+    "postcode": "6168",
+    "phones": [
+     {
+      "label": "",
+      "number": "08 9550 0400"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Thu",
+      "times": "9am-5pm"
+     },
+     {
+      "label": "",
+      "days": "Fri",
+      "times": "9am-12pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "south-west-community-legal-centre-inc",
+  "name": "South West Community Legal Centre Inc.",
+  "formerly": "",
+  "eligibility_text": "Disadvantaged and vulnerable people living in the Southwest\nMeans testing but may be waived in circumstances of financial hardship",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law (incl. parenting arrangements, divorce and property settlement)",
+     "Restraining orders",
+     "Criminal injuries compensation",
+     "Tenancy matters (tenants only)"
+    ]
+   }
+  ],
+  "fees": "Free legal advice",
+  "websites": [
+   "swclc.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 999 727"
+   }
+  ],
+  "comments": "https://www.swclc.org.au/dutylawyerservice",
+  "excludes": [
+   "Limitations:\nAlready represented\nConflict of interests"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "criminal",
+   "tenancy-housing"
+  ],
+  "topics": [
+   "parenting",
+   "separation-divorce",
+   "property-settlement",
+   "restraining-orders",
+   "criminal-injuries",
+   "private-rental"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "south-west"
+   ],
+   "other": "Means testing but may be waived in circumstances of financial hardship"
+  },
+  "page": 24,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Bunbury",
+    "street": "Unit 5, Level 1\n7 Stirling Street",
+    "town": "Bunbury",
+    "postcode": "6230",
+    "phones": [
+     {
+      "label": "",
+      "number": "9791 3206"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Wed",
+      "times": "9am-4pm"
+     },
+     {
+      "label": "",
+      "days": "Thu",
+      "times": "9am-3pm"
+     },
+     {
+      "label": "",
+      "days": "Fri",
+      "times": "9am-2pm"
+     }
+    ],
+    "note": "Postal address: PO Box 1216, Bunbury 6230."
+   },
+   {
+    "kind": "outreach",
+    "name": "Bridgetown",
+    "street": "",
+    "town": "Bridgetown",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Busselton",
+    "street": "",
+    "town": "Busselton",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Collie",
+    "street": "",
+    "town": "Collie",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Harvey",
+    "street": "",
+    "town": "Harvey",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Manjimup",
+    "street": "",
+    "town": "Manjimup",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Margaret River",
+    "street": "",
+    "town": "Margaret River",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "street-law-centre-wa",
+  "name": "Street Law Centre WA",
+  "formerly": "",
+  "eligibility_text": "Homeless or at risk of homelessness in WA",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Debts",
+     "Fines and infringements",
+     "Criminal Law (minor charges)",
+     "Discrimination",
+     "Police complaint",
+     "Criminal Injuries Compensation",
+     "Freedom of Information applications",
+     "ID Documents – applying for birth certificate/photo identification documents",
+     "Restraining Orders",
+     "Early release of Superannuation"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "streetlawcentre.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "",
+    "number": "9221 7661"
+   },
+   {
+    "label": "Freecall",
+    "number": "1800 752 992"
+   }
+  ],
+  "comments": "Work may include:\n- Minor Court work, however this is limited\n- Advice about driver’s License issues\n- What to do when someone dies\n- Housing issues\n- Warm referrals to other services",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "consumer-debt",
+   "traffic",
+   "criminal",
+   "employment-discrimination",
+   "family-violence",
+   "other"
+  ],
+  "topics": [
+   "fines",
+   "charged-court",
+   "discrimination",
+   "police-complaints",
+   "criminal-injuries",
+   "restraining-orders",
+   "licence"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": "Homeless or at risk of homelessness in WA"
+  },
+  "page": 24,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "outreach",
+    "name": "Ruah Centre",
+    "street": "33 Shenton Street",
+    "town": "Northbridge",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Every second Tue",
+      "times": "10am-12pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Tranby",
+    "street": "6/5 Aberdeen St",
+    "town": "Perth",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Every Fri",
+      "times": "8.30am-10.30am"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Passages",
+    "street": "143 Edward St",
+    "town": "Perth",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Every Wed",
+      "times": "10am-12pm"
+     }
+    ],
+    "note": "Ages 12 to 25 only."
+   },
+   {
+    "kind": "outreach",
+    "name": "St Pats",
+    "street": "12 Queen Victoria St",
+    "town": "Fremantle",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Every second Tue",
+      "times": "9am-11am"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Karnany",
+    "street": "25 Spring Road",
+    "town": "Midland",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Every Tue",
+      "times": "9am-12pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Mobile MIDLAS bus",
+    "street": "",
+    "town": "Bassendean",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Every Fri",
+      "times": "10am-12pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "subiaco-justice-centre",
+  "name": "Subiaco Justice Centre",
+  "formerly": "",
+  "eligibility_text": "Low income (under 60k)\nUnemployed (not retired)\nReceiving Centrelink payments\nReceiving the Aged or Disability Pension\nWho are homeless / at risk of homelessness\nWho are Aboriginal or Torres Strait Islander\nExperiencing or overcoming family violence",
+  "services": [
+   {
+    "heading": "The SJC provides advice and legal assistance on a range of general law matters including:",
+    "items": [
+     "Consumer disputes",
+     "Debts",
+     "Contracts",
+     "Commercial matters",
+     "Criminal Law",
+     "Civil disputes",
+     "Property / Tenancy issues",
+     "Insurance Claims"
+    ]
+   },
+   {
+    "heading": "We can also assist with some matters that Legal Aid and other community legal centres do not address such as:",
+    "items": [
+     "Building disputes",
+     "Contract, debt or tenancy disputes if it relates to a business you run or own",
+     "Defamation",
+     "Legal costs",
+     "Neighbour disputes about dividing fences, dogs, trees or nuisance",
+     "Personal injury claims",
+     "Professional negligence claims",
+     "Residential tenancy disputes",
+     "Taxation and prosecutions for unpaid taxes",
+     "Inheritance including probate and letters of administration (unfortunately we cannot draft wills)"
+    ]
+   }
+  ],
+  "fees": "$30 admin fee",
+  "websites": [
+   "https://www.subiaco.legal/"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Via website only: https://www.subiaco.legal/",
+  "excludes": [
+   "(unfortunately we cannot draft wills)"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "consumer-debt",
+   "criminal",
+   "tenancy-housing",
+   "neighbourhood-strata",
+   "wills-estates",
+   "other"
+  ],
+  "topics": [
+   "insurance",
+   "defamation",
+   "fences-trees-noise",
+   "private-rental",
+   "probate",
+   "letters-of-administration",
+   "unpaid-tax",
+   "charged-court"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "Low income (under 60k); Unemployed (not retired); Receiving Centrelink payments; Receiving the Aged or Disability Pension; Who are homeless / at risk of homelessness; Who are Aboriginal or Torres Strait Islander; Experiencing or overcoming family violence"
+  },
+  "page": 25,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Subiaco",
+    "street": "325 Barker Rd",
+    "town": "Subiaco",
+    "postcode": "6008",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "sussex-street-community-legal-centre",
+  "name": "Sussex Street Community Legal Centre",
+  "formerly": "",
+  "eligibility_text": "For low income and disadvantaged people in the community – need to meet income and asset limits – means tested\nTenancy issues for south west metro area\nEligible for assistance after income test, if:\n- Have no dependent children - earn less $50,000 per annum\n- Have dependent children - earn $75,000 annum\n- Have net assets of less than $410,000",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law (Divorce, Separation, Children Matters and Domestic Violence, including Restraining Orders)",
+     "Minor criminal matters",
+     "Disability Discrimination",
+     "Individual Disability Advocacy",
+     "Financial Counselling"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "sscls.asn.au"
+  ],
+  "emails": [
+   "sscls@sscls.asn.au"
+  ],
+  "phones": [
+   {
+    "label": "Country callers and IDAS",
+    "number": "1300 648 655"
+   }
+  ],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "criminal",
+   "employment-discrimination",
+   "mental-health-disability",
+   "community-support",
+   "tenancy-housing"
+  ],
+  "topics": [
+   "separation-divorce",
+   "parenting",
+   "fv-support",
+   "restraining-orders",
+   "charged-court",
+   "discrimination",
+   "disability-advocacy",
+   "financial-counselling",
+   "private-rental"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "Tenancy issues for south west metro area. Eligible for assistance after income test, if: Have no dependent children - earn less $50,000 per annum; Have dependent children - earn $75,000 annum; Have net assets of less than $410,000"
+  },
+  "page": 26,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "East Victoria Park",
+    "street": "29 Sussex St",
+    "town": "East Victoria Park",
+    "postcode": "6101",
+    "phones": [
+     {
+      "label": "Main line",
+      "number": "6253 9500"
+     },
+     {
+      "label": "TTY",
+      "number": "9470 2831"
+     }
+    ],
+    "hours": [
+     {
+      "label": "Office",
+      "days": "Mon-Fri",
+      "times": "9.30am-4.30pm"
+     },
+     {
+      "label": "Family law walk-in clinic",
+      "days": "Tue",
+      "times": ""
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Belmont",
+    "street": "",
+    "town": "Belmont",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": ""
+     }
+    ],
+    "note": "For people on a low income. Family law, civil law, minor criminal law."
+   },
+   {
+    "kind": "outreach",
+    "name": "Canning Vale",
+    "street": "",
+    "town": "Canning Vale",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": ""
+     }
+    ],
+    "note": "Financial counselling."
+   },
+   {
+    "kind": "outreach",
+    "name": "Armadale",
+    "street": "St Matthew’s Anglican Church\nJull Street",
+    "town": "Armadale",
+    "postcode": "",
+    "phones": [],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon, Wed, Fri",
+      "times": ""
+     }
+    ],
+    "note": "Welfare rights, financial counselling."
+   }
+  ]
+ },
+ {
+  "slug": "sussex-street-night-clinic",
+  "name": "Sussex Street Night Clinic",
+  "formerly": "",
+  "eligibility_text": "NOT AVAILABLE UNTIL FURTHER NOTICE",
+  "services": [],
+  "fees": "",
+  "websites": [],
+  "emails": [],
+  "phones": [],
+  "comments": "NOT AVAILABLE UNTIL FURTHER NOTICE",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [],
+  "topics": [],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": ""
+  },
+  "page": 27,
+  "hours": [],
+  "contact_note": "",
+  "locations": []
+ },
+ {
+  "slug": "welfare-rights-advocacy-service",
+  "name": "Welfare Rights & Advocacy Service",
+  "formerly": "",
+  "eligibility_text": "Centrelink and Family Assistance:\nAcross WA\nTenancy Assistance:\n- Areas of City of Perth\n- Mosman Park\n- Cottesloe\n- Peppermint Grove\n- Claremont\n- Nedlands\n- Subiaco\n- Vincent\n- Wembley\n- Wembley Downs\n- Mount Lawley\n- Cambridge\n- Glendalough\n- Bayswater\n- Coolbinia\n- Menora\n- Scarborough\nSocial Security Prosecution Assistance:\nAcross WA",
+  "services": [
+   {
+    "heading": "Representation and advocacy:",
+    "items": [
+     "Residential tenancy advice (Includes private and public housing)",
+     "Centrelink",
+     "Family Assistance Office issues",
+     "Advice for those with Centrelink issues or those cut-off from payments, including family tax benefits",
+     "Social Security Prosecution Assistance",
+     "Tenancy matters representation"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "wraswa.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Fact sheets available on website under the Resources section.\nNo ongoing casework in matters that do not have legal merit.",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "tenancy-housing",
+   "community-support"
+  ],
+  "topics": [
+   "private-rental",
+   "public-housing"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": "Tenancy Assistance: Areas of City of Perth, Mosman Park, Cottesloe, Peppermint Grove, Claremont, Nedlands, Subiaco, Vincent, Wembley, Wembley Downs, Mount Lawley, Cambridge, Glendalough, Bayswater, Coolbinia, Menora, Scarborough"
+  },
+  "page": 27,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "98 Edward St",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "",
+      "number": "9328 1751"
+     },
+     {
+      "label": "TTY: call 133 677, then ask for",
+      "number": "0448 108 528"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-5pm"
+     }
+    ],
+    "note": "No walk-in. Call for over-the-phone advice."
+   }
+  ]
+ },
+ {
+  "slug": "wheatbelt-community-legal-centre-inc",
+  "name": "Wheatbelt Community Legal Centre Inc",
+  "formerly": "",
+  "eligibility_text": "Wheatbelt community, for those who are disadvantaged or experiencing hardship.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Family law (parenting, property, divorce)",
+     "Child protection",
+     "Domestic violence",
+     "Family Violence Restraining Orders",
+     "Tenancy",
+     "Criminal injury compensation",
+     "Minor criminal matters",
+     "Minor civil claims"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "wheatbeltclc.com.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "family-violence",
+   "tenancy-housing",
+   "criminal"
+  ],
+  "topics": [
+   "parenting",
+   "property-settlement",
+   "separation-divorce",
+   "child-protection",
+   "fv-support",
+   "restraining-orders",
+   "private-rental",
+   "criminal-injuries",
+   "charged-court"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "wheatbelt"
+   ],
+   "other": ""
+  },
+  "page": 28,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Northam",
+    "street": "327 Fitzgerald St",
+    "town": "Northam",
+    "postcode": "6401",
+    "phones": [
+     {
+      "label": "",
+      "number": "9622 5200"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Thu",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Moora",
+    "street": "",
+    "town": "Moora",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Merredin",
+    "street": "",
+    "town": "Merredin",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "womens-legal-service-wa",
+  "name": "Women’s Legal Service WA",
+  "formerly": "formerly known as Women’s Law Centre",
+  "eligibility_text": "Disadvantaged women who live in Western Australia.\nHave no or very low income\nHave limited access to other legal services, such as: those in remote regions and those not eligible to access other services (including Legal Aid and other local community legal centres)\nAre experiencing (or at risk of) family or domestic violence, or have experienced this violence and the trauma that it creates\nLive with a disability\nAre experiencing homelessness\nAre in prison or remand\nAre from a culturally or ethnically diverse background, particularly if English is a second language\nIdentify as Aboriginal and/or Torres Strait Islander\nAre experiencing discrimination on the basis of sexuality",
+  "services": [
+   {
+    "heading": "Legal information and advice:",
+    "items": [
+     "Family Law – Parenting",
+     "Family Law – Property",
+     "Protection and Care - matters involving the Department of Communities (or “DCP”)",
+     "Criminal Injuries Compensation – FDV or Sexual Assault",
+     "Family Violence Restraining Orders",
+     "Sexual Assault Legal Service WA",
+     "Working Women’s Centre WA"
+    ]
+   },
+   {
+    "heading": "Notes on our legal services:",
+    "items": [
+     "We provide initial legal advice appointments and can offer ongoing assistance and/or representation for legal matters in some circumstances. We run Pro-Bono Legal Clinics for Property Law and CIC matters, as we have very limited capacity to assist with these internally."
+    ]
+   },
+   {
+    "heading": "Financial counselling Social work support",
+    "items": [
+     "This is available to our ongoing clients"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "wlswa.org.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 625 122"
+   },
+   {
+    "label": "Djinda Service",
+    "number": "9200 2202"
+   }
+  ],
+  "comments": "Where we work: WLSWA provides legal assistance to women state-wide through inperson and telephone appointments. We have programs in the Pilbara and Goldfields regions that involve monthly outreach, and we travel to other regions whenever possible. We also have lawyers offering legal services to clients at LUMA Northbridge and Waullo Dawn in Kelmscott, and we occasionally provide outreach at Fremantle Women’s Health Centre\nProperty Legal Clinic not suitable for women who have ongoing or complex family court proceedings.\nNo advice on child support agreement but can assist with spousal maintenance and financial/ property settlement queries.",
+  "excludes": [
+   "No advice on child support agreement"
+  ],
+  "referral_only_via": "",
+  "areas": [
+   "family-law",
+   "criminal",
+   "family-violence",
+   "community-support"
+  ],
+  "topics": [
+   "parenting",
+   "property-settlement",
+   "child-protection",
+   "criminal-injuries",
+   "restraining-orders",
+   "financial-counselling"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": true,
+   "family_violence": false,
+   "disability": false,
+   "low_income": true,
+   "age_min": null,
+   "age_max": null,
+   "regions": [
+    "statewide"
+   ],
+   "other": "Have no or very low income; Have limited access to other legal services, such as: those in remote regions and those not eligible to access other services (including Legal Aid and other local community legal centres); Are experiencing (or at risk of) family or domestic violence, or have experienced this violence and the trauma that it creates; Live with a disability; Are experiencing homelessness; Are in prison or remand; Are from a culturally or ethnically diverse background, particularly if English is a second language; Identify as Aboriginal and/or Torres Strait Islander; Are experiencing discrimination on the basis of sexuality"
+  },
+  "page": 29,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "Level 1, CSA Building\n445 Hay St",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "",
+      "number": "9272 8800"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-4.30pm"
+     }
+    ],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Pilbara",
+    "street": "",
+    "town": "Pilbara",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "Monthly"
+   },
+   {
+    "kind": "outreach",
+    "name": "Goldfields",
+    "street": "",
+    "town": "Goldfields",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": "Monthly"
+   },
+   {
+    "kind": "outreach",
+    "name": "LUMA",
+    "street": "",
+    "town": "Northbridge",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Waullo Dawn",
+    "street": "",
+    "town": "Kelmscott",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   },
+   {
+    "kind": "outreach",
+    "name": "Fremantle Women’s Health Centre",
+    "street": "",
+    "town": "Fremantle",
+    "postcode": "",
+    "phones": [],
+    "hours": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "working-womens-centre-wa",
+  "name": "Working Women’s Centre WA",
+  "formerly": "",
+  "eligibility_text": "Women experience workrelated issues.",
+  "services": [
+   {
+    "heading": "Legal advice & psychosocial support for work-related issues, including:",
+    "items": [
+     "Workplace entitlements & rights",
+     "Gender issues",
+     "Cultural diversity",
+     "Discrimination",
+     "Sexual harassment"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "wwc.org.au"
+  ],
+  "emails": [],
+  "phones": [],
+  "comments": "Social workers & lawyers working in tandem.\n(joint venture between Women’s Legal Service & Circle Green)",
+  "excludes": [],
+  "referral_only_via": "CABWA can provide a referral.",
+  "areas": [
+   "employment-discrimination"
+  ],
+  "topics": [
+   "wages",
+   "discrimination",
+   "sexual-harassment"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": true,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": null,
+   "regions": [],
+   "other": "Women experience workrelated issues."
+  },
+  "page": 30,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "Level 1\n445 Hay St",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "",
+      "number": "9272 8800"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-4.30pm"
+     }
+    ],
+    "note": "Part of Women’s Legal Service WA."
+   }
+  ]
+ },
+ {
+  "slug": "youth-legal-services",
+  "name": "Youth Legal Services",
+  "formerly": "",
+  "eligibility_text": "For children and young people (under 25 years) residing in WA.",
+  "services": [
+   {
+    "heading": "",
+    "items": [
+     "Criminal matters, including traffic offences",
+     "Motor vehicle accidents (not personal injury)",
+     "Contract law",
+     "Criminal injuries compensation",
+     "Violence and misconduct restraining orders",
+     "Leaving home",
+     "Case work and court representation (Children’s Court matters only)",
+     "FVRO"
+    ]
+   }
+  ],
+  "fees": "No fee",
+  "websites": [
+   "youthlegalserviceinc.com.au"
+  ],
+  "emails": [],
+  "phones": [
+   {
+    "label": "Freecall",
+    "number": "1800 199 006"
+   }
+  ],
+  "comments": "No walk ins. Call to make an appointment.\nLimited legal representation in courts within Perth Metro area.\nFact sheets on website.",
+  "excludes": [],
+  "referral_only_via": "",
+  "areas": [
+   "youth",
+   "criminal",
+   "traffic",
+   "family-violence"
+  ],
+  "topics": [
+   "charged-court",
+   "accidents",
+   "criminal-injuries",
+   "restraining-orders"
+  ],
+  "rules": {
+   "aboriginal": false,
+   "women": false,
+   "family_violence": false,
+   "disability": false,
+   "low_income": false,
+   "age_min": null,
+   "age_max": 24,
+   "regions": [
+    "statewide"
+   ],
+   "other": ""
+  },
+  "page": 30,
+  "hours": [],
+  "contact_note": "",
+  "locations": [
+   {
+    "kind": "office",
+    "name": "Perth",
+    "street": "Suite 3\n12 St Georges Tce",
+    "town": "Perth",
+    "postcode": "6000",
+    "phones": [
+     {
+      "label": "",
+      "number": "9202 1688"
+     }
+    ],
+    "hours": [
+     {
+      "label": "",
+      "days": "Mon-Fri",
+      "times": "9am-4pm"
+     }
+    ],
+    "note": ""
+   }
+  ]
+ }
+]

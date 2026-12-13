@@ -1,0 +1,30 @@
+/* The CLC Chart: the old Word table, rebuilt from the listings. A4 landscape. */
+.cab-chart { padding: 24px; font-size: 13px; line-height: 1.35; color: #000; background: #fff; }
+.cab-chart__bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+.cab-chart__bar p { margin: 0; color: var(--wp--preset--color--muted); flex: 1; }
+.cab-chart table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cab-chart caption { text-align: start; font: 600 18px/1.3 var(--wp--preset--font-family--heading); padding-bottom: 8px; color: var(--wp--preset--color--cab-blue-deep); }
+.cab-chart th, .cab-chart td { border: 1px solid #000; padding: 6px; vertical-align: top; text-align: start; overflow-wrap: anywhere; }
+.cab-chart thead th { background: var(--wp--preset--color--cab-blue); color: #fff; font-weight: 700; }
+.cab-chart tbody th { background: #dce9f5; font-weight: 700; }
+.cab-chart tbody th span { display: block; font-weight: 400; font-size: 12px; margin-top: 4px; }
+.cab-chart tbody th em { display: block; font-style: normal; font-weight: 700; margin-top: 6px; color: #7a5200; }
+.cab-chart col, .cab-chart thead th:nth-child(1) { width: 11%; }
+.cab-chart thead th:nth-child(2) { width: 13%; }
+.cab-chart thead th:nth-child(3) { width: 22%; }
+.cab-chart thead th:nth-child(4) { width: 8%; }
+.cab-chart thead th:nth-child(5) { width: 17%; }
+.cab-chart thead th:nth-child(6) { width: 13%; }
+.cab-chart thead th:nth-child(7) { width: 16%; }
+.cab-chart p { margin: 0 0 4px; }
+.cab-chart p.h { font-weight: 700; margin-top: 4px; }
+.cab-chart p.x { font-weight: 700; margin-top: 6px; }
+.cab-chart ul { margin: 0 0 4px; padding-inline-start: 16px; }
+
+@media print {
+	@page { size: A4 landscape; margin: 10mm; }
+	.cab-chart { padding: 0; font-size: 8.5pt; }
+	.cab-chart__bar { display: none; }
+	.cab-chart thead { display: table-header-group; }
+	.cab-chart thead th, .cab-chart tbody th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

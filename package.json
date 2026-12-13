@@ -1,0 +1,16 @@
+{
+	"name": "cabwa-referral-tool",
+	"private": true,
+	"description": "CABWA Information and Referral Tool (prototype). WordPress block theme + core plugin.",
+	"scripts": {
+		"start": "wp-env start",
+		"stop": "wp-env stop",
+		"setup": "wp-env run cli wp eval-file wp-content/cabwa-seed/setup.php",
+		"seed": "wp-env run cli wp eval-file wp-content/cabwa-seed/seed.php",
+		"reset": "wp-env clean all && npm run setup && npm run seed",
+		"wp": "wp-env run cli wp"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.2.0"
+	}
+}

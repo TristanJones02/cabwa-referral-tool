@@ -1,0 +1,269 @@
+<title>CABWA Website Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* Layout: navy hero with the logo's circles, white content bands, one yellow accent per screen. */
+:root{
+  --bg:#ffffff; --band:#f3f7fa; --ink:#10222f; --muted:#516272; --line:#dbe3eb;
+  --primary:#0069a4; --primary-deep:#004c76; --navy:#0b2a3f; --yellow:#fdda25;
+  --card:#ffffff; --tint:#e7f1f8; --on-navy:#ffffff; --on-navy-muted:#b9cddc;
+  --display:"Poppins",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1b26; --band:#112432; --ink:#e8eff5; --muted:#a3b5c4; --line:#22394a;
+  --primary:#5fb0e6; --primary-deep:#8cc8ef; --card:#132b3b; --tint:#16354a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1b26; --band:#112432; --ink:#e8eff5; --muted:#a3b5c4; --line:#22394a;
+  --primary:#5fb0e6; --primary-deep:#8cc8ef; --card:#132b3b; --tint:#16354a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:var(--primary)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
+.hero :focus-visible,.top :focus-visible,footer :focus-visible{outline-color:var(--yellow)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+.top{background:var(--navy);color:var(--on-navy);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:28px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.2}
+.brand img{width:48px;height:48px}
+.brand small{display:block;font-weight:500;color:var(--on-navy-muted);font-size:12px}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{color:var(--on-navy);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:8px}
+nav.main a:hover{background:rgba(255,255,255,.08)}
+.lang{color:var(--on-navy-muted);font-size:14px;text-decoration:none;display:flex;gap:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--body);border-radius:10px;padding:11px 18px;text-decoration:none;border:0;cursor:pointer}
+.btn-y{background:var(--yellow);color:var(--navy)}
+.btn-p{background:var(--primary);color:#fff}
+.btn-o{background:transparent;color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+
+/* hero */
+.hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:520px;height:520px;right:-140px;top:-180px;border:2px solid var(--yellow);opacity:.55}
+.hero::after{width:360px;height:360px;right:60px;bottom:-230px;background:var(--primary);opacity:.45}
+.hero .wrap{position:relative;z-index:1;padding-block:72px 64px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{color:var(--on-navy-muted);font-size:19px;max-width:52ch;margin:18px 0 28px}
+.search{display:flex;background:#fff;border-radius:14px;padding:6px;gap:6px;max-width:620px}
+.search input{flex:1;min-width:0;border:0;font:17px var(--body);padding:12px 14px;color:#10222f;background:transparent;border-radius:10px}
+.search input:focus-visible{outline:2px solid var(--primary);outline-offset:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:640px}
+.chips a{color:var(--on-navy);text-decoration:none;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.chips a:hover{background:rgba(255,255,255,.1)}
+.contact{background:rgba(255,255,255,.06);border-radius:18px;padding:24px;display:grid;gap:14px}
+.contact h2{font-size:18px}
+.contact p{margin:0;color:var(--on-navy-muted);font-size:15px}
+.contact .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* sections */
+section{padding-block:72px}
+.band{background:var(--band)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3vw,34px)}
+.sec-head p{margin:8px 0 0;color:var(--muted);max-width:58ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:border-color .15s}
+.svc:hover{border-color:var(--primary)}
+.svc .ic{width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--primary)}
+.svc h3{font-size:19px}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+.svc .go{margin-top:auto;padding-top:6px;color:var(--primary);font-weight:700;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--primary-deep);align-self:flex-start}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.step{display:grid;gap:8px}
+.step::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--navy);font:700 18px var(--display);display:grid;place-items:center}
+.step h3{font-size:19px}
+.step p{margin:0;color:var(--muted)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{border-radius:18px;padding:32px;display:grid;gap:12px;align-content:start}
+.panel h3{font-size:24px}
+.panel p{margin:0;color:var(--muted)}
+.panel.vol{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
+.panel.vol p{color:var(--on-navy-muted)}
+.panel.vol::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:2px solid var(--yellow);right:-70px;bottom:-110px;opacity:.6}
+.panel.don{background:var(--card);border:1px solid var(--line)}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+.branch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.branch form{display:flex;gap:10px;flex-wrap:wrap}
+.branch input{flex:1;min-width:0;font:17px var(--body);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.map{aspect-ratio:16/10;max-width:100%;border-radius:18px;background:var(--tint);position:relative;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.post{border-top:3px solid var(--primary);padding-top:16px;display:grid;gap:8px}
+.post time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.post h3{font-size:20px}
+.post h3 a{color:var(--ink);text-decoration:none}
+.post h3 a:hover{text-decoration:underline}
+.post p{margin:0;color:var(--muted)}
+
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.item{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.item .ph{width:72px;height:72px;flex:none;border-radius:12px;background:var(--tint);display:grid;place-items:center;color:var(--primary)}
+.item h3{font-size:17px}
+.item p{margin:2px 0 0;color:var(--muted);font-size:15px}
+
+footer{background:var(--navy);color:var(--on-navy-muted);font-size:15px}
+footer .wrap{padding-block:56px 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+footer h4{color:#fff;font:600 15px var(--display);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:var(--on-navy-muted);text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:13px;line-height:1.55;max-width:90ch}
+
+@media (max-width:900px){
+  nav.main,.lang{display:none}
+  .hero .wrap,.branch,.split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr} .top .btn{padding:9px 14px}}
+@media (prefers-reduced-motion:no-preference){.svc{transition:border-color .15s,transform .15s}.svc:hover{transform:translateY(-2px)}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="cab-logo.webp" alt="">
+      <span>Citizens Advice Bureau<small>Western Australia</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#help">Get help</a>
+      <a href="#services">Legal advice</a>
+      <a href="#services">Mediation</a>
+      <a href="#branches">Branches</a>
+      <a href="#involved">Volunteer</a>
+    </nav>
+    <a class="lang" href="#" aria-label="Change language"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>English</a>
+    <a class="btn btn-y" href="#branches">Get in touch</a>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="help">
+  <div class="wrap">
+    <div>
+      <h1>Free, independent advice for <em>everyone</em> in Western Australia</h1>
+      <p class="lead">Tell us what's going on. We'll explain your options, connect you with the right service, and help with the forms.</p>
+      <form class="search" role="search" onsubmit="event.preventDefault()">
+        <label for="q" class="sr" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">What do you need help with?</label>
+        <input id="q" type="search" placeholder="What do you need help with?">
+        <button class="btn btn-p" type="submit">Search</button>
+      </form>
+      <div class="chips" aria-label="Common topics">
+        <a href="#">Wills and estates</a><a href="#">Family law</a><a href="#">Restraining orders</a><a href="#">Neighbour disputes</a><a href="#">Eviction and tenancy</a><a href="#">Civil law</a>
+      </div>
+    </div>
+    <aside class="contact" aria-labelledby="talk">
+      <h2 id="talk">Talk to someone</h2>
+      <p>Call, email or walk in to a branch. Information and referral is free and confidential.</p>
+      <div class="row"><a class="btn btn-y" href="#branches">Find a branch</a><a class="btn" style="color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)" href="#">Book a lawyer</a></div>
+    </aside>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>How we can help</h2><p>Six services, one front door. Not sure which one you need? Start with information and referral.</p></div>
+      <a class="btn btn-o" href="#">All services</a>
+    </div>
+    <div class="grid3">
+      <a class="svc" href="#"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="tag">Free</span><h3>Information and referral</h3><p>Plain answers to everyday problems, and a referral to the service that fits your situation.</p><span class="go">Get started</span></a>
+      <a class="svc" href="#"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg></span><span class="tag">Low cost</span><h3>Legal advice</h3><p>Appointments with experienced lawyers on family law, criminal law, wills, EPAs, EPGs and letters of administration.</p><span class="go">Prepare for your appointment</span></a>
+      <a class="svc" href="#"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2.5-5 5-5s5 2 5 5M12 20c0-3 2.5-5 5-5s5 2 5 5"/></svg></span><h3>Mediation</h3><p>Help to resolve family and child, community and commercial disputes without going to court.</p><span class="go">How mediation works</span></a>
+      <a class="svc" href="#"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><h3>Criminal injury compensation</h3><p>Support for victims of crime with Freedom of Information requests, documents and the application.</p><span class="go">Find out more</span></a>
+      <a class="svc" href="#"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="tag">No interest</span><h3>WA No Interest Loan Scheme</h3><p>Loans for essential goods and services, repaid over time with no interest or fees.</p><span class="go">Check if you're eligible</span></a>
+      <a class="svc" href="#"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Form filling</h3><p>Practical help to understand what a form is asking and complete it accurately.</p><span class="go">Find out more</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>What happens when you come in</h2></div></div>
+    <div class="steps">
+      <div class="step"><h3>Tell us what's going on</h3><p>A trained volunteer listens and asks a few questions. You only share what you're comfortable with.</p></div>
+      <div class="step"><h3>We find the right help</h3><p>We check which services you're eligible for and how to reach them, from government agencies to local support.</p></div>
+      <div class="step"><h3>Leave with a printout</h3><p>You take home the contacts, what to bring and what to say, plus a reference code if you come back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="branches">
+  <div class="wrap branch">
+    <div>
+      <h2 style="font-size:clamp(26px,3vw,34px)">Find your nearest branch</h2>
+      <p style="color:var(--muted);margin:10px 0 22px;max-width:48ch">Opening hours, parking and which services each branch offers. Walk-ins are welcome during opening hours.</p>
+      <form onsubmit="event.preventDefault()">
+        <label for="pc" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Suburb or postcode</label>
+        <input id="pc" inputmode="search" placeholder="Suburb or postcode">
+        <button class="btn btn-p" type="submit">Find branches</button>
+      </form>
+    </div>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="250" fill="var(--tint)"/>
+        <path d="M0 170 C80 150 120 190 200 160 S330 120 400 140" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <path d="M120 0 C140 80 110 160 150 250" fill="none" stroke="var(--line)" stroke-width="7"/>
+        <path d="M260 0 C250 70 300 140 280 250" fill="none" stroke="var(--line)" stroke-width="7"/>
+        <g fill="var(--primary)"><circle cx="150" cy="110" r="9"/><circle cx="270" cy="80" r="9"/><circle cx="215" cy="190" r="9"/></g>
+        <circle cx="150" cy="110" r="20" fill="none" stroke="var(--yellow)" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="involved">
+  <div class="wrap">
+    <div class="split">
+      <div class="panel vol"><h3>Volunteer with us</h3><p>Volunteers are the face of CABWA. Help people across WA find trusted information and support, and build skills along the way.</p><div class="row"><a class="btn btn-y" href="#">Become a volunteer</a></div></div>
+      <div class="panel don"><h3>Donate</h3><p>Every donation helps us keep information, legal assistance and mediation within reach for people across Western Australia.</p><div class="row"><a class="btn btn-p" href="#">Make a donation</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Latest news</h2></div><a class="btn btn-o" href="#">All news</a></div>
+    <div class="news">
+      <article class="post"><time>Housing</time><h3><a href="#">Trash or treasure: know your rights after an eviction</a></h3><p>What happens to belongings left behind, and what landlords and tenants each have to do.</p></article>
+      <article class="post"><time>Community</time><h3><a href="#">Housing affordability in WA</a></h3><p>New findings on rental stress, and where to get help if rent is becoming hard to manage.</p></article>
+      <article class="post"><time>About us</time><h3><a href="#">Supporting carers at CABWA</a></h3><p>How we support volunteers and staff who are also caring for someone at home.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>From our shop</h2><p>Proceeds support CABWA's free services.</p></div></div>
+    <div class="shop">
+      <a class="item" href="#" style="text-decoration:none;color:inherit"><span class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><span><h3>End of Life Planning</h3><p>Clear guidance on the legal and practical matters after losing someone.</p></span></a>
+      <a class="item" href="#" style="text-decoration:none;color:inherit"><span class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M8 13l-2 8h12l-2-8"/></svg></span><span><h3>Kinta the Kare-a-roo</h3><p>Each one helps us give a Kare-a-roo to a child visiting our branches.</p></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div style="display:grid;gap:14px;align-content:start">
+        <a class="brand" href="#" style="color:#fff"><img src="cab-logo.webp" alt="" width="44" height="44"><span>Citizens Advice Bureau<small>Western Australia</small></span></a>
+        <p style="margin:0;max-width:34ch">Information and services so people can make independent and informed decisions.</p>
+      </div>
+      <div><h4>Get help</h4><ul><li><a href="#">Civil law</a></li><li><a href="#">Employment</a></li><li><a href="#">Family law</a></li><li><a href="#">Neighbourhood disputes</a></li><li><a href="#">Restraining orders</a></li><li><a href="#">Wills and estates</a></li></ul></div>
+      <div><h4>About us</h4><ul><li><a href="#">Branches</a></li><li><a href="#">Board and staff</a></li><li><a href="#">Our partners</a></li><li><a href="#">Give us feedback</a></li><li><a href="#">Useful contacts</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="#">LinkedIn</a></li><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">Contact us</a></li></ul></div>
+    </div>
+    <p class="legal">The information on this website is general in nature and is not legal advice. For advice about your situation, book an appointment with one of our lawyers. <a href="#">Privacy policy</a> · <a href="#">Terms of use</a></p>
+  </div>
+</footer>

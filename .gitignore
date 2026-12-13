@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+~$*
+*.log
+# local-only: captured emails and test logins
+local-env/mail-log/*
+!local-env/mail-log/.gitkeep
+local-env/test-accounts.md
