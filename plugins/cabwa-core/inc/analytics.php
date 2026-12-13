@@ -89,6 +89,10 @@ add_action(
 /** Stores one outcome. Unknown values are dropped rather than trusted. */
 function cabwa_record_event( WP_REST_Request $r ): WP_REST_Response {
 	global $wpdb;
+	// Per address, not per visit (a visit id is made by the browser): high enough for a busy shared office, low enough to stop a flood.
+	if ( ! cabwa_rate_ok( 'event|' . cabwa_visitor(), 600 ) ) {
+		return new WP_REST_Response( null, 204 );
+	}
 	$visit  = (string) $r['visit'];
 	$source = (string) $r['source'];
 	$area   = cabwa_known_area( (string) $r['area'] );
