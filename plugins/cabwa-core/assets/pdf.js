@@ -5,8 +5,8 @@
  * Page breaks: a service moves whole to the next page if it does not fit.
  * A long one (many offices) starts where it is instead, its top part kept
  * together and its office table running on, one whole office per row, with
- * the headings repeated. Chart rows run on across pages, as they did in the
- * Word chart, with the headings repeated.
+ * the headings repeated. A chart row moves whole to the next page, with the
+ * headings repeated.
  *
  * pdfmake may only fetch from this site (fonts and the logo): see load().
  */
@@ -310,103 +310,34 @@ function chartCell( blocks ) {
 	return { stack: out };
 }
 
-/** @param {object} c { title, date, columns, rows } from /chart/?format=json */
 /**
- * The chart's pdfmake document.
+ * The CLC chart as a PDF: one table, its heading row repeated on every page.
+ * A row never splits, so a service moves whole to the next page when it does
+ * not fit.
  *
- * @param {object} c      { title, date, columns, rows } from /chart/?format=json
- * @param {number[]} breaks row numbers (1 = the first service) that start a new page
+ * @param {object} c { title, date, columns, rows } from /chart/?format=json
  */
-export function chartDoc( c, breaks = [] ) {
-	const head = c.columns.map( ( t ) => ( { text: t, bold: true, fillColor: '#0b2a3f', color: '#ffffff' } ) );
-	const rows = c.rows.map( ( row, i ) => {
-		const cells = row.map( chartCell );
-		cells[ 0 ] = { stack: [ cells[ 0 ] ], id: 'chart-row-' + ( i + 1 ) }; // where the row starts: read by chartPdf()
-		return cells;
-	} );
-	// One table per run of rows between breaks; each starts with the heading row.
-	const cuts = [ 0, ...breaks.filter( ( b ) => b > 1 && b <= rows.length ).map( ( b ) => b - 1 ), rows.length ];
-	const tables = cuts.slice( 1 ).map( ( end, i ) => ( {
-		...( i ? { pageBreak: 'before' } : {} ),
-		table: {
-			headerRows: 1, // repeated on every page
-			widths: [ '11%', '17%', '22%', '8%', '14%', '15%', '13%' ],
-			body: [ i ? head.map( ( h ) => ( { ...h } ) ) : head.map( ( h, j ) => ( j ? h : { ...h, id: 'chart-head' } ) ), ...rows.slice( cuts[ i ], end ) ],
-		},
-		layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => '#888888', vLineColor: () => '#888888', paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 3, paddingBottom: () => 3 },
-	} ) );
-	return {
+export function chartPdf( cfg, c ) {
+	return pdfBlob( cfg, {
 		pageSize: 'A4',
 		pageOrientation: 'landscape',
 		pageMargins: [ 10 * MM, 12 * MM, 10 * MM, 12 * MM ],
 		info: { title: c.title, author: 'Citizens Advice Bureau of WA' },
 		defaultStyle: { font: 'Atkinson', fontSize: 7.5, lineHeight: 1.15 },
 		footer: ( page, pages ) => ( { columns: [ `Built from the listings on ${ c.date }.`, { text: `Page ${ page } of ${ pages }`, alignment: 'right' } ], fontSize: 7, color: '#444444', margin: [ 10 * MM, 4 * MM, 10 * MM, 0 ] } ),
-		content: [ { text: c.title, font: 'Poppins', fontSize: 14, margin: [ 0, 0, 0, 3 * MM ] }, ...tables ],
-	};
-}
-
-/** Where each row starts, as pdfmake laid it out: { id: { page, top } }. */
-export async function layoutOf( cfg, doc ) {
-	const at = {};
-	doc.pageBreakBefore = ( node ) => {
-		if ( node.id && ! at[ node.id ] ) at[ node.id ] = { page: node.startPosition.pageNumber, top: node.startPosition.top };
-		return false;
-	};
-	await pdfBlob( cfg, doc );
-	return at;
-}
-
-/**
- * The chart as a PDF, laid out twice. The first pass measures every row; the
- * second moves a row to the next page whole when it would otherwise be cut,
- * so a service's name is never left on its own at the foot of a page. A row
- * only runs over a page break when it is taller than a page, or when moving it
- * would leave more than half a page empty.
- */
-export async function chartPdf( cfg, c ) {
-	return pdfBlob( cfg, chartDoc( c, await chartBreaks( cfg, c ) ) );
-}
-
-/** The rows that should start a new page (see chartPdf). */
-export async function chartBreaks( cfg, c ) {
-	const at = await layoutOf( cfg, chartDoc( c ) );
-	const n = c.rows.length;
-	const H = 595.28; // A4 landscape, in points
-	const bottom = H - 12 * MM;
-	const head = at[ 'chart-row-1' ].top - at[ 'chart-head' ].top; // the heading row's height
-	const top = 12 * MM + head; // where rows start on every page after the first
-	const page = bottom - top;
-	// Row heights from where each row starts, taking out the page breaks it ran over.
-	const start = ( i ) => at[ 'chart-row-' + i ];
-	const heights = [];
-	for ( let i = 1; i <= n; i++ ) {
-		const a = start( i );
-		const b = i < n ? start( i + 1 ) : null;
-		if ( ! a || ! b ) {
-			heights.push( null ); // the last row: its height does not matter, nothing follows it
-			continue;
-		}
-		const pages = b.page - a.page;
-		heights.push( pages ? ( bottom - a.top ) + ( pages - 1 ) * page + ( b.top - top ) : b.top - a.top );
-	}
-	const breaks = [];
-	let y = start( 1 ).top;
-	heights.forEach( ( h, k ) => {
-		if ( h == null ) return;
-		const room = bottom - y;
-		if ( h <= room ) {
-			y += h;
-		} else if ( h <= page && room < page / 2 ) {
-			breaks.push( k + 1 ); // fits on a page of its own: move it there whole
-			y = top + h;
-		} else {
-			let rest = h - room; // runs over: as little as possible on the page after
-			while ( rest > page ) rest -= page;
-			y = top + rest;
-		}
+		content: [
+			{ text: c.title, font: 'Poppins', fontSize: 14, margin: [ 0, 0, 0, 3 * MM ] },
+			{
+				table: {
+					headerRows: 1,
+					dontBreakRows: true,
+					widths: [ '11%', '17%', '22%', '8%', '14%', '15%', '13%' ],
+					body: [ c.columns.map( ( t ) => ( { text: t, bold: true, fillColor: '#0b2a3f', color: '#ffffff' } ) ), ...c.rows.map( ( row ) => row.map( chartCell ) ) ],
+				},
+				layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => '#888888', vLineColor: () => '#888888', paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 3, paddingBottom: () => 3 },
+			},
+		],
 	} );
-	return breaks;
 }
 
 /* ---------- Reports (inc/reports.php) ---------- */
@@ -473,6 +404,17 @@ function reportChart( c, width ) {
 	};
 }
 
+/** The report tables' lines: light rules, a heavy one above the total row. */
+const totalsLayout = ( pad ) => ( {
+	hLineWidth: ( i, node ) => ( i === node.table.body.length - 1 ? 1.2 : 0.5 ),
+	vLineWidth: () => 0,
+	hLineColor: ( i, node ) => ( i === node.table.body.length - 1 ? '#000000' : '#d5dadf' ),
+	paddingLeft: () => pad,
+	paddingRight: () => pad,
+	paddingTop: () => 2.5,
+	paddingBottom: () => 2.5,
+} );
+
 /** The Group by (and Split by) table: a row per group, numbers right-aligned. */
 function groupedTable( g ) {
 	const cell = ( v, i, strong ) => ( {
@@ -493,15 +435,7 @@ function groupedTable( g ) {
 				body: [ head, ...g.rows.map( ( r ) => r.cells.map( ( v, i ) => cell( v, i, false ) ) ), g.total.map( ( v, i ) => cell( v, i, true ) ) ],
 			},
 			fontSize: wide ? 7.5 : 9,
-			layout: {
-				hLineWidth: ( i, node ) => ( i === node.table.body.length - 1 ? 1.2 : 0.5 ),
-				vLineWidth: () => 0,
-				hLineColor: ( i, node ) => ( i === node.table.body.length - 1 ? '#000000' : '#d5dadf' ),
-				paddingLeft: () => 4,
-				paddingRight: () => 4,
-				paddingTop: () => 2.5,
-				paddingBottom: () => 2.5,
-			},
+			layout: totalsLayout( 4 ),
 		},
 		g.many ? { text: 'One person can be in more than one group, so the groups can add up to more than the total.', fontSize: 8, color: GREY, margin: [ 0, 1.5 * MM, 0, 0 ] } : '',
 		{ text: '', margin: [ 0, 0, 0, 6 * MM ] }
@@ -526,15 +460,7 @@ function returnsTable( r ) {
 			widths: [ '*', ...r.cols.map( () => 52 ), 44 ],
 			body: [ head, ...r.groups.flat().map( row ), row( r.total ) ],
 		},
-		layout: {
-			hLineWidth: ( i, node ) => ( i === node.table.body.length - 1 ? 1.2 : 0.5 ),
-			vLineWidth: () => 0,
-			hLineColor: ( i, node ) => ( i === node.table.body.length - 1 ? '#000000' : '#d5dadf' ),
-			paddingLeft: () => 5,
-			paddingRight: () => 5,
-			paddingTop: () => 2.5,
-			paddingBottom: () => 2.5,
-		},
+		layout: totalsLayout( 5 ),
 	};
 }
 

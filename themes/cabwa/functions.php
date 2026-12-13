@@ -13,34 +13,8 @@ add_action(
 	static fn() => wp_enqueue_style( 'cabwa-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), (string) filemtime( get_theme_file_path( 'assets/css/theme.css' ) ) )
 );
 
-/**
- * Favicon from the CABWA logo on every screen: the site, wp-admin and
- * wp-login.php. SVG for current browsers, .ico for older ones, and a square
- * PNG for phone home screens. Made from assets/images/cabwa-logo.svg.
- */
-function cabwa_theme_icons(): void {
-	if ( has_site_icon() ) {
-		return; // a Site Icon chosen in wp-admin wins
-	}
-	$u = static fn( string $f ) => esc_url( get_theme_file_uri( 'assets/icons/' . $f ) );
-	echo '<link rel="icon" href="' . $u( 'favicon.ico' ) . '" sizes="48x48">' . "\n";
-	echo '<link rel="icon" href="' . $u( 'favicon.svg' ) . '" type="image/svg+xml">' . "\n";
-	echo '<link rel="apple-touch-icon" href="' . $u( 'apple-touch-icon.png' ) . '">' . "\n";
-	echo '<meta name="theme-color" content="#0b2a3f">' . "\n";
-}
-add_action( 'wp_head', 'cabwa_theme_icons', 2 );
-add_action( 'login_head', 'cabwa_theme_icons', 2 );
-add_action( 'admin_head', 'cabwa_theme_icons', 2 );
-// Browsers also ask for /favicon.ico directly; WordPress would answer with its own logo.
-add_action(
-	'do_faviconico',
-	static function () {
-		if ( ! has_site_icon() ) {
-			wp_redirect( get_theme_file_uri( 'assets/icons/favicon.ico' ), 301 ); // phpcs:ignore WordPress.Security.SafeRedirect
-			exit;
-		}
-	}
-);
+// The favicon is the WordPress Site Icon (set by seed/setup.php); this tints the phone browser bar.
+add_action( 'wp_head', static fn() => print( '<meta name="theme-color" content="#0b2a3f">' . "\n" ) );
 
 /** Header and footer are blocks so the phone number comes from Settings, once. */
 add_action(
@@ -66,7 +40,7 @@ function cabwa_theme_header(): string {
 			<span>Find legal help<small>Citizens Advice Bureau of WA</small></span>
 		</a>
 		<?php if ( $phone ) : ?>
-			<a class="cab-header__call" href="tel:<?php echo esc_attr( preg_replace( '/[^\d+]/', '', $phone ) ); ?>"><span>Need to talk?</span> <?php echo esc_html( $phone ); ?></a>
+			<a class="cab-header__call" href="tel:<?php echo esc_attr( cabwa_tel( $phone ) ); ?>"><span>Need to talk?</span> <?php echo esc_html( $phone ); ?></a>
 		<?php endif; ?>
 	</header>
 	<?php

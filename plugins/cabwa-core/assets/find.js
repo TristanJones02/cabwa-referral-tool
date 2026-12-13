@@ -4,7 +4,7 @@
  * for the previous one. Matches ignore case and the kind of apostrophe.
  *
  *   const f = finder( scope, { input, count, prev, next } );
- *   f.run( 'tenancy' );  f.step( 1 );  f.clear();
+ *   f.run( 'tenancy' );  f.step( 1 );
  */
 const fold = ( s ) => s.toLowerCase().replace( /[‘’ʼ]/g, "'" ).replace( /[“”]/g, '"' );
 
@@ -102,5 +102,5 @@ export function finder( scope, { input, count, prev, next } ) {
 	prev.addEventListener( 'click', () => step( -1 ) );
 	next.addEventListener( 'click', () => step( 1 ) );
 
-	return { run, step, clear, get size() { return hits.length; } };
+	return { run, step };
 }

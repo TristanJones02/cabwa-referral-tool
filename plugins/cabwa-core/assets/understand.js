@@ -11,11 +11,6 @@
 const NEGATORS = new Set( [ 'no', 'not', 'never', 'isnt', 'arent', 'wasnt', 'werent', 'dont', 'doesnt', 'didnt', 'hasnt', 'havent', 'without', 'nil', 'none', 'neither', 'nor', 'denies', 'deny' ] );
 const MAX_GAP = 2; // other words allowed between a phrase's words
 
-/** Lower case, straight apostrophes dropped ("won't" = "wont"), hyphens as spaces. */
-export function normalise( s ) {
-	return String( s ).toLowerCase().replace( /[’'`]/g, '' ).replace( /[-‐–—/]/g, ' ' );
-}
-
 /** Words with their place in the original text. */
 function tokens( text ) {
 	const out = [];
@@ -31,7 +26,7 @@ const BREAK = /[,.;:!?()]/;
 const broken = ( text, a, b ) => BREAK.test( text.slice( a.at + a.len, b.at ) );
 
 /** Light suffix stripping so "evicted", "eviction" and "evicting" meet. */
-export function stem( w ) {
+function stem( w ) {
 	if ( w.length <= 3 || /\d/.test( w ) ) return w;
 	for ( const [ suf, rep ] of [ [ 'ations', '' ], [ 'ation', '' ], [ 'ments', '' ], [ 'ment', '' ], [ 'ions', '' ], [ 'ion', '' ], [ 'ings', '' ], [ 'ing', '' ], [ 'ies', 'y' ], [ 'ied', 'y' ], [ 'ed', '' ], [ 'es', '' ], [ 's', '' ] ] ) {
 		if ( w.endsWith( suf ) && w.length - suf.length >= 3 ) {

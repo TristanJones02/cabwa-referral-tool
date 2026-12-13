@@ -259,9 +259,7 @@ function cabwa_place_words_allowed(): array {
 
 /** Place names that are also ordinary words or first names, from data/place-common-words.json. */
 function cabwa_place_common_words(): array {
-	$file = CABWA_CORE_DIR . 'data/place-common-words.json';
-	$list = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
-	return is_array( $list ) ? $list : array();
+	return cabwa_data_json( 'place-common-words' ) ?? array();
 }
 
 /** Phrases for one area or topic term: the saved "Everyday words", else the defaults. */

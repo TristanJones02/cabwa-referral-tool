@@ -130,6 +130,38 @@ function cabwa_address_lines( array $loc ): array {
 	return $lines;
 }
 
+/** A location as plain text lines (the email, the chart, the change history): address, phones, hours, note. */
+function cabwa_location_text_lines( array $loc, bool $phones = true ): array {
+	return array_values( array_filter( array_merge(
+		cabwa_address_lines( $loc ),
+		$phones ? array_map( static fn( $p ) => trim( $p['label'] . ' ' . $p['number'] ), $loc['phones'] ) : array(),
+		cabwa_hours_lines( $loc['hours'] ),
+		array( $loc['note'] )
+	) ) );
+}
+
+/** A JSON file from data/, decoded; null when it is missing or unreadable. */
+function cabwa_data_json( string $name ): ?array {
+	static $cache = array();
+	if ( ! array_key_exists( $name, $cache ) ) {
+		$file           = CABWA_CORE_DIR . 'data/' . $name . '.json';
+		$data           = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
+		$cache[ $name ] = is_array( $data ) ? $data : null;
+	}
+	return $cache[ $name ];
+}
+
+/** <option>s for every published organisation (workspace-only ones too), after $first (value => label). */
+function cabwa_org_options( $selected, array $first = array() ): string {
+	$ids  = get_posts( array( 'post_type' => 'cabwa_org', 'post_status' => 'publish', 'numberposts' => 500, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids', 'cabwa_all' => true ) );
+	$out  = '';
+	$opts = $first + array_combine( $ids, array_map( 'cabwa_org_name', $ids ) );
+	foreach ( $opts as $value => $label ) {
+		$out .= '<option value="' . esc_attr( (string) $value ) . '"' . selected( (string) $selected, (string) $value, false ) . '>' . esc_html( $label ) . '</option>';
+	}
+	return $out;
+}
+
 /** "Office: Mon-Fri 9am-4pm" lines, for plain text (the email and the chart). */
 function cabwa_hours_lines( array $rows ): array {
 	return array_map( static fn( $r ) => trim( ( $r['label'] ? $r['label'] . ': ' : '' ) . trim( $r['days'] . ' ' . $r['times'] ) ), $rows );
@@ -320,29 +352,61 @@ function cabwa_is_staff(): bool {
 	return is_user_logged_in() && current_user_can( 'cabwa_use_workspace' );
 }
 
-/** Inline SVG icons, 24 grid, stroke in currentColor. */
-function cabwa_icon( string $name ): string {
-	$paths = array(
-		'phone'    => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-		'web'      => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-		'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-		'pin'      => '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-		'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-		'print'    => '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/>',
-		'back'     => '<path d="M15 18l-6-6 6-6"/>',
-		'next'     => '<path d="M9 18l6-6-6-6"/>',
-		'check'    => '<path d="m5 12 5 5 9-10"/>',
-		'info'     => '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-		'search'   => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-		'doc'      => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
-		'people'   => '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',
-		'list'     => '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
-		'grid'     => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-		'lock'     => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-		'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
-		'out'      => '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
-		'building' => '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/>',
+/**
+ * The icon shapes, 24 grid, stroke in currentColor. The one copy: PHP and the
+ * scripts (assets/render.js icon()) both point at the sprite made from these.
+ */
+function cabwa_icons(): array {
+	return array(
 		'alert'    => '<path d="M12 3 2 20h20zM12 10v4M12 17h.01"/>',
+		'back'     => '<path d="M15 18l-6-6 6-6"/>',
+		'building' => '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/>',
+		'check'    => '<path d="m5 12 5 5 9-10"/>',
+		'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
+		'doc'      => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+		'down'     => '<path d="m6 9 6 6 6-6"/>',
+		'download' => '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+		'edit'     => '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+		'grid'     => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+		'grip'     => '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
+		'info'     => '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+		'key'      => '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/>',
+		'list'     => '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+		'lock'     => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+		'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+		'next'     => '<path d="M9 18l6-6-6-6"/>',
+		'out'      => '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+		'person'   => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+		'phone'    => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+		'pin'      => '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+		'plus'     => '<path d="M12 5v14M5 12h14"/>',
+		'print'    => '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/>',
+		'restart'  => '<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/>',
+		'search'   => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+		'up'       => '<path d="m6 15 6-6 6 6"/>',
+		'web'      => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 	);
-	return '<svg class="cab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( $paths[ $name ] ?? '' ) . '</svg>';
 }
+
+/** An icon from the sprite (cabwa_icon_sprite()). */
+function cabwa_icon( string $name ): string {
+	return '<svg class="cab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#cab-i-' . esc_attr( $name ) . '"></use></svg>';
+}
+
+/** Every icon as a <symbol>, printed once at the foot of any page that loads the plugin's styles. */
+function cabwa_icon_sprite(): string {
+	$out = '';
+	foreach ( cabwa_icons() as $name => $paths ) {
+		$out .= '<symbol id="cab-i-' . esc_attr( $name ) . '" viewBox="0 0 24 24">' . $paths . '</symbol>';
+	}
+	return '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">' . $out . '</svg>';
+}
+add_action(
+	'wp_footer',
+	static function () {
+		if ( wp_style_is( 'cabwa-app' ) ) {
+			echo cabwa_icon_sprite(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup
+		}
+	}
+);

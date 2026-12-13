@@ -44,7 +44,6 @@ register_activation_hook(
 	__FILE__,
 	static function () {
 		cabwa_register_content_model();
-		cabwa_register_roles();
 		cabwa_ensure_area_terms();
 		flush_rewrite_rules();
 	}

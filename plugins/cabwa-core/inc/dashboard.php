@@ -73,19 +73,8 @@ function cabwa_render_home(): void {
 			<h2>This month</h2>
 			<a href="<?php echo esc_url( $rep() ); ?>">Open reports</a>
 		</div>
-		<div class="cab-a-tiles">
-			<?php foreach ( array( array( 'People', 'people' ), array( 'Referrals', 'org' ), array( 'Information only', 'info' ), array( 'No referral', 'none' ) ) as list( $label, $k ) ) : ?>
-				<div class="cab-a-tile">
-					<span class="cab-a-tile__label"><?php echo esc_html( $label ); ?></span>
-					<span class="cab-a-tile__row">
-						<strong><?php echo esc_html( number_format_i18n( $now[ $k ] ) ); ?></strong>
-						<?php echo cabwa_report_change( $now[ $k ], $was[ $k ] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?>
-					</span>
-				</div>
-			<?php endforeach; ?>
-		</div>
+		<?php cabwa_report_tiles( array_map( static fn( $k, $label ) => array( $label, $now[ $k ], $was[ $k ] ), array( 'people', 'org', 'info', 'none' ), array( 'People', 'Referrals', 'Information only', 'No referral' ) ) ); ?>
 
-		<div class="cab-a-sec"></div>
 		<div class="cab-a-grid cab-a-grid--2">
 			<?php cabwa_report_chart( cabwa_report_series( $rows, $f['from'], $f['to'] ), false ); ?>
 			<div class="cab-a-grid">
@@ -94,7 +83,6 @@ function cabwa_render_home(): void {
 			</div>
 		</div>
 
-		<div class="cab-a-sec"></div>
 		<div class="cab-a-grid cab-a-grid--3">
 			<?php
 			$types = cabwa_report_counts( $now['problems'], 'cabwa_type_label' );

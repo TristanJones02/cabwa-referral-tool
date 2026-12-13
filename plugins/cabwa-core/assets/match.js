@@ -7,7 +7,7 @@
  * service because they kept something private.
  */
 
-export const FLAG_RULES = {
+const FLAG_RULES = {
 	aboriginal: { question: 'aboriginal', match: [ 'yes' ], label: 'Aboriginal and Torres Strait Islander people only' },
 	women: { question: 'gender', match: [ 'female' ], label: 'Women only' },
 	men: { question: 'gender', match: [ 'male' ], label: 'Men only' },

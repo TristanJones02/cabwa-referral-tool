@@ -94,28 +94,3 @@ add_action(
 		}
 	}
 );
-
-add_action(
-	'admin_head',
-	static function () {
-		$screen = get_current_screen();
-		if ( ! $screen || 'cabwa_resource' !== $screen->post_type || 'post' !== $screen->base ) {
-			return;
-		}
-		?>
-		<style>
-			.cabwa-site { padding-bottom: 12px; border-bottom: 1px solid #f0f0f1; }
-			.cabwa-site__status { margin: 6px 0 0; color: #646970; }
-			.cabwa-site__status:empty { display: none; }
-			.cabwa-site__list { margin: 6px 0 0; border: 1px solid #dcdcde; border-radius: 2px; }
-			.cabwa-site__list:empty { display: none; }
-			.cabwa-site__list li { margin: 0; border-top: 1px solid #f0f0f1; }
-			.cabwa-site__list li:first-child { border-top: 0; }
-			.cabwa-site__list button { display: block; width: 100%; padding: 8px 10px; border: 0; background: none; text-align: left; cursor: pointer; }
-			.cabwa-site__list button:hover, .cabwa-site__list button:focus { background: #f0f6fc; outline: none; box-shadow: inset 2px 0 0 #2271b1; }
-			.cabwa-site__title { display: block; color: #1d2327; font-weight: 600; }
-			.cabwa-site__url { display: block; color: #646970; font-size: 12px; overflow-wrap: anywhere; }
-		</style>
-		<?php
-	}
-);

@@ -25,7 +25,12 @@ add_filter(
 			exit;
 		}
 		if ( isset( $_GET['format'] ) && 'json' === $_GET['format'] ) { // phpcs:ignore WordPress.Security.NonceVerification -- read only, staff only
-			nocache_headers();
+			// A versioned address never changes, so the browser can keep it; without one, always fetch fresh.
+			if ( isset( $_GET['v'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				header( 'Cache-Control: private, max-age=31536000, immutable' );
+			} else {
+				nocache_headers();
+			}
 			$rows = cabwa_chart_rows( cabwa_all_orgs() );
 			wp_send_json(
 				array(
@@ -114,7 +119,7 @@ function cabwa_chart_rows( array $orgs ): array {
 					$where[] = $b( 'p', $l['note'] );
 				}
 			} else {
-				$visits[] = $b( 'li', implode( ', ', array_filter( array_merge( array( $l['name'] ), cabwa_address_lines( $l ) ? array( implode( ', ', cabwa_address_lines( $l ) ) ) : array(), cabwa_hours_lines( $l['hours'] ), array( $l['note'] ) ) ) ) );
+				$visits[] = $b( 'li', implode( ', ', array_filter( array_merge( array( $l['name'] ), cabwa_location_text_lines( $l, false ) ) ) ) );
 			}
 		}
 		if ( $visits ) {
@@ -208,7 +213,7 @@ function cabwa_chart_title(): string {
 }
 
 function cabwa_render_chart(): string {
-	wp_enqueue_style( 'cabwa-chart', CABWA_CORE_URL . 'assets/chart.css', array(), (string) filemtime( CABWA_CORE_DIR . 'assets/chart.css' ) );
+	wp_enqueue_style( 'cabwa-chart' );
 	$orgs = cabwa_all_orgs();
 	ob_start();
 	?>

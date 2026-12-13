@@ -1,6 +1,6 @@
 <?php
 /**
- * One-time local setup: theme, permalinks, pages, roles and area terms.
+ * One-time local setup: theme, permalinks, pages, site icon, roles and area terms.
  * Run with `npm run setup`. Safe to run again.
  */
 
@@ -21,6 +21,17 @@ foreach ( $pages as $slug => $title ) {
 	if ( 'home' === $slug ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $id );
+	}
+}
+
+// The favicon: the theme's square icon as the Site Icon, unless one is already chosen.
+if ( ! get_option( 'site_icon' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$icon = wp_upload_bits( 'cabwa-icon.png', null, (string) file_get_contents( get_theme_root( 'cabwa' ) . '/cabwa/assets/icons/icon-192.png' ) );
+	if ( ! $icon['error'] ) {
+		$id = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => 'CABWA icon' ), $icon['file'] );
+		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $icon['file'] ) );
+		update_option( 'site_icon', $id );
 	}
 }
 

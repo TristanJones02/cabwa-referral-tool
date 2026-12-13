@@ -1,12 +1,14 @@
 /*
  * CABWA screens in wp-admin: the home page (inc/dashboard.php) and Reports
  * (inc/reports.php). Calm cards on the admin grey, CAB blue for data, navy
- * and yellow only in the welcome band.
+ * and yellow only in the welcome band. After those, the organisation and
+ * information link screens (list, edit, preview, change history).
  */
 .cab-a { --navy: #0b2a3f; --blue: #0069a4; --blue-deep: #004c76; --yellow: #fdda25; --ink: #1d2327; --muted: #5b6670; --line: #e2e6ea; --soft: #f4f6f8; --up: #0a6b2f; --up-bg: #e6f4ea; --down: #8a4b00; --down-bg: #fdf1e1; margin: 0 20px 40px 0; color: var(--ink); font-size: 14px; }
 .cab-a h1, .cab-a h2, .cab-a h3 { font-family: Poppins, system-ui, sans-serif; color: var(--ink); }
 .cab-a a { color: var(--blue); }
 .cab-a .cab-a__muted { color: var(--muted); }
+.cab-a > .cab-a-card, .cab-a > .cab-a-grid { margin-top: 40px; }
 
 /* Welcome band */
 .cab-a-hello { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin: 20px 0 24px; padding: 24px 28px; border-radius: 14px; background: var(--navy); color: #dce8f1; }
@@ -92,15 +94,17 @@
 .cab-a-filters select, .cab-a-filters input[type="date"] { min-height: 40px; min-width: 190px; max-width: 300px; border: 1.5px solid #c6cdd3; border-radius: 8px; padding: 0 32px 0 12px; font-size: 14px; color: var(--ink); background-color: #fff; }
 .cab-a-filters input[type="date"] { min-width: 0; padding-right: 10px; }
 .cab-a-filters select:focus, .cab-a-filters input:focus { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); outline: none; }
-.cab-a-filters__more { margin-left: auto; }
-.cab-a-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--blue); font: 600 14px inherit; cursor: pointer; }
-.cab-a-toggle__icon { position: relative; width: 18px; height: 18px; border: 1.5px solid currentColor; border-radius: 50%; }
-.cab-a-toggle__icon::before, .cab-a-toggle__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
-.cab-a-toggle__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-.cab-a-toggle[aria-expanded="true"] .cab-a-toggle__icon::after { display: none; }
-.cab-a-toggle__count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--blue); color: #fff; font-size: 12px; }
-.cab-a-filters__extra { padding-top: 14px; border-top: 1px solid var(--line); }
-.cab-a-filters__extra[hidden] { display: none; }
+/* More filters: plus/minus like the front end's .cab-pm, no native triangle */
+.cab-a-more { border-top: 1px solid var(--line); }
+.cab-a-more > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 4px; color: var(--blue); font-weight: 600; cursor: pointer; list-style: none; }
+.cab-a-more > summary::-webkit-details-marker { display: none; }
+.cab-a-more > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cab-a .cab-pm { position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e5f0f7; }
+.cab-a .cab-pm::before, .cab-a .cab-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; border-radius: 2px; background: currentColor; translate: -50% -50%; }
+.cab-a .cab-pm::after { rotate: 90deg; transition: rotate .2s ease; }
+.cab-a-more[open] .cab-pm::after { rotate: 0deg; }
+.cab-a-more__count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--blue); color: #fff; font-size: 12px; }
+.cab-a-filters__extra { padding-top: 10px; }
 .cab-a-clear { align-self: center; font-weight: 600; }
 
 /* Reports: summary line */
@@ -108,18 +112,6 @@
 .cab-a-about h2 { margin: 0 0 4px; font-size: 19px; font-weight: 600; }
 .cab-a-about p { margin: 0; color: var(--muted); }
 .cab-a-foot { margin: 20px 0 0; color: var(--muted); }
-.cab-a-printed { display: none; }
-
-@media print {
-	#adminmenumain, #wpadminbar, #wpfooter, .notice, .cab-a-filters, .cab-a-top__actions, .cab-a-noprint { display: none !important; }
-	#wpcontent, #wpbody-content { margin: 0 !important; padding: 0 !important; }
-	html.wp-toolbar { padding: 0; }
-	.cab-a { margin: 0; max-width: none; }
-	.cab-a-grid--auto { grid-template-columns: 1fr 1fr; }
-	.cab-a-card, .cab-a-tile { break-inside: avoid; }
-	.cab-a-bars__fill, .cab-a-rank__bar span, .cab-a-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-	.cab-a-printed { display: block; color: #5b6670; margin-top: 24px; }
-}
 
 /* The chart card stretches to the height of the cards beside it. */
 .cab-a-grid--2 > .cab-a-card { display: flex; flex-direction: column; }
@@ -152,3 +144,109 @@
 .cab-a-grouped tbody tr:hover { background: var(--soft); }
 .cab-a-grouped tfoot th, .cab-a-grouped tfoot td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 0; }
 .cab-a-grouped > p { margin: 12px 0 0; }
+
+/* ---------- Organisations and information links ---------- */
+
+/* The list */
+/* Even gaps: each column about as wide as its longest line; the name takes what is left. */
+.post-type-cabwa_org .column-cabwa_logo { width: 32px; }
+.cabwa-logo { display: block; width: 32px; height: 32px; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: inset 0 0 0 1px #dcdcde; }
+.cabwa-logo--none { display: grid; place-items: center; background: #f0f0f1; color: #50575e; font-weight: 600; font-size: 14px; box-shadow: none; }
+.post-type-cabwa_org .column-cabwa_status { width: 170px; }
+.post-type-cabwa_org .column-cabwa_areas { width: 240px; }
+.post-type-cabwa_org .column-cabwa_check { width: 150px; }
+.post-type-cabwa_org .column-cabwa_edited { width: 110px; }
+.cabwa-when { position: relative; }
+/* Hover tips on the list ("Edited" times, the Preview eye), in WordPress's dark tooltip style. */
+.cabwa-when::after, .cabwa-eye::after { position: absolute; top: calc(100% + 4px); z-index: 20; padding: 4px 8px; border-radius: 2px; background: #1e1e1e; color: #fff; font-size: 12px; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s ease, visibility 0s linear .12s; }
+.cabwa-when::after { content: attr(data-tip); left: 0; }
+.cabwa-eye::after { content: "Preview"; right: -4px; }
+.cabwa-when:hover::after, .cabwa-eye:hover::after, .cabwa-eye:focus-visible::after { opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .cabwa-when::after, .cabwa-eye::after { transition: none; } }
+.post-type-cabwa_org .column-cabwa_view { width: 48px; padding-right: 12px; text-align: center; }
+.cabwa-eye { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -4px 0 0; padding: 0; border: 0; border-radius: 2px; background: none; color: #50575e; cursor: pointer; }
+.cabwa-eye:hover { color: #2271b1; background: #f0f0f1; }
+.cabwa-eye:focus-visible { outline: 2px solid #2271b1; outline-offset: 0; }
+.cabwa-muted { color: #50575e; }
+.cabwa-pill { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 12px; font-weight: 600; line-height: 1.6; background: #f0f0f1; color: #1d2327; }
+.cabwa-pill--limited { background: #fcf3d6; color: #6e4e00; }
+.cabwa-pill--full, .cabwa-pill--closed, .cabwa-pill--due { background: #fcf0f1; color: #8a2424; }
+.cabwa-pill--due { margin-top: 4px; }
+/* Topic tooltip, in the style of WordPress's own (dark, small, square-ish), touching the name so the pointer can move onto it. */
+.cabwa-area.has-tip { position: relative; display: inline-block; cursor: default; text-decoration: underline dotted #8c8f94; text-underline-offset: 3px; }
+.cabwa-tip { position: absolute; top: 100%; left: 0; z-index: 50; visibility: hidden; opacity: 0; transform: translateY(-2px); transition: opacity .12s ease, transform .12s ease, visibility 0s linear .12s; width: max-content; max-width: 280px; margin-top: 4px; padding: 6px 10px 6px 8px; border-radius: 2px; background: #1e1e1e; color: #fff; font-size: 12px; line-height: 1.4; }
+.cabwa-tip::before { content: ""; position: absolute; bottom: 100%; left: 0; right: 0; height: 4px; } /* bridges the gap so the tip stays open */
+.cabwa-tip::after { content: ""; position: absolute; bottom: 100%; left: 10px; border: 4px solid transparent; border-top: 0; border-bottom-color: #1e1e1e; } /* the small arrow, pointing at the area name */
+.cabwa-area.has-tip:hover > .cabwa-tip, .cabwa-area.has-tip:focus-visible > .cabwa-tip { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.cabwa-area.has-tip.is-quiet > .cabwa-tip { visibility: hidden; opacity: 0; transition: none; }
+.cabwa-tip__h { display: none; }
+.cabwa-tip__list { display: grid; gap: 1px; }
+.cabwa-tip__list > span { position: relative; padding-left: 12px; }
+.cabwa-tip__list > span::before { content: ""; position: absolute; left: 2px; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+@media (prefers-reduced-motion: reduce) { .cabwa-tip { transition: none; transform: none; } }
+/* Preview: a WordPress-style modal; the listing in boxes like the edit screen's. */
+.cabwa-modal { width: 820px; max-width: calc(100vw - 32px); max-height: calc(100vh - 64px); padding: 0; border: 0; border-radius: 8px; background: #fff; color: #1e1e1e; box-shadow: 0 7px 21px rgba(0,0,0,.2); }
+.cabwa-modal[open] { display: flex; flex-direction: column; }
+.cabwa-modal::backdrop { background: rgba(0,0,0,.35); }
+.cabwa-modal__head { display: flex; align-items: center; gap: 12px; padding: 20px 24px 16px 32px; border-bottom: 1px solid #ddd; }
+.cabwa-modal__head h1 { flex: 1; margin: 0; padding: 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.cabwa-modal__close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 2px; background: none; color: #1e1e1e; cursor: pointer; }
+.cabwa-modal__close:hover { background: #f0f0f0; }
+.cabwa-modal__close:focus-visible { outline: 2px solid var(--wp-admin-theme-color, #2271b1); outline-offset: 0; }
+.cabwa-modal__close .dashicons { font-size: 24px; width: 24px; height: 24px; }
+.cabwa-modal__body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px 32px 8px; background: #f0f0f1; }
+.cabwa-modal__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 24px; border-top: 1px solid #ddd; }
+.cabwa-preview .postbox { margin-bottom: 16px; }
+.cabwa-preview .postbox-header .hndle { margin: 0; padding: 8px 12px; font-size: 14px; line-height: 1.4; cursor: default; } /* WordPress only sizes .hndle inside its edit screens */
+.cabwa-preview .postbox .inside { margin: 0; padding: 4px 12px 8px; }
+.cabwa-preview__row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid #f0f0f1; }
+.cabwa-preview__row:first-child { border-top: 0; }
+.cabwa-preview__row dt { font-weight: 600; }
+.cabwa-preview__row dd { margin: 0; overflow-wrap: anywhere; }
+.cabwa-preview__area + .cabwa-preview__area { margin-top: 6px; }
+.cabwa-preview__area span { display: block; color: #50575e; }
+.cabwa-preview__none { color: #646970; font-style: italic; }
+@media (max-width: 782px) { .cabwa-preview__row { grid-template-columns: 1fr; gap: 2px; } .cabwa-modal__body { padding: 16px; } }
+.cabwa-fields { display: grid; gap: 16px; max-width: 760px; }
+.cabwa-field > label, .cabwa-field legend { display: block; font-weight: 600; margin-bottom: 4px; }
+.cabwa-field fieldset label { display: inline-block; margin: 2px 14px 2px 0; }
+.cabwa-field .description { margin-top: 4px; }
+.cabwa-log { margin-top: 18px; border-top: 1px solid #dcdcde; padding-top: 10px; }
+.cabwa-log li { margin-bottom: 6px; }
+.cabwa-rows__grid { display: grid; gap: 6px; }
+.cabwa-rows__grid > p { margin: 2px 0 0; }
+.cabwa-rows__line { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 8px; align-items: end; }
+.cabwa-rows__line--phone { grid-template-columns: 1fr 1fr auto; }
+.cabwa-rows__f { display: grid; gap: 2px; font-size: 12px; color: #50575e; }
+.cabwa-rows__f input, .cabwa-rows__f textarea { width: 100%; }
+.cabwa-rows__f.is-short { max-width: 90px; }
+.cabwa-loc { display: grid; gap: 8px; margin: 0 0 14px; padding: 10px 14px 14px; border: 1px solid #c3c4c7; border-radius: 4px; background: #f6f7f7; }
+.cabwa-loc legend { font-weight: 600; padding: 0 4px; }
+.cabwa-loc h4 { margin: 6px 0 0; }
+.cabwa-loc__tools { display: flex; gap: 10px; align-items: center; }
+.cabwa-loc__cols { display: grid; grid-template-columns: 1fr 1fr 90px; gap: 8px; }
+
+/* Change history box (inc/history.php) */
+.cabwa-history { list-style: none; margin: 0; }
+.cabwa-history > li { margin: 0 0 16px; }
+.cabwa-history__when { margin: 0 0 6px; }
+.cabwa-history__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cabwa-history__table th, .cabwa-history__table td { border: 1px solid #dcdcde; padding: 6px 8px; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+.cabwa-history__table thead th { background: #f6f7f7; }
+.cabwa-history__table tbody th { width: 22%; font-weight: 600; }
+.cabwa-history__empty { color: #646970; font-style: italic; }
+.cabwa-history del { background: #fcf0f1; color: #8a2424; }
+.cabwa-history ins { background: #edfaef; color: #1d6b2a; text-decoration: none; font-weight: 600; }
+
+/* Information link: pick a page from the site (inc/site-pages.php) */
+.cabwa-site { padding-bottom: 12px; border-bottom: 1px solid #f0f0f1; }
+.cabwa-site__status { margin: 6px 0 0; color: #646970; }
+.cabwa-site__status:empty { display: none; }
+.cabwa-site__list { margin: 6px 0 0; border: 1px solid #dcdcde; border-radius: 2px; }
+.cabwa-site__list:empty { display: none; }
+.cabwa-site__list li { margin: 0; border-top: 1px solid #f0f0f1; }
+.cabwa-site__list li:first-child { border-top: 0; }
+.cabwa-site__list button { display: block; width: 100%; padding: 8px 10px; border: 0; background: none; text-align: left; cursor: pointer; }
+.cabwa-site__list button:hover, .cabwa-site__list button:focus { background: #f0f6fc; outline: none; box-shadow: inset 2px 0 0 #2271b1; }
+.cabwa-site__title { display: block; color: #1d2327; font-weight: 600; }
+.cabwa-site__url { display: block; color: #646970; font-size: 12px; overflow-wrap: anywhere; }

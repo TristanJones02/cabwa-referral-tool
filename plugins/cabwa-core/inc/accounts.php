@@ -44,7 +44,6 @@ add_action(
 	static function () {
 		add_rewrite_rule( '^workspace/sign-in/?$', 'index.php?cabwa_auth=in', 'top' );
 		add_rewrite_rule( '^workspace/sign-out/?$', 'index.php?cabwa_auth=out', 'top' );
-		add_rewrite_rule( '^workspace/password/?$', 'index.php?cabwa_auth=password', 'top' );
 	}
 );
 add_filter( 'query_vars', static fn( array $v ) => array_merge( $v, array( 'cabwa_auth' ) ) );
@@ -58,10 +57,9 @@ add_action(
 		}
 		nocache_headers();
 		match ( $action ) {
-			'in'       => cabwa_sign_in(),
-			'out'      => cabwa_sign_out(),
-			'password' => cabwa_send_password_link(),
-			default    => wp_safe_redirect( cabwa_workspace_url() ),
+			'in'    => cabwa_sign_in(),
+			'out'   => cabwa_sign_out(),
+			default => wp_safe_redirect( cabwa_workspace_url() ),
 		};
 		exit;
 	}
@@ -99,21 +97,6 @@ function cabwa_sign_out(): void {
 	wp_safe_redirect( cabwa_workspace_url( array( 'signin' => 'out' ) ) );
 }
 
-/** "Change password" in the account menu: emails the signed-in person a reset link. */
-function cabwa_send_password_link(): void {
-	$user = wp_get_current_user();
-	if ( ! $user->exists() || ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'cabwa_password' ) ) {
-		wp_safe_redirect( cabwa_workspace_url() );
-		return;
-	}
-	$sent = retrieve_password( $user->user_login );
-	wp_safe_redirect( cabwa_workspace_url( array( 'password' => true === $sent ? 'sent' : 'failed' ) ) );
-}
-
-function cabwa_password_link_url(): string {
-	return wp_nonce_url( home_url( '/workspace/password/' ), 'cabwa_password' );
-}
-
 /** After a reset, send people back to the workspace sign-in, not wp-login.php. */
 add_action(
 	'after_password_reset',
@@ -135,18 +118,12 @@ function cabwa_user_org_id( int $user_id ): int {
 	return $id && 'cabwa_org' === get_post_type( $id ) ? $id : 0;
 }
 
-function cabwa_user_org_name( int $user_id ): string {
-	$id = cabwa_user_org_id( $user_id );
-	return $id ? html_entity_decode( get_the_title( $id ), ENT_QUOTES ) : 'CABWA';
-}
-
 /** Organisation picker on the user screens in wp-admin. */
 function cabwa_render_user_org_field( $user ): void {
 	if ( ! current_user_can( 'edit_users' ) ) {
 		return;
 	}
 	$current = $user instanceof WP_User ? cabwa_user_org_id( $user->ID ) : 0;
-	$orgs    = get_posts( array( 'post_type' => 'cabwa_org', 'post_status' => 'publish', 'numberposts' => 500, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids', 'cabwa_all' => true ) );
 	wp_nonce_field( 'cabwa_user_org', '_cabwa_user_org_nonce' );
 	?>
 	<h2>Referral workspace</h2>
@@ -154,12 +131,7 @@ function cabwa_render_user_org_field( $user ): void {
 		<tr>
 			<th scope="row"><label for="cabwa-user-org">Organisation</label></th>
 			<td>
-				<select id="cabwa-user-org" name="cabwa_user_org">
-					<option value="0"<?php selected( $current, 0 ); ?>>CABWA</option>
-					<?php foreach ( $orgs as $id ) : ?>
-						<option value="<?php echo (int) $id; ?>"<?php selected( $current, $id ); ?>><?php echo esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES ) ); ?></option>
-					<?php endforeach; ?>
-				</select>
+				<select id="cabwa-user-org" name="cabwa_user_org"><?php echo cabwa_org_options( $current, array( 0 => 'CABWA' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?></select>
 				<p class="description">Who this person works for. They choose one of its offices in the workspace (CABWA staff choose a CABWA branch).</p>
 			</td>
 		</tr>
@@ -189,7 +161,7 @@ add_action( 'user_register', 'cabwa_save_user_org' );
 add_filter( 'manage_users_columns', static fn( array $cols ) => array_slice( $cols, 0, 4, true ) + array( 'cabwa_org' => 'Organisation' ) + array_slice( $cols, 4, null, true ) );
 add_filter(
 	'manage_users_custom_column',
-	static fn( string $out, string $col, int $user_id ) => 'cabwa_org' === $col ? esc_html( user_can( $user_id, 'cabwa_use_workspace' ) ? cabwa_user_org_name( $user_id ) : '' ) : $out,
+	static fn( string $out, string $col, int $user_id ) => 'cabwa_org' === $col ? esc_html( user_can( $user_id, 'cabwa_use_workspace' ) ? cabwa_org_name( cabwa_user_org_id( $user_id ) ) : '' ) : $out,
 	10,
 	3
 );
@@ -290,7 +262,7 @@ function cabwa_signin_brand( string $tag = 'p' ): string {
 /*
  * wp-login.php (forgotten password, setting a new one, administrator sign-in)
  * in the same split layout as the workspace sign-in. WordPress still draws
- * the forms, so core updates keep working; only the look and wording change.
+ * the forms, so core updates keep working; only the look changes.
  */
 add_action(
 	'login_enqueue_scripts',
@@ -310,48 +282,3 @@ add_filter( 'login_headerurl', static fn() => cabwa_workspace_url() );
 add_filter( 'login_headertext', static fn() => 'Citizens Advice Bureau of WA' );
 // "Log in" links on the reset screens go to the workspace sign-in.
 add_filter( 'login_site_html_link', static fn() => '<a href="' . esc_url( cabwa_workspace_url() ) . '">Back to the workspace sign-in</a>' );
-
-/** A visible heading for each wp-login.php screen (WordPress only gives a hidden one). */
-add_filter(
-	'login_message',
-	static function ( $message ) {
-		// phpcs:ignore WordPress.Security.NonceVerification
-		$action = sanitize_key( $_REQUEST['action'] ?? 'login' );
-		$titles = array(
-			'lostpassword'  => array( 'Reset your password', '' ),
-			'retrievepassword' => array( 'Reset your password', '' ),
-			'rp'            => array( 'Set a new password', '' ),
-			'resetpass'     => array( 'Set a new password', '' ),
-			'login'         => array( 'Administrator sign-in', 'For people who look after the site. Everyone else signs in on the <a href="' . esc_url( cabwa_workspace_url() ) . '">referral workspace</a>.' ),
-		);
-		if ( isset( $_GET['checkemail'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			$titles[ $action ] = array( 'Check your email', '' );
-		}
-		[ $title, $lead ] = $titles[ $action ] ?? array( '', '' );
-		$head = $title ? '<h2 class="cab-login__title">' . esc_html( $title ) . '</h2>' . ( $lead ? '<p class="cab-login__lead">' . $lead . '</p>' : '' ) : '';
-		return $head . $message;
-	}
-);
-
-/** Plainer words on the wp-login.php screens only. */
-add_action(
-	'login_init',
-	static function () {
-		$words = array(
-			'Username or Email Address' => 'Email',
-			'Please enter your username or email address. You will receive an email message with instructions on how to reset your password.' => 'Enter the email address on your account and we will send you a link to set a new password.',
-			'Get New Password'          => 'Email me a link',
-			'Log In'                    => 'Sign in',
-			'Lost your password?'       => 'Forgot your password?',
-			'Remember Me'               => 'Keep me signed in',
-			'Save Password'             => 'Save password',
-			'Generate Password'         => 'Suggest a strong password',
-			'Enter your new password below or generate one.' => 'Choose a new password for your account.',
-			'Check your email for the confirmation link, then visit the <a href="%s">login page</a>.' => 'We have emailed you a link to set a new password. It can take a few minutes, so check your junk folder too.',
-			'New password'              => 'New password',
-			'Confirm new password'      => 'Type it again',
-			'Your password has been reset.' => 'Your password has been changed. You can sign in with it now.',
-		);
-		add_filter( 'gettext', static fn( string $t, string $text, string $domain ) => 'default' === $domain && isset( $words[ $text ] ) ? $words[ $text ] : $t, 10, 3 );
-	}
-);

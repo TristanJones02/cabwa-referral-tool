@@ -93,14 +93,6 @@ function cabwa_labels( string $singular, string $plural ): array {
 	);
 }
 
-/** Our records use the classic screen with fields; the block editor stays off. */
-add_filter(
-	'use_block_editor_for_post_type',
-	static fn( bool $use, string $post_type ): bool => in_array( $post_type, cabwa_post_types(), true ) ? false : $use,
-	10,
-	2
-);
-
 function cabwa_post_types(): array {
 	return array( 'cabwa_org', 'cabwa_resource' );
 }

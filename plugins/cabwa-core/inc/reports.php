@@ -647,13 +647,6 @@ function cabwa_how_label( string $how ): string {
 
 /* ---------- Statistical returns ---------- */
 
-/** [ category, item ] labels for a returns key, for the CSV. */
-function cabwa_return_parts( string $key ): array {
-	list( $cat, $item ) = explode( '.', $key ?: '.', 2 ) + array( '', '' );
-	$c                  = cabwa_returns()[ $cat ] ?? null;
-	return $c ? array( $c['label'], $c['items'][ $item ] ?? 'Other or not specified' ) : array( 'Not sure', '' );
-}
-
 /**
  * The annual report's Statistical Returns table, from these people's problems:
  * each category with its items, split into interview, telephone and online.
@@ -854,64 +847,60 @@ function cabwa_render_reports_page(): void {
 				<?php if ( $changed ) : ?>
 					<a class="cab-a-clear" href="<?php echo esc_url( admin_url( 'admin.php?page=cabwa-reports' ) ); ?>">Clear</a>
 				<?php endif; ?>
-				<button type="button" class="cab-a-toggle cab-a-filters__more" aria-expanded="<?php echo $extra ? 'true' : 'false'; ?>" aria-controls="cab-a-extra">
-					<span class="cab-a-toggle__icon" aria-hidden="true"></span>More filters<?php echo $extra ? ' <span class="cab-a-toggle__count">' . esc_html( (string) $extra ) . '</span>' : ''; ?>
-				</button>
 			</div>
-			<div class="cab-a-filters__row cab-a-filters__extra" id="cab-a-extra"<?php echo $extra ? '' : ' hidden'; ?>>
-				<label>Legal area
-					<select name="area">
-						<option value="">Any</option>
-						<?php foreach ( is_array( $areas ) ? $areas : array() as $t ) : ?>
-							<option value="<?php echo esc_attr( $t->slug ); ?>"<?php selected( $f['area'], $t->slug ); ?>><?php echo esc_html( html_entity_decode( $t->name, ENT_QUOTES ) ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</label>
-				<label>Location
-					<select name="region">
-						<option value="">Any</option>
-						<?php foreach ( cabwa_regions() as $k => $label ) : ?>
-							<option value="<?php echo esc_attr( $k ); ?>"<?php selected( $f['region'], $k ); ?>><?php echo esc_html( $label ); ?></option>
-						<?php endforeach; ?>
-						<option value="skip"<?php selected( $f['region'], 'skip' ); ?>>Not provided</option>
-						<option value="none"<?php selected( $f['region'], 'none' ); ?>>Not asked</option>
-					</select>
-				</label>
-				<label>Used in
-					<select name="source">
-						<option value="">Finder and workspace</option>
-						<option value="finder"<?php selected( $f['source'], 'finder' ); ?>>Public finder</option>
-						<option value="workspace"<?php selected( $f['source'], 'workspace' ); ?>>Staff workspace</option>
-					</select>
-				</label>
-				<label>Office
-					<select name="branch">
-						<option value="">Any</option>
-						<?php foreach ( cabwa_report_offices() as $k => $label ) : ?>
-							<option value="<?php echo esc_attr( $k ); ?>"<?php selected( $f['branch'], $k ); ?>><?php echo esc_html( $label ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</label>
-				<?php if ( cabwa_track_channel() ) : ?>
-				<label>How
-					<select name="how">
-						<option value="">Any</option>
-						<option value="interview"<?php selected( $f['how'], 'interview' ); ?>>Interview</option>
-						<option value="phone"<?php selected( $f['how'], 'phone' ); ?>>Telephone</option>
-						<option value="online"<?php selected( $f['how'], 'online' ); ?>>Online (public finder)</option>
-					</select>
-				</label>
-				<?php endif; ?>
-				<label>Staff from
-					<select name="staff">
-						<option value="">Anyone</option>
-						<option value="cabwa"<?php selected( $f['staff'], 'cabwa' ); ?>>CABWA</option>
-						<?php foreach ( $orgs as $o ) : ?>
-							<option value="<?php echo esc_attr( (string) $o->ID ); ?>"<?php selected( $f['staff'], (string) $o->ID ); ?>><?php echo esc_html( html_entity_decode( $o->post_title, ENT_QUOTES ) ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</label>
-			</div>
+			<details class="cab-a-more"<?php echo $extra ? ' open' : ''; ?>>
+				<summary><span class="cab-pm" aria-hidden="true"></span>More filters<?php echo $extra ? ' <span class="cab-a-more__count">' . esc_html( (string) $extra ) . '</span>' : ''; ?></summary>
+				<div class="cab-a-filters__row cab-a-filters__extra">
+					<label>Legal area
+						<select name="area">
+							<option value="">Any</option>
+							<?php foreach ( is_array( $areas ) ? $areas : array() as $t ) : ?>
+								<option value="<?php echo esc_attr( $t->slug ); ?>"<?php selected( $f['area'], $t->slug ); ?>><?php echo esc_html( html_entity_decode( $t->name, ENT_QUOTES ) ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</label>
+					<label>Location
+						<select name="region">
+							<option value="">Any</option>
+							<?php foreach ( cabwa_regions() as $k => $label ) : ?>
+								<option value="<?php echo esc_attr( $k ); ?>"<?php selected( $f['region'], $k ); ?>><?php echo esc_html( $label ); ?></option>
+							<?php endforeach; ?>
+							<option value="skip"<?php selected( $f['region'], 'skip' ); ?>>Not provided</option>
+							<option value="none"<?php selected( $f['region'], 'none' ); ?>>Not asked</option>
+						</select>
+					</label>
+					<label>Used in
+						<select name="source">
+							<option value="">Finder and workspace</option>
+							<option value="finder"<?php selected( $f['source'], 'finder' ); ?>>Public finder</option>
+							<option value="workspace"<?php selected( $f['source'], 'workspace' ); ?>>Staff workspace</option>
+						</select>
+					</label>
+					<label>Office
+						<select name="branch">
+							<option value="">Any</option>
+							<?php foreach ( cabwa_report_offices() as $k => $label ) : ?>
+								<option value="<?php echo esc_attr( $k ); ?>"<?php selected( $f['branch'], $k ); ?>><?php echo esc_html( $label ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</label>
+					<?php if ( cabwa_track_channel() ) : ?>
+					<label>How
+						<select name="how">
+							<option value="">Any</option>
+							<option value="interview"<?php selected( $f['how'], 'interview' ); ?>>Interview</option>
+							<option value="phone"<?php selected( $f['how'], 'phone' ); ?>>Telephone</option>
+							<option value="online"<?php selected( $f['how'], 'online' ); ?>>Online (public finder)</option>
+						</select>
+					</label>
+					<?php endif; ?>
+					<label>Staff from
+						<select name="staff">
+							<?php echo cabwa_org_options( $f['staff'], array( '' => 'Anyone', 'cabwa' => 'CABWA' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?>
+						</select>
+					</label>
+				</div>
+			</details>
 		</form>
 
 		<div class="cab-a-about">
@@ -919,28 +908,18 @@ function cabwa_render_reports_page(): void {
 			<p><?php echo esc_html( $span( $f['from'], $f['to'] ) . ( $before ? ', compared with ' . $span( $f['prev_from'], $f['prev_to'] ) : '' ) ); ?></p>
 		</div>
 
-		<div class="cab-a-tiles">
-			<?php foreach ( $tiles as list( $label, $n, $was ) ) : ?>
-				<div class="cab-a-tile">
-					<span class="cab-a-tile__label"><?php echo esc_html( $label ); ?></span>
-					<span class="cab-a-tile__row">
-						<strong><?php echo esc_html( is_int( $n ) ? number_format_i18n( $n ) : $n ); ?></strong>
-						<?php echo null !== $was ? cabwa_report_change( $n, $was ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?>
-					</span>
-				</div>
-			<?php endforeach; ?>
-		</div>
+		<?php cabwa_report_tiles( $tiles ); ?>
 
 		<?php if ( ! $rows ) : ?>
 			<div class="cab-a-sec"><p>Nothing recorded for this report.</p></div>
 		<?php else : ?>
-			<?php if ( $grouped ) : ?>
-				<div class="cab-a-sec"></div>
-				<?php cabwa_report_grouped_html( $grouped ); ?>
-			<?php endif; ?>
-			<div class="cab-a-sec"></div>
-			<?php cabwa_report_chart( cabwa_report_series( $rows, $f['from'], $f['to'] ), (bool) $f['org'] ); ?>
-			<div class="cab-a-sec"></div>
+			<?php
+			if ( $grouped ) {
+				cabwa_report_grouped_html( $grouped );
+			}
+			$series = cabwa_report_series( $rows, $f['from'], $f['to'] );
+			cabwa_report_chart( $series, (bool) $f['org'] );
+			?>
 			<div class="cab-a-grid cab-a-grid--auto">
 				<?php
 				$problems = $now['problems'];
@@ -972,12 +951,11 @@ function cabwa_render_reports_page(): void {
 				}
 				?>
 			</div>
-			<div class="cab-a-sec"></div>
 			<?php
 			$returns = cabwa_report_returns_data( $problems );
 			cabwa_report_returns( $returns );
-			$series = cabwa_report_series( $rows, $f['from'], $f['to'] );
-			$key    = $f['org'] ? 'referrals' : 'people';
+			$key  = $f['org'] ? 'referrals' : 'people';
+			$note = 'Legal type and location count each person once per problem. A printout with three services counts as three referrals. Not provided: they chose not to say. Not asked: no service needed to know.';
 			echo cabwa_json_script( // phpcs:ignore WordPress.Security.EscapeOutput -- JSON, escaped inside
 				'cabwa-report-pdf',
 				array(
@@ -994,57 +972,36 @@ function cabwa_render_reports_page(): void {
 					'tables'  => $tables,
 					'grouped' => $grouped,
 					'returns' => $returns,
-					'note'    => 'Legal type and location count each person once per problem. A printout with three services counts as three referrals. Not provided: they chose not to say. Not asked: no service needed to know.',
+					'note'    => $note,
 				)
 			);
 			?>
-			<p class="cab-a-foot">Legal type and location count each person once per problem. A printout with three services counts as three referrals. Not provided: they chose not to say. Not asked: no service needed to know.</p>
+			<p class="cab-a-foot"><?php echo esc_html( $note ); ?></p>
 		<?php endif; ?>
-		<p class="cab-a-printed">Printed <?php echo esc_html( wp_date( 'd/m/Y g:i a' ) ); ?> from the CABWA referral tool. No names, IP addresses or suburbs are kept.</p>
 	</div>
 	<script>
 		// Download PDF: made in the browser by assets/pdf.js, like the printout and the CLC chart.
-		( () => {
-			const btn = document.querySelector( '[data-cabwa-report-pdf]' );
-			const src = document.getElementById( 'cabwa-report-pdf' );
-			if ( ! btn || ! src ) return;
-			const r = JSON.parse( src.textContent );
-			let blob = null;
-			btn.addEventListener( 'click', async () => {
-				const label = btn.querySelector( '[data-label]' );
-				if ( ! blob ) {
-					btn.style.minWidth = btn.offsetWidth + 'px';
-					btn.disabled = true;
-					btn.setAttribute( 'aria-busy', 'true' );
-					label.textContent = 'Making PDF';
-					try {
-						const pdf = await import( r.pdf.module );
-						blob = await pdf.pdfBlob( r.pdf, pdf.reportDoc( r ) );
-					} catch ( e ) {
-						label.textContent = 'Try again';
-						return;
-					} finally {
-						btn.disabled = false;
-						btn.removeAttribute( 'aria-busy' );
-					}
-					label.textContent = 'Download PDF';
-					btn.style.minWidth = '';
-				}
+		document.querySelector( '[data-cabwa-report-pdf]' )?.addEventListener( 'click', async ( e ) => {
+			const btn = e.currentTarget, label = btn.querySelector( '[data-label]' );
+			const r = JSON.parse( document.getElementById( 'cabwa-report-pdf' ).textContent );
+			btn.disabled = true;
+			label.textContent = 'Making PDF…';
+			try {
+				const pdf = await import( r.pdf.module );
 				const a = document.createElement( 'a' );
-				a.href = URL.createObjectURL( blob );
+				a.href = URL.createObjectURL( await pdf.pdfBlob( r.pdf, pdf.reportDoc( r ) ) );
 				a.download = r.file + '.pdf';
-				document.body.append( a );
 				a.click();
-				a.remove();
 				setTimeout( () => URL.revokeObjectURL( a.href ), 10000 );
-			} );
-		} )();
+			} finally {
+				btn.disabled = false;
+				label.textContent = 'Download PDF';
+			}
+		} );
 		( () => {
 			const form = document.querySelector( '[data-cabwa-report]' );
 			const range = form.querySelector( '[data-cabwa-range]' );
 			const dates = form.querySelector( '[data-cabwa-dates]' );
-			const more = form.querySelector( '.cab-a-toggle' );
-			const extra = form.querySelector( '#cab-a-extra' );
 			// Send only what was chosen, so the address stays short and can be shared.
 			const send = () => {
 				const custom = range.value === 'custom';
@@ -1065,17 +1022,11 @@ function cabwa_render_reports_page(): void {
 				e.preventDefault();
 				send();
 			} );
-			more.addEventListener( 'click', () => {
-				const open = more.getAttribute( 'aria-expanded' ) !== 'true';
-				more.setAttribute( 'aria-expanded', String( open ) );
-				extra.hidden = ! open;
-			} );
 		} )();
 	</script>
 	<?php
 }
 
-/** A small pill: "+13%", "-4", or "No change", with the words for screen readers. */
 /** "+13%", "+4" (when there were none before), "-20%" or "No change". */
 function cabwa_report_change_text( int $now, int $was ): string {
 	$diff = $now - $was;
@@ -1085,12 +1036,13 @@ function cabwa_report_change_text( int $now, int $was ): string {
 	return $was ? ( $diff > 0 ? '+' : '-' ) . abs( round( 100 * $diff / $was ) ) . '%' : '+' . number_format_i18n( $diff );
 }
 
+/** cabwa_report_change_text() as a small pill, with the words for screen readers. */
 function cabwa_report_change( int $now, int $was ): string {
 	$diff = $now - $was;
-	if ( ! $diff ) {
-		return '<span class="cab-a-pill">No change</span>';
-	}
 	$text = cabwa_report_change_text( $now, $was );
+	if ( ! $diff ) {
+		return '<span class="cab-a-pill">' . esc_html( $text ) . '</span>';
+	}
 	return sprintf(
 		'<span class="cab-a-pill %s"><span aria-hidden="true">%s</span><span class="screen-reader-text">%s %s than the period before</span></span>',
 		$diff > 0 ? 'is-up' : 'is-down',
@@ -1100,8 +1052,25 @@ function cabwa_report_change( int $now, int $was ): string {
 	);
 }
 
+/** The number tiles: [ label, number or text, the number before (or null) ]. */
+function cabwa_report_tiles( array $tiles ): void {
+	?>
+	<div class="cab-a-tiles">
+		<?php foreach ( $tiles as list( $label, $n, $was ) ) : ?>
+			<div class="cab-a-tile">
+				<span class="cab-a-tile__label"><?php echo esc_html( $label ); ?></span>
+				<span class="cab-a-tile__row">
+					<strong><?php echo esc_html( is_int( $n ) ? number_format_i18n( $n ) : $n ); ?></strong>
+					<?php echo null !== $was ? cabwa_report_change( $n, $was ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?>
+				</span>
+			</div>
+		<?php endforeach; ?>
+	</div>
+	<?php
+}
+
 /** People (or referrals, for one organisation) over time, with the numbers as a table for screen readers. */
-function cabwa_report_chart( array $series, bool $referrals, string $link = '' ): void {
+function cabwa_report_chart( array $series, bool $referrals ): void {
 	$key     = $referrals ? 'referrals' : 'people';
 	$buckets = $series['buckets'];
 	$max     = max( 1, ...array_column( $buckets, $key ) );
@@ -1110,7 +1079,7 @@ function cabwa_report_chart( array $series, bool $referrals, string $link = '' )
 	$every   = max( 1, (int) ceil( $n / 12 ) ); // label at most about 12 bars
 	?>
 	<section class="cab-a-card">
-		<h2><?php echo esc_html( $title ); ?><?php echo $link ? '<a href="' . esc_url( $link ) . '">Open reports</a>' : ''; ?></h2>
+		<h2><?php echo esc_html( $title ); ?></h2>
 		<div class="cab-a-bars" style="--n: <?php echo esc_attr( (string) $n ); ?>" aria-hidden="true">
 			<?php
 			$i = 0;
@@ -1177,11 +1146,12 @@ function cabwa_report_table( string $title, array $counts, int $limit = 0, strin
 	<?php
 }
 
-/** The shared stylesheet, on the CABWA home page and Reports. */
+/** The shared stylesheet: the CABWA home page, Reports, and the organisation and information link screens. */
 add_action(
 	'admin_enqueue_scripts',
 	static function ( string $hook ) {
-		if ( in_array( $hook, array( 'toplevel_page_cabwa-reports', 'toplevel_page_cabwa-home' ), true ) ) {
+		$screen = get_current_screen();
+		if ( in_array( $hook, array( 'toplevel_page_cabwa-reports', 'toplevel_page_cabwa-home' ), true ) || ( $screen && in_array( $screen->post_type, cabwa_post_types(), true ) ) ) {
 			wp_enqueue_style( 'cabwa-admin', CABWA_CORE_URL . 'assets/admin.css', array(), (string) filemtime( CABWA_CORE_DIR . 'assets/admin.css' ) );
 			wp_enqueue_style( 'dashicons' );
 		}

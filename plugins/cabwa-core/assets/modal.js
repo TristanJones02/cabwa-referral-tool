@@ -15,7 +15,7 @@ import { esc, icon } from 'cabwa-render';
 
 let n = 0;
 
-export function modal( host, { title, size = 'xl', actions = '', onClose } = {} ) {
+export function modal( host, { title, size = 'xl', actions = '' } = {} ) {
 	const id = `cab-modal-${ ++n }`;
 	const el = document.createElement( 'dialog' );
 	el.className = `cab-modal cab-modal--${ size }`;
@@ -39,10 +39,7 @@ export function modal( host, { title, size = 'xl', actions = '', onClose } = {} 
 		if ( e.target === el && downOnBackdrop ) el.close();
 	} );
 
-	el.addEventListener( 'close', () => {
-		onClose?.();
-		opener?.focus?.();
-	} );
+	el.addEventListener( 'close', () => opener?.focus?.() );
 
 	return {
 		el,

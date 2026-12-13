@@ -169,14 +169,16 @@ function cabwa_return_of( string $area, string $topic ): string {
 	return ( $topic ? cabwa_term_return( $topic ) : '' ) ?: cabwa_term_return( $area );
 }
 
+/** [ category, item ] labels for a returns key, for the CSV. */
+function cabwa_return_parts( string $key ): array {
+	list( $cat, $item ) = explode( '.', $key ?: '.', 2 ) + array( '', '' );
+	$c                  = cabwa_returns()[ $cat ] ?? null;
+	return $c ? array( $c['label'], $c['items'][ $item ] ?? 'Other or not specified' ) : array( 'Not sure', '' );
+}
+
 /** "Housing & Property: Tenancy (tenant)" for a key. */
 function cabwa_return_label( string $key ): string {
-	if ( ! $key ) {
-		return 'Not sure';
-	}
-	list( $cat, $item ) = explode( '.', $key, 2 ) + array( '', '' );
-	$c                  = cabwa_returns()[ $cat ] ?? null;
-	return $c ? $c['label'] . ': ' . ( $c['items'][ $item ] ?? 'Other or not specified' ) : 'Not sure';
+	return implode( ': ', array_filter( cabwa_return_parts( $key ) ) );
 }
 
 /** Whether the workspace asks "in person or phone" (Settings, Referral tool; off by default). */

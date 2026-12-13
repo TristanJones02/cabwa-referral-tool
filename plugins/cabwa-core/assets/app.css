@@ -359,9 +359,6 @@ body.login.cab-login { display: grid; grid-template-columns: minmax(0, 5fr) minm
 body.login.cab-login > script { display: none; }
 body.login.cab-login #login { width: min(100% - 48px, 420px); margin: 0; padding: 40px 0; place-self: center; }
 .cab-login #login > h1.wp-login-logo { display: none; }
-.cab-login .cab-login__title { margin: 0 0 6px; font: 600 30px/1.2 var(--f-head); color: var(--c-ink); }
-.cab-login .cab-login__lead { margin: 0 0 14px; color: var(--c-muted); font-size: 16px; }
-.cab-login .cab-login__lead a { color: var(--c-blue); }
 .cab-login #login form { margin: 14px 0 0; padding: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
 .cab-login #login form p { margin-bottom: 18px; }
 .cab-login #login label { font-weight: 700; font-size: 16px; color: var(--c-ink); line-height: 1.4; }
@@ -515,15 +512,7 @@ body.login.cab-login #login { width: min(100% - 48px, 420px); margin: 0; padding
 .cab-ws__search input:hover { border-color: var(--c-control); }
 .cab-ws__search input:focus { border-color: var(--c-blue); box-shadow: 0 0 0 3px var(--c-tint); outline: none; }
 /* The summary bar: takes no space in the page, so showing it never moves the list. */
-.cab-ws__stick { position: sticky; top: 0; z-index: 30; height: 0; margin-bottom: -14px; }
-.cab-ws__bar { position: absolute; top: 0; left: -28px; right: -28px; display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 28px; background: var(--c-surface); border-bottom: 1px solid var(--c-line); box-shadow: 0 6px 16px -10px rgba(11, 42, 63, .35); translate: 0 -110%; visibility: hidden; transition: translate .2s ease, visibility 0s linear .2s; }
-.is-stuck .cab-ws__bar { translate: 0 0; visibility: visible; transition: translate .2s ease; }
-.cab-ws__bar-text { flex: 1; min-width: 0; margin: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; }
-.cab-ws__bar-picks { min-width: 0; overflow: hidden; color: var(--c-muted); }
-.cab-ws__bar-btn { min-height: 40px; padding-block: 6px; }
-@media (prefers-reduced-motion: reduce) { .cab-ws__bar, .is-stuck .cab-ws__bar { transition: none; } }
-@media (max-width: 860px) { .cab-ws__bar .cab-ws__hide, .cab-ws__bar .cab-seg { display: none; } }
-.cab-ws__results-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cab-ws__results-head { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: -8px -28px; padding: 8px 28px; background: var(--c-bg); } /* stays in view; the list scrolls under it */
 .cab-ws__results-head p { margin: 0; color: var(--c-muted); }
 .cab-ws__client { margin: -4px 0 0; font-size: 15px; }
 
@@ -672,8 +661,8 @@ html:has(.cab-ws), html:has(.cab-finder) { overscroll-behavior: none; }
 	.has-sheet .cab-ws__body { grid-template-columns: 1fr; }
 	.cab-ws__sheet { position: fixed; inset: auto 0 0 0; max-height: 75vh; border-radius: var(--r-xl) var(--r-xl) 0 0; z-index: 40; }
 	.cab-ws__main { padding: 18px 16px 40px; }
-	.cab-ws__bar { left: -16px; right: -16px; padding-inline: 16px; gap: 10px; }
 	.cab-ws__top { margin: -18px -16px 4px; padding: 16px; }
+	.cab-ws__results-head { margin-inline: -16px; padding-inline: 16px; }
 }
 
 /* Modal (assets/modal.js): navy bar, a body that fills and scrolls, backdrop closes. */

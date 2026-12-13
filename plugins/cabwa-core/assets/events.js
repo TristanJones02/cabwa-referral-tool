@@ -8,7 +8,7 @@ const key = ( source ) => 'cab-visit-' + source;
 
 const makeId = () => [ ...crypto.getRandomValues( new Uint8Array( 8 ) ) ].map( ( b ) => b.toString( 16 ).padStart( 2, '0' ) ).join( '' );
 
-export function visitId( source ) {
+function visitId( source ) {
 	let id = sessionStorage.getItem( key( source ) );
 	if ( ! /^[a-f0-9]{16}$/.test( id || '' ) ) {
 		id = makeId();

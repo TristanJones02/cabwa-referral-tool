@@ -498,6 +498,3 @@ function init( root ) {
 	render( false );
 	root.classList.add( 'is-ready' );
 }
-
-// Shared by the workspace for eligibility labels.
-export { eligibility };

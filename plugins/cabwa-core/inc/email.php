@@ -73,12 +73,7 @@ function cabwa_email_results( WP_REST_Request $req ) {
 			if ( 'office' !== $l['kind'] ) {
 				continue;
 			}
-			$lines[] = $l['name'] . ' office: ' . implode( ', ', array_filter( array_merge(
-				cabwa_address_lines( $l ),
-				array_map( static fn( $p ) => ( $p['label'] ? $p['label'] . ' ' : '' ) . $p['number'], $l['phones'] ),
-				cabwa_hours_lines( $l['hours'] ),
-				array( $l['note'] )
-			) ) );
+			$lines[] = $l['name'] . ' office: ' . implode( ', ', cabwa_location_text_lines( $l ) );
 		}
 		if ( $org['fees'] ) {
 			$lines[] = 'Cost: ' . $org['fees'];

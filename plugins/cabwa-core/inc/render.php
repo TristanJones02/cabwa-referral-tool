@@ -8,10 +8,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-function cabwa_esc_lines( string $text ): string {
-	return nl2br( esc_html( $text ) );
-}
-
 /** Hours rows as a small table: label (when any row has one), days, times. */
 function cabwa_hours_html( array $rows ): string {
 	if ( ! $rows ) {
@@ -177,7 +173,7 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 
 		<div class="cab-org__more">
 			<?php if ( $org['eligibility'] ) : ?>
-				<div class="cab-who"><h4>Who they help</h4><p><?php echo cabwa_esc_lines( $org['eligibility'] ); // phpcs:ignore ?></p></div>
+				<div class="cab-who"><h4>Who they help</h4><p><?php echo nl2br( esc_html( $org['eligibility'] ) ); // phpcs:ignore ?></p></div>
 			<?php endif; ?>
 			<?php if ( $org['services'] ) : ?>
 				<div class="cab-services"><h4>What they help with</h4>
@@ -188,12 +184,12 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 				</div>
 			<?php endif; ?>
 			<?php if ( $org['comments'] ) : ?>
-				<p class="cab-comments"><?php echo cabwa_esc_lines( $org['comments'] ); // phpcs:ignore ?></p>
+				<p class="cab-comments"><?php echo nl2br( esc_html( $org['comments'] ) ); // phpcs:ignore ?></p>
 			<?php endif; ?>
 		</div>
 
 		<?php if ( $staff && $org['staffNotes'] ) : ?>
-			<div class="cab-staff-notes"><?php echo cabwa_icon( 'lock' ); // phpcs:ignore ?><div><strong>Notes for staff</strong><p><?php echo cabwa_esc_lines( $org['staffNotes'] ); // phpcs:ignore ?></p></div></div>
+			<div class="cab-staff-notes"><?php echo cabwa_icon( 'lock' ); // phpcs:ignore ?><div><strong>Notes for staff</strong><p><?php echo nl2br( esc_html( $org['staffNotes'] ) ); // phpcs:ignore ?></p></div></div>
 		<?php endif; ?>
 		<?php if ( $staff ) : ?>
 			<p class="cab-org__checked">

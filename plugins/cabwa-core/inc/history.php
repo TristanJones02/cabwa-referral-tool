@@ -37,14 +37,7 @@ function cabwa_field_text( array $field, $raw ): string {
 		case 'locations':
 			$out = array();
 			foreach ( cabwa_clean_locations( $raw ) as $l ) {
-				$lines = array_merge(
-					array( ( 'outreach' === $l['kind'] ? 'Visits: ' : 'Office: ' ) . $l['name'] ),
-					cabwa_address_lines( $l ),
-					array_map( static fn( $p ) => trim( ( $p['label'] ?? '' ) . ' ' . ( $p['number'] ?? '' ) ), $l['phones'] ),
-					cabwa_hours_lines( $l['hours'] ),
-					$l['note'] ? array( $l['note'] ) : array()
-				);
-				$out[] = implode( "\n", array_filter( $lines ) );
+				$out[] = implode( "\n", array_merge( array( ( 'outreach' === $l['kind'] ? 'Visits: ' : 'Office: ' ) . $l['name'] ), cabwa_location_text_lines( $l ) ) );
 			}
 			return implode( "\n\n", $out );
 		default:
@@ -141,10 +134,6 @@ function cabwa_last_edit( int $id ): array {
 	return array( 'at' => (int) get_post_modified_time( 'U', true, $id ), 'who' => $by ? $by->display_name : '' );
 }
 
-function cabwa_when( int $ts ): string {
-	return wp_date( 'd/m/Y g:i a', $ts );
-}
-
 /* ---------- The history box on the edit screen ---------- */
 
 add_action(
@@ -162,13 +151,13 @@ function cabwa_render_history_box( WP_Post $post ): void {
 		$last = cabwa_last_edit( $post->ID );
 		echo '<p>No changes recorded yet. From now on, every save that changes something is listed here: who, when, and what it said before.</p>';
 		if ( $last['at'] && 'auto-draft' !== $post->post_status ) {
-			printf( '<p class="description">Last saved %s%s, before the history started.</p>', esc_html( cabwa_when( $last['at'] ) ), $last['who'] ? ' by ' . esc_html( $last['who'] ) : '' );
+			printf( '<p class="description">Last saved %s%s, before the history started.</p>', esc_html( wp_date( 'd/m/Y g:i a', $last['at'] ) ), $last['who'] ? ' by ' . esc_html( $last['who'] ) : '' );
 		}
 		return;
 	}
 	echo '<ol class="cabwa-history">';
 	foreach ( $log as $i => $entry ) {
-		printf( '<li%s><p class="cabwa-history__when"><strong>%s</strong> by %s</p><table class="cabwa-history__table"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>', $i >= 10 ? ' hidden' : '', esc_html( cabwa_when( (int) $entry['at'] ) ), esc_html( $entry['who'] ) );
+		printf( '<li%s><p class="cabwa-history__when"><strong>%s</strong> by %s</p><table class="cabwa-history__table"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>', $i >= 10 ? ' hidden' : '', esc_html( wp_date( 'd/m/Y g:i a', (int) $entry['at'] ) ), esc_html( $entry['who'] ) );
 		foreach ( $entry['changes'] as $c ) {
 			printf(
 				'<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>',
@@ -266,7 +255,7 @@ function cabwa_count_view( string $view ): int {
 	return (int) $q->found_posts;
 }
 
-/* ---------- Styles and the "Show all" button ---------- */
+/* ---------- The "Show all" button ---------- */
 
 add_action(
 	'admin_head',
@@ -276,22 +265,6 @@ add_action(
 			return;
 		}
 		?>
-		<style>
-			.cabwa-muted { color: #50575e; }
-			.cabwa-due-list { margin: 0 0 12px; }
-			.cabwa-due-list li { margin-bottom: 6px; }
-			.cabwa-due-h { font-weight: 600; margin: 16px 0 8px !important; }
-			.cabwa-history { list-style: none; margin: 0; }
-			.cabwa-history > li { margin: 0 0 16px; }
-			.cabwa-history__when { margin: 0 0 6px; }
-			.cabwa-history__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-			.cabwa-history__table th, .cabwa-history__table td { border: 1px solid #dcdcde; padding: 6px 8px; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
-			.cabwa-history__table thead th { background: #f6f7f7; }
-			.cabwa-history__table tbody th { width: 22%; font-weight: 600; }
-			.cabwa-history__empty { color: #646970; font-style: italic; }
-			.cabwa-history del { background: #fcf0f1; color: #8a2424; }
-			.cabwa-history ins { background: #edfaef; color: #1d6b2a; text-decoration: none; font-weight: 600; }
-		</style>
 		<script>
 			document.addEventListener( 'click', ( e ) => {
 				const b = e.target.closest( '[data-cabwa-history-all]' );

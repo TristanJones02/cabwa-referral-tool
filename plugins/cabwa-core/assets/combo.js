@@ -203,6 +203,5 @@ export function combo( host, opts ) {
 			renderTags();
 			if ( open ) renderList();
 		},
-		values: () => [ ...values ],
 	};
 }

@@ -17,6 +17,7 @@ add_action(
 
 		wp_register_style( 'cabwa-app', $dir . 'app.css', array(), $ver( 'app.css' ) );
 		wp_register_style( 'cabwa-print', $dir . 'print.css', array(), $ver( 'print.css' ), 'print' );
+		wp_register_style( 'cabwa-chart', $dir . 'chart.css', array(), $ver( 'chart.css' ) );
 
 		// Modules import each other by id ("cabwa-match"), not "./match.js", so
 		// WordPress's import map adds each file's version and an edit is never
@@ -30,9 +31,8 @@ add_action(
 			'understand' => array(),
 			'modal'      => array( 'cabwa-render' ),
 			'pdf'        => array(),
-			'store'      => array(),
 			'find'       => array(),
-			'workspace' => array( 'cabwa-match', 'cabwa-render', 'cabwa-combo', 'cabwa-understand', 'cabwa-modal', 'cabwa-pdf', 'cabwa-events', 'cabwa-store', 'cabwa-find' ),
+			'workspace' => array( 'cabwa-match', 'cabwa-render', 'cabwa-combo', 'cabwa-understand', 'cabwa-modal', 'cabwa-pdf', 'cabwa-events', 'cabwa-find' ),
 		);
 		foreach ( $modules as $m => $deps ) {
 			wp_register_script_module( 'cabwa-' . $m, $dir . $m . '.js', $deps, $ver( $m . '.js' ) );
@@ -64,7 +64,7 @@ function cabwa_front_data( bool $staff ): array {
 		'sa2'           => cabwa_sa2(), // suburb or postcode -> ABS SA2, for nearest first
 		'cabwa'         => array(
 			'phone' => $s['phone'],
-			'tel'   => preg_replace( '/[^\d+]/', '', $s['phone'] ),
+			'tel'   => cabwa_tel( $s['phone'] ),
 			'hours' => $s['phone_hours'],
 		),
 		'emailEndpoint' => rest_url( 'cabwa/v1/email' ),
@@ -76,9 +76,7 @@ function cabwa_front_data( bool $staff ): array {
 
 /** ABS SA2 code per suburb and postcode, from data/areas.json. Null when it is not there. */
 function cabwa_sa2(): ?array {
-	$file = CABWA_CORE_DIR . 'data/areas.json';
-	$map  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
-	return is_array( $map ) && $map ? $map : null;
+	return cabwa_data_json( 'areas' ) ?: null;
 }
 
 function cabwa_json_script( string $id, array $data ): string {
@@ -138,17 +136,15 @@ function cabwa_render_workspace_block(): string {
 	$since         = cabwa_session_started();
 	$data['user']  = array(
 		'name' => $user->display_name,
-		'org'   => cabwa_user_org_name( $user->ID ),
+		'org'   => cabwa_org_name( cabwa_user_org_id( $user->ID ) ),
 		'email' => $user->user_email,
 		'since' => $since ? wp_date( 'g:ia', $since ) . ( wp_date( 'Ymd', $since ) === wp_date( 'Ymd' ) ? '' : ' on ' . wp_date( 'd/m/Y', $since ) ) : '', // site time (Perth)
 	);
 	$data['logout']   = cabwa_logout_url();
-	$data['password'] = cabwa_password_link_url();
-	// phpcs:ignore WordPress.Security.NonceVerification
-	$data['notice']   = array( 'sent' => 'We have emailed you a link to set a new password.', 'failed' => 'We could not send the password email. Please try again, or ask CABWA.' )[ sanitize_key( $_GET['password'] ?? '' ) ] ?? '';
+	$data['password'] = wp_lostpassword_url();
 	$data['chart']  = home_url( '/chart/' );
-	$data['chartVersion'] = cabwa_chart_version( cabwa_chart_rows( cabwa_all_orgs() ) ); // matches the copy kept on the device, or not
-	wp_enqueue_style( 'cabwa-chart', CABWA_CORE_URL . 'assets/chart.css', array(), (string) filemtime( CABWA_CORE_DIR . 'assets/chart.css' ) );
+	$data['chartVersion'] = cabwa_chart_version( cabwa_chart_rows( $data['orgs'] ) ); // matches the copy kept on the device, or not
+	wp_enqueue_style( 'cabwa-chart' );
 	$data['understand'] = cabwa_understand_data();
 	$data['pdf'] = cabwa_pdf_config();
 	$data['askChannel'] = cabwa_track_channel();
@@ -175,12 +171,7 @@ function cabwa_render_workspace_block(): string {
  * ({"6000": "perth-metro", "midland": "perth-metro", ...}). Null hides the box.
  */
 function cabwa_postcodes(): ?array {
-	$file = CABWA_CORE_DIR . 'data/postcodes.json';
-	if ( ! is_readable( $file ) ) {
-		return null;
-	}
-	$map = json_decode( (string) file_get_contents( $file ), true );
-	return is_array( $map ) && $map ? $map : null;
+	return cabwa_data_json( 'postcodes' ) ?: null;
 }
 
 /**

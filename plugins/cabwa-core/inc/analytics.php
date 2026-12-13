@@ -91,9 +91,6 @@ function cabwa_record_event( WP_REST_Request $r ): WP_REST_Response {
 	global $wpdb;
 	$visit  = (string) $r['visit'];
 	$source = (string) $r['source'];
-	if ( ! cabwa_rate_ok( 'event|' . $visit, 60 ) ) {
-		return new WP_REST_Response( null, 204 );
-	}
 	$area   = cabwa_known_area( (string) $r['area'] );
 	$topic  = $area ? cabwa_known_area( (string) $r['topic'], $area ) : '';
 	$region = (string) $r['region'];

@@ -55,11 +55,7 @@ function cabwa_render_settings_page(): void {
 	$s = cabwa_settings();
 	$f = static function ( string $key, string $label, string $help = '', string $type = 'text' ) use ( $s ) {
 		printf( '<tr><th scope="row"><label for="cabwa-%1$s">%2$s</label></th><td>', esc_attr( $key ), esc_html( $label ) );
-		if ( 'textarea' === $type ) {
-			printf( '<textarea id="cabwa-%1$s" name="cabwa_settings[%1$s]" rows="6" class="large-text code">%2$s</textarea>', esc_attr( $key ), esc_textarea( (string) $s[ $key ] ) );
-		} else {
-			printf( '<input id="cabwa-%1$s" name="cabwa_settings[%1$s]" type="%3$s" value="%2$s" class="regular-text">', esc_attr( $key ), esc_attr( (string) $s[ $key ] ), esc_attr( $type ) );
-		}
+		printf( '<input id="cabwa-%1$s" name="cabwa_settings[%1$s]" type="%3$s" value="%2$s" class="regular-text">', esc_attr( $key ), esc_attr( (string) $s[ $key ] ), esc_attr( $type ) );
 		if ( $help ) {
 			printf( '<p class="description">%s</p>', esc_html( $help ) );
 		}
@@ -85,12 +81,7 @@ function cabwa_render_settings_page(): void {
 				<tr>
 					<th scope="row"><label for="cabwa-cabwa_org">CABWA's listing</label></th>
 					<td>
-						<select id="cabwa-cabwa_org" name="cabwa_settings[cabwa_org]">
-							<option value="0">Find it by name (Citizens Advice Bureau)</option>
-							<?php foreach ( get_posts( array( 'post_type' => 'cabwa_org', 'post_status' => 'publish', 'numberposts' => 500, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids', 'cabwa_all' => true ) ) as $id ) : ?>
-								<option value="<?php echo (int) $id; ?>"<?php selected( (int) $s['cabwa_org'], $id ); ?>><?php echo esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES ) ); ?></option>
-							<?php endforeach; ?>
-						</select>
+						<select id="cabwa-cabwa_org" name="cabwa_settings[cabwa_org]"><?php echo cabwa_org_options( (int) $s['cabwa_org'], array( 0 => 'Find it by name (Citizens Advice Bureau)' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside ?></select>
 						<p class="description">Its offices are the branches CABWA staff choose from in the workspace.</p>
 					</td>
 				</tr>

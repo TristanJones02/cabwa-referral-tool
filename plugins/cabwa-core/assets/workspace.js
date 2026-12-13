@@ -14,7 +14,6 @@ import { makeUnderstander } from 'cabwa-understand';
 import { modal } from 'cabwa-modal';
 import { pdfBlob, printoutDoc, printoutHtml, chartPdf } from 'cabwa-pdf';
 import { record, newVisit } from 'cabwa-events';
-import { storeGet, storeSet } from 'cabwa-store';
 import { finder } from 'cabwa-find';
 
 const host = document.querySelector( '[data-cab-workspace]' );
@@ -22,12 +21,6 @@ if ( host ) init( host );
 
 function init( host ) {
 	const data = JSON.parse( host.querySelector( '#cab-ws-data' ).textContent );
-	// A one-off notice (password email sent): drop it from the address so a reload does not repeat it.
-	if ( data.notice ) {
-		const u = new URL( location.href );
-		u.searchParams.delete( 'password' );
-		history.replaceState( history.state, '', u );
-	}
 	const app = host.querySelector( '[data-cab-app]' );
 	const byId = Object.fromEntries( data.orgs.map( ( o ) => [ o.id, o ] ) );
 	addRules( data.criteria );
@@ -152,6 +145,16 @@ function init( host ) {
 		if ( orgs.length ) referred = true;
 	}
 
+	/** Empties the printout, with its notes and marked words. */
+	function resetPrintout() {
+		state.printout = [];
+		state.note = '';
+		state.notes = {};
+		state.marks = {};
+		state.noteOpen = false;
+		save();
+	}
+
 	/** Everything back to how the workspace opens: search, client details, preview and printout. */
 	function nextClient() {
 		if ( ! referred && state.area ) trackReferral( [] );
@@ -160,12 +163,7 @@ function init( host ) {
 		state.q = '';
 		state.dropped.clear();
 		state.open = null;
-		state.printout = [];
-		state.note = '';
-		state.notes = {};
-		state.marks = {};
-		state.noteOpen = false;
-		save();
+		resetPrintout();
 		$( '#cab-ws-q' ).value = '';
 		readSearch();
 		clearAll(); // area, topic, client answers, filters; renders the lot
@@ -178,9 +176,9 @@ function init( host ) {
 
 	/*
 	 * ---------- CLC chart ----------
-	 * Shown as a table you can search like a web page. The chart, and its PDF
-	 * once made, are kept on this device and used again until a listing
-	 * changes (data.chartVersion), so the PDF is only ever made once per change.
+	 * Shown as a table you can search like a web page. The address carries the
+	 * chart's version (data.chartVersion), so the browser can keep it until a
+	 * listing changes. Its PDF is made once and kept for the rest of the visit.
 	 */
 	chart.body.innerHTML = '<div class="cab-chart cab-chart--window" data-chart-table><p class="cab-chart__status">Loading the chart</p></div>';
 	const chartTable = chart.body.querySelector( '[data-chart-table]' );
@@ -204,35 +202,33 @@ function init( host ) {
 		}
 	} );
 
-	let chartLoad = null; // the chart: { version, title, date, columns, rows, html, pdf? }
+	let chartLoad = null; // the chart: { version, title, date, columns, rows, html }
 	function loadChart() {
-		chartLoad ||= ( async () => {
-			const saved = await storeGet( 'chart' );
-			if ( saved?.version === data.chartVersion ) return saved;
-			const res = await fetch( data.chart + '?format=json', { credentials: 'same-origin' } );
-			if ( ! res.ok ) throw new Error( 'Chart ' + res.status );
-			const c = await res.json();
-			storeSet( 'chart', c );
-			return c;
-		} )().then(
-			( c ) => {
-				chartTable.innerHTML = c.html;
-				if ( chartInput.value.trim() ) chartFind.run( chartInput.value );
-				return c;
-			},
-			( err ) => {
-				chartLoad = null; // try again next time it is opened
-				chartTable.innerHTML = '<p class="cab-chart__status">The chart could not be loaded. Close this and try again, or reload the page.</p>';
-				throw err;
-			}
-		);
+		chartLoad ||= fetch( `${ data.chart }?format=json&v=${ encodeURIComponent( data.chartVersion ) }`, { credentials: 'same-origin' } )
+			.then( ( res ) => {
+				if ( ! res.ok ) throw new Error( 'Chart ' + res.status );
+				return res.json();
+			} )
+			.then(
+				( c ) => {
+					chartTable.innerHTML = c.html;
+					if ( chartInput.value.trim() ) chartFind.run( chartInput.value );
+					return c;
+				},
+				( err ) => {
+					chartLoad = null; // try again next time it is opened
+					chartTable.innerHTML = '<p class="cab-chart__status">The chart could not be loaded. Close this and try again, or reload the page.</p>';
+					throw err;
+				}
+			);
 		return chartLoad;
 	}
 
+	let chartFile = null; // the chart's PDF, once made
 	let chartPdfMaking = null;
 	async function downloadChart( btn ) {
 		const c = await loadChart();
-		if ( ! c.pdf ) {
+		if ( ! chartFile ) {
 			if ( ! chartPdfMaking ) {
 				// The first time only: the button says what is happening without changing size.
 				const label = btn.innerHTML;
@@ -240,11 +236,8 @@ function init( host ) {
 				btn.disabled = true;
 				btn.setAttribute( 'aria-busy', 'true' );
 				btn.innerHTML = `${ icon( 'download' ) }Making PDF`;
-				chartPdfMaking = chartPdf( data.pdf, c ) // laid out twice to keep rows whole
-					.then( ( blob ) => {
-						c.pdf = blob;
-						storeSet( 'chart', c );
-					} )
+				chartPdfMaking = chartPdf( data.pdf, c )
+					.then( ( blob ) => ( chartFile = blob ) )
 					.finally( () => {
 						chartPdfMaking = null;
 						btn.innerHTML = label;
@@ -255,33 +248,32 @@ function init( host ) {
 			}
 			await chartPdfMaking;
 		}
-		saveFile( c.pdf, `${ c.title || 'CLC chart' }.pdf` );
+		saveFile( chartFile, `${ c.title || 'CLC chart' }.pdf` );
 	}
 
 	/* ---------- PDFs (assets/pdf.js): the preview shows the real file ---------- */
 
 	const pdfToday = () => new Date().toLocaleDateString( 'en-AU', { timeZone: 'Australia/Perth', day: '2-digit', month: '2-digit', year: 'numeric' } );
-	const pdfs = {}; // name -> { blob, url, pending }
+	const pdf = { token: 0, blob: null, url: '', pending: null }; // the printout's PDF
 
-	/** Makes a PDF and shows it in the frame inside `host`; a newer request wins. */
-	function showPdf( name, host, makeDoc ) {
-		const job = ( pdfs[ name ] ||= {} );
-		const token = ( job.token = ( job.token || 0 ) + 1 );
+	/** Makes the printout PDF and shows it in the frame inside `host`; a newer request wins. */
+	function showPdf( host, makeDoc ) {
+		const token = ++pdf.token;
 		const status = host.querySelector( '[data-pdf-status]' );
 		if ( status ) {
 			status.textContent = 'Making the PDF';
 			status.hidden = false;
 		}
-		job.pending = Promise.resolve()
+		pdf.pending = Promise.resolve()
 			.then( makeDoc )
-			.then( ( doc ) => ( doc instanceof Blob ? doc : pdfBlob( data.pdf, doc ) ) ) // the chart comes back already made
+			.then( ( doc ) => pdfBlob( data.pdf, doc ) )
 			.then( ( blob ) => {
-				if ( token !== job.token ) return job.blob;
-				if ( job.url ) URL.revokeObjectURL( job.url );
-				job.blob = blob;
-				job.url = URL.createObjectURL( blob );
+				if ( token !== pdf.token ) return pdf.blob;
+				if ( pdf.url ) URL.revokeObjectURL( pdf.url );
+				pdf.blob = blob;
+				pdf.url = URL.createObjectURL( blob );
 				const frame = host.querySelector( 'iframe' );
-				if ( frame ) frame.src = job.url + '#toolbar=0&navpanes=0&view=FitH';
+				if ( frame ) frame.src = pdf.url + '#toolbar=0&navpanes=0&view=FitH';
 				if ( status ) status.hidden = true;
 				return blob;
 			} )
@@ -289,19 +281,19 @@ function init( host ) {
 				if ( status ) status.textContent = 'The PDF could not be made. Try again, or reload the page.';
 				throw err;
 			} );
-		return job.pending;
+		return pdf.pending;
 	}
 
 	/** Prints the PDF in the preview frame, once it is made. */
-	async function printPdf( name, host ) {
-		if ( ! ( await pdfs[ name ]?.pending ) ) return;
+	async function printPdf( host ) {
+		if ( ! ( await pdf.pending ) ) return;
 		const frame = host.querySelector( 'iframe' );
 		try {
 			frame.contentWindow.focus();
 			frame.contentWindow.print();
 		} catch {
 			// A browser that will not print a PDF inside a frame: open it on its own to print from there.
-			open( pdfs[ name ].url, '_blank', 'noopener' );
+			open( pdf.url, '_blank', 'noopener' );
 		}
 	}
 
@@ -315,8 +307,8 @@ function init( host ) {
 	}
 
 	/** One click: saves the PDF that is showing (or about to be). */
-	async function downloadPdf( name, filename ) {
-		const blob = await pdfs[ name ]?.pending;
+	async function downloadPdf( filename ) {
+		const blob = await pdf.pending;
 		if ( blob ) saveFile( blob, filename );
 	}
 
@@ -379,7 +371,6 @@ function init( host ) {
 		<main class="cab-ws__main" id="main">
 			<div class="cab-ws__top">
 				<h1 class="screen-reader-text">Find a service</h1>
-				${ data.notice ? `<p class="cab-notice" role="status">${ esc( data.notice ) }</p>` : '' }
 				<form class="cab-ws__search" role="search" data-act="search">
 					<label class="screen-reader-text" for="cab-ws-q">Search</label>
 					<div class="cab-ws__search-box">${ icon( 'search' ) }<input id="cab-ws-q" type="search" placeholder="Type what the client says, or a service or suburb" autocomplete="off"></div>
@@ -391,17 +382,6 @@ function init( host ) {
 					<div data-combo="client"></div>
 				</div>
 				<div class="cab-ask" data-ask></div>
-			</div>
-			<div class="cab-ws__stick" data-stick>
-				<div class="cab-ws__bar" data-bar aria-hidden="true" inert>
-					<p class="cab-ws__bar-text"><b data-bar-count></b><span class="cab-ws__bar-picks" data-bar-picks></span></p>
-					<button type="button" class="cab-btn cab-btn--quiet cab-ws__bar-btn" data-act="change">${ icon( 'search' ) }Change</button>
-					<label class="cab-check-label cab-ws__hide"><input type="checkbox" data-act="hide-no"> Hide ones the client can't use</label>
-					<div class="cab-seg" role="group" aria-label="Show results as">
-						<button type="button" data-view="list" aria-pressed="false">${ icon( 'list' ) }List</button>
-						<button type="button" data-view="cards" aria-pressed="false">${ icon( 'grid' ) }Cards</button>
-					</div>
-				</div>
 			</div>
 			<div class="cab-ws__results-head" data-results-head>
 				<div class="cab-ws__head-left">
@@ -596,6 +576,14 @@ function init( host ) {
 		clientBox.set( Object.entries( state.answers ).filter( ( [ k ] ) => k !== 'region' ).map( ( [ k, v ] ) => `${ k }=${ v }` ) );
 	}
 
+	/** Takes an answer to the Ask next question, then moves to the next question. */
+	function answer( k, v ) {
+		state.answers[ k ] = v;
+		syncBoxes();
+		renderAll();
+		$( '[data-ask] button, [data-ask] select' )?.focus();
+	}
+
 	function clearAll() {
 		state.area = '';
 		state.topic = '';
@@ -660,7 +648,6 @@ function init( host ) {
 		client.hidden = ! about.length;
 		client.textContent = about.length ? `Client: ${ about.join( ', ' ) }` : '';
 		$( '[data-summary]' ).textContent = `${ rs.length } service${ rs.length === 1 ? '' : 's' }${ state.area ? ' for ' + ( data.areas.find( ( a ) => a.slug === state.area )?.label || '' ) : '' }${ state.qFilter ? ` matching "${ state.qFilter }"` : '' }${ answered() ? ', best fit for the client first' : '' }${ hiddenCount ? `. ${ hiddenCount } hidden that the client can't use` : '' }`;
-		renderBar( rs.length, about );
 		if ( ! rs.length ) {
 			list.innerHTML = `<div class="cab-empty"><p>No services match all of these filters. Remove one above, or call CABWA on ${ esc( data.cabwa.phone ) } to talk it through.</p></div>`;
 			return;
@@ -676,39 +663,6 @@ function init( host ) {
 	function aboutClient() {
 		return Object.entries( state.answers ).map( ( [ k, v ] ) => ( k === 'region' ? ( state.place ? `${ placeName( state.place ) }, ` : '' ) + data.regions[ v ] : tagFor( k, v, data.questions[ k ]?.options[ v ] ) ) ).filter( Boolean );
 	}
-
-	/* ---------- The summary bar: one line, once the filters scroll away ---------- */
-
-	const bar = $( '[data-bar]' );
-
-	function renderBar( count, about ) {
-		const area = state.topic
-			? data.areas.flatMap( ( a ) => a.topics ).find( ( t ) => t.slug === state.topic )?.label
-			: data.areas.find( ( a ) => a.slug === state.area )?.label;
-		const picks = [ state.qFilter && `"${ state.qFilter }"`, area, ...about ].filter( Boolean );
-		$( '[data-bar-count]' ).textContent = `${ count } service${ count === 1 ? '' : 's' }`;
-		const el = $( '[data-bar-picks]' );
-		el.dataset.full = picks.join( ', ' );
-		el.dataset.short = picks.length ? `${ picks.length } filter${ picks.length === 1 ? '' : 's' }` : '';
-		fitBar();
-	}
-
-	/** The picks in full when they fit on the line, otherwise how many there are. Never cut off. */
-	function fitBar() {
-		const el = $( '[data-bar-picks]' );
-		el.textContent = el.dataset.full || '';
-		if ( el.scrollWidth > el.clientWidth ) el.textContent = el.dataset.short;
-	}
-
-	// Shown once the results heading has scrolled up out of view.
-	new IntersectionObserver( ( [ e ] ) => {
-		const on = ! e.isIntersecting && e.boundingClientRect.top < 0;
-		app.classList.toggle( 'is-stuck', on );
-		bar.inert = ! on;
-		bar.setAttribute( 'aria-hidden', String( ! on ) );
-		if ( on ) fitBar();
-	} ).observe( $( '[data-results-head]' ) );
-	addEventListener( 'resize', () => app.classList.contains( 'is-stuck' ) && fitBar() );
 
 	function renderSheet() {
 		if ( ! state.open || ! byId[ state.open ] ) {
@@ -936,7 +890,7 @@ function init( host ) {
 	/** Remakes the PDF (for Print, Download and PDF pages). */
 	function refreshPdf() {
 		const box = dialog.querySelector( '[data-po-preview]' );
-		if ( box ) showPdf( 'printout', box, () => printoutSpec() ).catch( () => {} );
+		if ( box ) showPdf( box, () => printoutSpec() ).catch( () => {} );
 	}
 
 	/** After any change to the printout: the page and the PDF. */
@@ -1084,11 +1038,6 @@ function init( host ) {
 			}
 			case 'clear-all':
 				return clearAll();
-			case 'change': {
-				const q = $( '#cab-ws-q' );
-				q.focus( { preventScroll: true } );
-				return $( '.cab-ws__top' ).scrollIntoView( { behavior: matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'auto' : 'smooth' } );
-			}
 			case 'pick-use':
 				return usePicks();
 			case 'pick-drop':
@@ -1097,10 +1046,7 @@ function init( host ) {
 				renderPicked();
 				return ( $( '[data-act="pick-drop"]' ) || $( '#cab-ws-q' ) ).focus();
 			case 'answer':
-				state.answers[ el.dataset.k ] = el.dataset.v;
-				syncBoxes();
-				renderAll();
-				return $( '[data-ask] button, [data-ask] select' )?.focus();
+				return answer( el.dataset.k, el.dataset.v );
 			case 'skip-q':
 				state.skipped.push( el.dataset.k );
 				renderAll();
@@ -1142,10 +1088,10 @@ function init( host ) {
 				return renderPrintoutPdf();
 			case 'po-print':
 				trackReferral( state.printout );
-				return printPdf( 'printout', dialog.querySelector( '[data-po-preview]' ) );
+				return printPdf( dialog.querySelector( '[data-po-preview]' ) );
 			case 'po-download':
 				trackReferral( state.printout );
-				return downloadPdf( 'printout', `Where to get help ${ pdfToday().replaceAll( '/', '-' ) }.pdf` );
+				return downloadPdf( `Where to get help ${ pdfToday().replaceAll( '/', '-' ) }.pdf` );
 			case 'po-view':
 				state.poView = el.dataset.v;
 				return renderPrintout();
@@ -1159,12 +1105,7 @@ function init( host ) {
 				return dialog.querySelector( `#cab-po-n${ el.dataset.id }` )?.focus();
 			}
 			case 'clear-printout':
-				state.printout = [];
-				state.note = '';
-				state.notes = {};
-				state.marks = {};
-				state.noteOpen = false;
-				save();
+				resetPrintout();
 				renderPrintout();
 				return renderAll();
 		}
@@ -1173,12 +1114,7 @@ function init( host ) {
 	app.addEventListener( 'change', ( e ) => {
 		if ( e.target.matches( '[data-act="office"]' ) ) return setOffice( e.target.value );
 		if ( e.target.matches( '[data-act="pick-box"]' ) ) return togglePick( e.target.dataset.id );
-		if ( e.target.matches( '[data-act="answer-select"]' ) && e.target.value ) {
-			state.answers[ e.target.dataset.k ] = e.target.value;
-			syncBoxes();
-			renderAll();
-			return $( '[data-ask] button, [data-ask] select' )?.focus();
-		}
+		if ( e.target.matches( '[data-act="answer-select"]' ) && e.target.value ) return answer( e.target.dataset.k, e.target.value );
 		if ( e.target.matches( '[data-act="hide-no"]' ) ) {
 			state.hideNo = e.target.checked;
 			return renderAll();
@@ -1193,17 +1129,12 @@ function init( host ) {
 			renderPicked();
 			renderList();
 		}
-		if ( e.target.matches( '[data-act="svc-note"]' ) ) {
-			state.notes[ e.target.dataset.id ] = e.target.value;
+		if ( e.target.matches( '[data-act="svc-note"], [data-act="note"]' ) ) {
+			if ( e.target.dataset.act === 'note' ) state.note = e.target.value;
+			else state.notes[ e.target.dataset.id ] = e.target.value;
 			save();
 			clearTimeout( noteTimer );
 			noteTimer = setTimeout( refreshPdf, 500 ); // the page already shows what was typed
-		}
-		if ( e.target.matches( '[data-act="note"]' ) ) {
-			state.note = e.target.value;
-			save();
-			clearTimeout( noteTimer );
-			noteTimer = setTimeout( refreshPdf, 500 );
 		}
 	} );
 	app.addEventListener( 'focusout', ( e ) => {
