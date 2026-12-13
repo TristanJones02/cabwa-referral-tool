@@ -72,7 +72,7 @@ function cabwa_render_settings_page(): void {
 				<?php
 				$f( 'phone', 'Phone' );
 				$f( 'phone_hours', 'Phone hours' );
-				$f( 'notify_email', 'Send partner updates to', 'Every status change and "please update" request is emailed here.', 'email' );
+				$f( 'notify_email', 'Send partner updates to', 'Every status change is emailed here. It is also shown on the partner page for other changes.', 'email' );
 				$f( 'checkin_days', 'Check-in every (days)', 'How often each organisation is asked to confirm its listing.', 'number' );
 				?>
 			</table>

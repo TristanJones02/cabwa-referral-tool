@@ -154,31 +154,6 @@ add_filter(
 	)
 );
 
-/** "Today", "Yesterday", "5 days ago", "3 weeks ago", "4 months ago" or "2 years ago", in Perth days. */
-function cabwa_ago( string $ymd ): string {
-	$then = date_create_immutable( $ymd, wp_timezone() );
-	$now  = date_create_immutable( wp_date( 'Y-m-d' ), wp_timezone() );
-	if ( ! $then || $then > $now ) {
-		return cabwa_date( $ymd );
-	}
-	$d    = (int) $then->diff( $now )->days;
-	$plur = static fn( int $n, string $unit ) => $n . ' ' . $unit . ( 1 === $n ? '' : 's' ) . ' ago';
-	return match ( true ) {
-		0 === $d  => 'Today',
-		1 === $d  => 'Yesterday',
-		$d < 14   => $plur( $d, 'day' ),
-		$d < 60   => $plur( intdiv( $d, 7 ), 'week' ),
-		$d < 360  => $plur( intdiv( $d, 30 ), 'month' ),
-		default   => $plur( max( 1, intdiv( $d, 365 ) ), 'year' ),
-	};
-}
-
-/** The relative date, with the date itself in a tooltip and in the markup for screen readers. */
-function cabwa_ago_html( string $ymd ): string {
-	$date = cabwa_date( $ymd );
-	return sprintf( '<time class="cabwa-when" datetime="%s" data-tip="%s">%s<span class="screen-reader-text"> (%s)</span></time>', esc_attr( $ymd ), esc_attr( $date ), esc_html( cabwa_ago( $ymd ) ), esc_html( $date ) );
-}
-
 add_action(
 	'manage_cabwa_org_posts_custom_column',
 	static function ( string $col, int $id ) {
@@ -200,7 +175,7 @@ add_action(
 				}
 				break;
 			case 'cabwa_areas':
-				echo implode( '<br>', array_map( static fn( $g ) => cabwa_area_html( $id, $g ), cabwa_area_groups( $id ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
+				echo implode( '<br>', array_map( static fn( $g ) => cabwa_area_html( $g ), cabwa_area_groups( $id ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
 				break;
 			case 'cabwa_check':
 				$checked   = (string) get_post_meta( $id, 'reviewed_on', true );
@@ -208,7 +183,7 @@ add_action(
 				if ( ! $checked && ! $confirmed ) {
 					echo '<span class="cabwa-muted">Never</span>';
 				} else {
-					echo cabwa_ago_html( max( $checked, $confirmed ) ) . '<br><span class="cabwa-muted">' // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
+					echo esc_html( cabwa_date( max( $checked, $confirmed ) ) ) . '<br><span class="cabwa-muted">'
 						 . ( $confirmed >= $checked ? 'Confirmed by them' : 'Checked by CABWA' ) . '</span>';
 				}
 				if ( 'publish' === get_post_status( $id ) && cabwa_is_due( $id ) ) {
@@ -225,7 +200,7 @@ add_action(
 				break;
 			case 'cabwa_edited':
 				$e = cabwa_last_edit( $id );
-				echo $e['at'] ? cabwa_ago_html( wp_date( 'Y-m-d', $e['at'] ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
+				echo $e['at'] ? esc_html( wp_date( 'd/m/Y', $e['at'] ) ) : '';
 				if ( $e['who'] ) {
 					echo '<br><span class="cabwa-muted">' . esc_html( $e['who'] ) . '</span>';
 				}
@@ -263,15 +238,9 @@ function cabwa_area_groups( int $id ): array {
 	return array_values( $groups );
 }
 
-/** One area in the list. Hover or focus shows its topics (assets/admin-list.js lets Escape close it). */
-function cabwa_area_html( int $post_id, array $g ): string {
-	if ( ! $g['topics'] ) {
-		return '<span class="cabwa-area">' . esc_html( $g['name'] ) . '</span>';
-	}
-	$tip = 'cabwa-tip-' . $post_id . '-' . $g['id'];
-	return '<span class="cabwa-area has-tip" tabindex="0" aria-describedby="' . esc_attr( $tip ) . '">' . esc_html( $g['name'] )
-		. '<span class="cabwa-tip" id="' . esc_attr( $tip ) . '" role="tooltip"><span class="cabwa-tip__h">' . count( $g['topics'] ) . ( 1 === count( $g['topics'] ) ? ' topic' : ' topics' ) . '</span>'
-		. '<span class="cabwa-tip__list">' . implode( '', array_map( static fn( $t ) => '<span>' . esc_html( $t ) . '</span>', $g['topics'] ) ) . '</span></span></span>';
+/** One area in the list; its topics show in the browser's own tooltip. */
+function cabwa_area_html( array $g ): string {
+	return sprintf( '<span class="cabwa-area"%s>%s</span>', $g['topics'] ? ' title="' . esc_attr( implode( ', ', $g['topics'] ) ) . '"' : '', esc_html( $g['name'] ) );
 }
 
 add_filter(

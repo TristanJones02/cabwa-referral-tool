@@ -4,8 +4,6 @@
  *  - "Preview": fills the one pop-up from the row's <template> and opens it.
  *    Escape, the close button or a click on the dark backdrop closes it, and
  *    focus goes back to the Preview link.
- *  - Topic tooltips: shown by CSS on hover and focus; Escape hides the one
- *    showing until the pointer or focus leaves it.
  */
 ( () => {
 	const dialog = document.querySelector( '.cabwa-modal' );
@@ -40,15 +38,4 @@
 		} );
 		dialog.addEventListener( 'close', () => opener?.focus() );
 	}
-
-	// Escape hides a topic tooltip without moving anything.
-	document.addEventListener( 'keydown', ( e ) => {
-		if ( e.key !== 'Escape' ) return;
-		for ( const el of document.querySelectorAll( '.cabwa-area.has-tip:hover, .cabwa-area.has-tip:focus' ) ) {
-			el.classList.add( 'is-quiet' );
-		}
-	} );
-	const wake = ( e ) => e.target.closest?.( '.cabwa-area.has-tip' )?.classList.remove( 'is-quiet' );
-	document.addEventListener( 'mouseout', wake );
-	document.addEventListener( 'focusout', wake );
 } )();

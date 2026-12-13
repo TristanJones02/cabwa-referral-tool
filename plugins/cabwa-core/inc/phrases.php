@@ -6,10 +6,8 @@
  * No AI: phrase lists, light word stemming, one-letter typo tolerance and
  * negation ("no DV"). Nothing typed leaves the browser.
  *
- * Area and topic phrases are defaults: each cabwa_area term has an
- * "Everyday words" box in wp-admin (term meta cabwa_phrases), and once that
- * is saved it replaces these. Client-detail phrases stay in code because
- * they set the eligibility answers.
+ * All phrase lists live in code. A new area or topic gets no phrases until
+ * they are added to cabwa_default_phrases().
  *
  * Phrases are matched in any case, on word stems ("evicted" = "eviction"),
  * and may have up to two other words between their words ("kicked me out"
@@ -262,33 +260,12 @@ function cabwa_place_common_words(): array {
 	return cabwa_data_json( 'place-common-words' ) ?? array();
 }
 
-/** Phrases for one area or topic term: the saved "Everyday words", else the defaults. */
-function cabwa_term_phrases( WP_Term $term ): array {
-	$saved = get_term_meta( $term->term_id, 'cabwa_phrases', true );
-	if ( is_string( $saved ) && '' !== trim( $saved ) ) {
-		return cabwa_split_phrases( $saved );
-	}
-	return cabwa_default_phrases()[ $term->slug ] ?? array();
-}
-
-/** One phrase per line (commas also split). Lower case, no blanks or repeats. */
-function cabwa_split_phrases( string $text ): array {
-	$out = array();
-	foreach ( preg_split( '/[\r\n,]+/', $text ) as $p ) {
-		$p = strtolower( trim( preg_replace( '/\s+/', ' ', $p ) ) );
-		if ( '' !== $p ) {
-			$out[ $p ] = true;
-		}
-	}
-	return array_keys( $out );
-}
-
 /** Everything understand.js needs, for the staff workspace. */
 function cabwa_understand_data(): array {
 	$topics = array();
 	$terms  = get_terms( array( 'taxonomy' => 'cabwa_area', 'hide_empty' => false ) );
 	foreach ( is_wp_error( $terms ) ? array() : $terms as $t ) {
-		$topics[ $t->slug ] = cabwa_term_phrases( $t );
+		$topics[ $t->slug ] = cabwa_default_phrases()[ $t->slug ] ?? array();
 	}
 	return array(
 		'topics'        => $topics,
@@ -300,52 +277,3 @@ function cabwa_understand_data(): array {
 		'allowedPlaces' => cabwa_place_words_allowed(),
 	);
 }
-
-/* ---------- wp-admin: "Everyday words" on each legal area and topic ---------- */
-
-add_action(
-	'cabwa_area_edit_form_fields',
-	static function ( WP_Term $term ): void {
-		$saved = get_term_meta( $term->term_id, 'cabwa_phrases', true );
-		$value = is_string( $saved ) && '' !== trim( $saved ) ? $saved : implode( "\n", cabwa_default_phrases()[ $term->slug ] ?? array() );
-		?>
-		<tr class="form-field">
-			<th scope="row"><label for="cabwa-phrases">Everyday words</label></th>
-			<td>
-				<textarea name="cabwa_phrases" id="cabwa-phrases" rows="12" style="font-family:inherit"><?php echo esc_textarea( $value ); ?></textarea>
-				<p class="description">One per line, e.g. "kicked out". Used by the workspace search. Clear to go back to the built-in list.</p>
-			</td>
-		</tr>
-		<?php
-	}
-);
-
-add_action(
-	'cabwa_area_add_form_fields',
-	static function (): void {
-		?>
-		<div class="form-field">
-			<label for="cabwa-phrases">Everyday words</label>
-			<textarea name="cabwa_phrases" id="cabwa-phrases" rows="6"></textarea>
-			<p>One per line, e.g. "kicked out". Used by the workspace search.</p>
-		</div>
-		<?php
-	}
-);
-
-/** Saves the box. WordPress has already checked the nonce and edit_terms. */
-function cabwa_save_term_phrases( int $term_id ): void {
-	if ( ! isset( $_POST['cabwa_phrases'] ) || ! current_user_can( 'edit_term', $term_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-		return;
-	}
-	$term     = get_term( $term_id, 'cabwa_area' );
-	$list     = cabwa_split_phrases( sanitize_textarea_field( wp_unslash( $_POST['cabwa_phrases'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
-	$defaults = $term instanceof WP_Term ? ( cabwa_default_phrases()[ $term->slug ] ?? array() ) : array();
-	if ( ! $list || $list === $defaults ) {
-		delete_term_meta( $term_id, 'cabwa_phrases' );
-	} else {
-		update_term_meta( $term_id, 'cabwa_phrases', implode( "\n", $list ) );
-	}
-}
-add_action( 'edited_cabwa_area', 'cabwa_save_term_phrases' );
-add_action( 'created_cabwa_area', 'cabwa_save_term_phrases' );

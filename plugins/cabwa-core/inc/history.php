@@ -86,31 +86,35 @@ add_action(
 		if ( 'auto-draft' === $post->post_status ) {
 			return;
 		}
-		$after   = cabwa_listing_snapshot( $id );
-		$changes = array();
-		foreach ( $after as $label => $to ) {
-			$from = $before[ $label ] ?? '';
-			if ( $from !== $to ) {
-				$changes[] = array( 'field' => $label, 'from' => $from, 'to' => $to );
-			}
-		}
-		if ( $changes ) {
-			cabwa_record_change( $id, $changes );
-		}
+		cabwa_record_diff( $id, $before );
 	},
 	20,
 	2
 );
 
-function cabwa_record_change( int $id, array $changes ): void {
+/** Records what differs between `$before` and the listing now. `$who` is for changes made without a login. */
+function cabwa_record_diff( int $id, array $before, string $who = '' ): void {
+	$changes = array();
+	foreach ( cabwa_listing_snapshot( $id ) as $label => $to ) {
+		$from = $before[ $label ] ?? '';
+		if ( $from !== $to ) {
+			$changes[] = array( 'field' => $label, 'from' => $from, 'to' => $to );
+		}
+	}
+	if ( $changes ) {
+		cabwa_record_change( $id, $changes, $who );
+	}
+}
+
+function cabwa_record_change( int $id, array $changes, string $who = '' ): void {
 	$user = wp_get_current_user();
 	$log  = cabwa_history( $id );
 	array_unshift(
 		$log,
 		array(
 			'at'      => time(),
-			'user'    => $user->ID,
-			'who'     => $user->display_name ?: 'CABWA',
+			'user'    => $who ? 0 : $user->ID,
+			'who'     => $who ?: ( $user->display_name ?: 'CABWA' ),
 			'changes' => $changes,
 		)
 	);
@@ -156,44 +160,24 @@ function cabwa_render_history_box( WP_Post $post ): void {
 		return;
 	}
 	echo '<ol class="cabwa-history">';
-	foreach ( $log as $i => $entry ) {
-		printf( '<li%s><p class="cabwa-history__when"><strong>%s</strong> by %s</p><table class="cabwa-history__table"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>', $i >= 10 ? ' hidden' : '', esc_html( wp_date( 'd/m/Y g:i a', (int) $entry['at'] ) ), esc_html( $entry['who'] ) );
+	foreach ( $log as $entry ) {
+		printf( '<li><p class="cabwa-history__when"><strong>%s</strong> by %s</p><table class="cabwa-history__table"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>', esc_html( wp_date( 'd/m/Y g:i a', (int) $entry['at'] ) ), esc_html( $entry['who'] ) );
 		foreach ( $entry['changes'] as $c ) {
 			printf(
 				'<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>',
 				esc_html( $c['field'] ),
-				cabwa_history_cell( $c['from'], $c['to'], 'del' ), // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
-				cabwa_history_cell( $c['to'], $c['from'], 'ins' ) // phpcs:ignore WordPress.Security.EscapeOutput
+				cabwa_history_cell( $c['from'] ), // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
+				cabwa_history_cell( $c['to'] ) // phpcs:ignore WordPress.Security.EscapeOutput
 			);
 		}
 		echo '</tbody></table></li>';
 	}
 	echo '</ol>';
-	if ( count( $log ) > 10 ) {
-		printf( '<p><button type="button" class="button" data-cabwa-history-all>Show all %d changes</button></p>', count( $log ) );
-	}
-	printf( '<p class="description">The last %d saves are kept. Capacity status changes are also in the Capacity status box.</p>', CABWA_HISTORY_KEEP );
+	printf( '<p class="description">The last %d saves are kept.</p>', CABWA_HISTORY_KEEP );
 }
 
-/**
- * One side of a change. In a list (lines, or "a, b, c") the items that are
- * not on the other side are marked, so a one-line change in a long list shows.
- */
-function cabwa_history_cell( string $text, string $other, string $tag ): string {
-	if ( '' === $text ) {
-		return '<span class="cabwa-history__empty">Empty</span>';
-	}
-	$sep = str_contains( $text . $other, "\n" ) ? "\n" : ', ';
-	$mine  = explode( $sep, $text );
-	$theirs = '' === $other ? array() : explode( $sep, $other );
-	if ( count( $mine ) < 2 && count( $theirs ) < 2 ) {
-		return nl2br( esc_html( $text ) );
-	}
-	$out = array();
-	foreach ( $mine as $item ) {
-		$out[] = '' !== trim( $item ) && ! in_array( $item, $theirs, true ) ? "<$tag>" . esc_html( $item ) . "</$tag>" : esc_html( $item );
-	}
-	return implode( "\n" === $sep ? '<br>' : ', ', $out );
+function cabwa_history_cell( string $text ): string {
+	return '' === $text ? '<span class="cabwa-history__empty">Empty</span>' : nl2br( esc_html( $text ) );
 }
 
 /* ---------- Due for a check ---------- */
@@ -254,25 +238,3 @@ function cabwa_count_view( string $view ): int {
 	);
 	return (int) $q->found_posts;
 }
-
-/* ---------- The "Show all" button ---------- */
-
-add_action(
-	'admin_head',
-	static function () {
-		$screen = get_current_screen();
-		if ( ! $screen || ! in_array( $screen->base, array( 'dashboard', 'edit', 'post' ), true ) ) {
-			return;
-		}
-		?>
-		<script>
-			document.addEventListener( 'click', ( e ) => {
-				const b = e.target.closest( '[data-cabwa-history-all]' );
-				if ( ! b ) return;
-				document.querySelectorAll( '.cabwa-history > li[hidden]' ).forEach( ( li ) => ( li.hidden = false ) );
-				b.closest( 'p' ).remove();
-			} );
-		</script>
-		<?php
-	}
-);

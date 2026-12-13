@@ -7,8 +7,8 @@
  * emails a link that works once, for one day, for that listing only. The
  * link opens a page with three things: status, a short note, an end date.
  *
- * Every change is logged on the listing and emailed to CABWA, which can put
- * the previous status back with one click. Alerts end on their own date.
+ * Every change goes in the listing's Change history and is emailed to CABWA.
+ * Alerts end on their own date.
  * Each listing also gets a check-in email every few months: one click to say
  * "all correct", or a link to update.
  */
@@ -81,7 +81,7 @@ function cabwa_visitor(): string {
 	return (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ); // phpcs:ignore
 }
 
-/* ---------- Status log ---------- */
+/* ---------- Status ---------- */
 
 function cabwa_status_snapshot( int $id ): array {
 	return array(
@@ -98,60 +98,6 @@ function cabwa_status_text( array $s ): string {
 	}
 	return $label . ( $s['note'] ? ': "' . $s['note'] . '"' : '' );
 }
-
-/** Records a change: who, when, before and after. Keeps the last 50. */
-function cabwa_log_status( int $id, array $before, string $who ): void {
-	$log   = (array) get_post_meta( $id, 'status_log', true );
-	$log[] = array( 'at' => time(), 'who' => $who, 'before' => $before, 'after' => cabwa_status_snapshot( $id ) );
-	update_post_meta( $id, 'status_log', array_slice( array_filter( $log ), -50 ) );
-}
-
-function cabwa_render_status_log( int $id ): void {
-	$log = array_reverse( array_filter( (array) get_post_meta( $id, 'status_log', true ) ) );
-	echo '<div class="cabwa-log"><h4>Recent changes</h4>';
-	if ( ! $log ) {
-		echo '<p class="description">No changes yet.</p></div>';
-		return;
-	}
-	echo '<ul>';
-	foreach ( array_slice( $log, 0, 8 ) as $i => $e ) {
-		printf(
-			'<li><strong>%s</strong> by %s: %s (was %s)',
-			esc_html( wp_date( 'd/m/Y g:ia', $e['at'] ) ),
-			esc_html( $e['who'] ),
-			esc_html( cabwa_status_text( $e['after'] ) ),
-			esc_html( cabwa_status_text( $e['before'] ) )
-		);
-		if ( 0 === $i ) {
-			printf(
-				' <a class="button button-small" href="%s">Put back</a>',
-				esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=cabwa_undo_status&org=' . $id ), 'cabwa_undo_' . $id ) )
-			);
-		}
-		echo '</li>';
-	}
-	echo '</ul></div>';
-}
-
-add_action(
-	'admin_post_cabwa_undo_status',
-	static function () {
-		$id = absint( $_GET['org'] ?? 0 ); // phpcs:ignore
-		check_admin_referer( 'cabwa_undo_' . $id );
-		if ( ! current_user_can( 'edit_post', $id ) ) {
-			wp_die( 'Not allowed.' );
-		}
-		$log  = array_filter( (array) get_post_meta( $id, 'status_log', true ) );
-		$last = end( $log );
-		if ( $last ) {
-			$before = cabwa_status_snapshot( $id );
-			cabwa_apply_status( $id, $last['before'] );
-			cabwa_log_status( $id, $before, wp_get_current_user()->display_name . ' (put back)' );
-		}
-		wp_safe_redirect( get_edit_post_link( $id, 'raw' ) );
-		exit;
-	}
-);
 
 function cabwa_apply_status( int $id, array $s ): void {
 	$fields = cabwa_fields( 'cabwa_org' );
@@ -175,7 +121,7 @@ function cabwa_notify_cabwa( int $org_id, string $what ): void {
 		$to,
 		'Referral tool: ' . get_post_field( 'post_title', $org_id, 'raw' ) . ' ' . $what,
 		get_post_field( 'post_title', $org_id, 'raw' ) . ' ' . $what . ".\n\nNow: " . cabwa_status_text( cabwa_status_snapshot( $org_id ) )
-		. "\n\nSee the change, or put the previous status back:\n" . get_edit_post_link( $org_id, 'raw' ) . "\n"
+		. "\n\nSee the change:\n" . get_edit_post_link( $org_id, 'raw' ) . "\n"
 	);
 }
 
@@ -248,69 +194,43 @@ function cabwa_render_partner_block(): string {
 }
 
 function cabwa_partner_request_view(): string {
-	$msg  = '';
-	$tone = 'ok';
+	$sent = false;
 	// phpcs:disable WordPress.Security.NonceVerification -- public form, works on cached pages; protected by rate limits and a hidden field.
 	if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && empty( $_POST['website'] ) ) {
-		$kind = sanitize_key( $_POST['kind'] ?? '' );
-		if ( 'link' === $kind ) {
-			$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
-			if ( is_email( $email ) && cabwa_rate_ok( 'mail:' . strtolower( $email ) ) && cabwa_rate_ok( 'ip:' . cabwa_visitor(), 6 ) ) {
-				$orgs = get_posts( array( 'post_type' => 'cabwa_org', 'post_status' => 'publish', 'posts_per_page' => 20, 'fields' => 'ids', 'meta_query' => array( array( 'key' => 'contact_email', 'value' => $email, 'compare' => '=' ) ) ) ); // phpcs:ignore
-				foreach ( $orgs as $id ) {
-					cabwa_send_update_link( $id );
-				}
-			}
-			// The same answer either way, so the page never reveals which addresses are on file.
-			$msg = 'If that address is on a listing, we have sent it a link. It works once, for 24 hours. Check the junk folder too.';
-		} elseif ( 'ask' === $kind && cabwa_rate_ok( 'ip:' . cabwa_visitor(), 6 ) ) {
-			$org     = sanitize_text_field( wp_unslash( $_POST['org'] ?? '' ) );
-			$change  = sanitize_textarea_field( wp_unslash( $_POST['change'] ?? '' ) );
-			$contact = sanitize_text_field( wp_unslash( $_POST['contact'] ?? '' ) );
-			if ( $org && $change && $contact ) {
-				cabwa_mail(
-					cabwa_settings()['notify_email'],
-					'Referral tool: please update ' . $org,
-					"Someone asked CABWA to update a listing. Nothing changes until CABWA does it.\n\nOrganisation: $org\nWhat has changed:\n$change\n\nContact: $contact\n"
-				);
-				$msg = 'Thank you. CABWA will check the change and update your listing.';
-			} else {
-				$msg  = 'Please fill in all three boxes.';
-				$tone = 'error';
+		$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+		if ( is_email( $email ) && cabwa_rate_ok( 'mail:' . strtolower( $email ) ) && cabwa_rate_ok( 'ip:' . cabwa_visitor(), 6 ) ) {
+			$orgs = get_posts( array( 'post_type' => 'cabwa_org', 'post_status' => 'publish', 'posts_per_page' => 20, 'fields' => 'ids', 'meta_query' => array( array( 'key' => 'contact_email', 'value' => $email, 'compare' => '=' ) ) ) ); // phpcs:ignore
+			foreach ( $orgs as $id ) {
+				cabwa_send_update_link( $id );
 			}
 		}
+		$sent = true; // The same answer either way, so the page never reveals which addresses are on file.
 	}
 	// phpcs:enable
+	$ask = cabwa_settings()['notify_email'];
 	ob_start();
 	?>
 	<h1>Update your listing</h1>
 	<p class="cab-lead">For organisations that take referrals from the CABWA referral tool. You can tell people if you are at capacity, or closed for a while, without a password.</p>
-	<?php if ( $msg ) : ?>
-		<p class="cab-notice" data-tone="<?php echo esc_attr( $tone ); ?>" role="status"><?php echo esc_html( $msg ); ?></p>
+	<?php if ( $sent ) : ?>
+		<p class="cab-notice" data-tone="ok" role="status">If that address is on a listing, we have sent it a link. It works once, for 24 hours. Check the junk folder too.</p>
 	<?php endif; ?>
 	<div class="cab-partner__grid">
 		<form method="post" class="cab-panel">
 			<h2>Get an update link</h2>
 			<p>Enter your organisation's email address, the one CABWA has for your listing. We will email a link that opens your listing's update page.</p>
-			<input type="hidden" name="kind" value="link">
 			<p class="cab-hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 			<label for="cab-p-email">Organisation email</label>
 			<input id="cab-p-email" type="email" name="email" required autocomplete="email">
 			<button class="cab-btn cab-btn--primary" type="submit">Email me a link</button>
 		</form>
-		<form method="post" class="cab-panel">
-			<h2>Not on file? Ask CABWA</h2>
-			<p>Using a different address, or need to change something else, such as a phone number or services? Tell us and CABWA will update it.</p>
-			<input type="hidden" name="kind" value="ask">
-			<p class="cab-hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-			<label for="cab-p-org">Organisation</label>
-			<input id="cab-p-org" name="org" required>
-			<label for="cab-p-change">What has changed</label>
-			<textarea id="cab-p-change" name="change" rows="4" required></textarea>
-			<label for="cab-p-contact">Your name and phone or email</label>
-			<input id="cab-p-contact" name="contact" required>
-			<button class="cab-btn cab-btn--secondary" type="submit">Send to CABWA</button>
-		</form>
+		<?php if ( $ask ) : ?>
+			<div class="cab-panel">
+				<h2>Not on file? Email CABWA</h2>
+				<p>Using a different address, or need to change something else, such as a phone number or services? Email CABWA with your organisation's name and what has changed.</p>
+				<p><a class="cab-btn cab-btn--secondary" href="<?php echo esc_url( 'mailto:' . $ask . '?subject=' . rawurlencode( 'Please update our listing' ) ); ?>"><?php echo esc_html( $ask ); ?></a></p>
+			</div>
+		<?php endif; ?>
 	</div>
 	<?php
 	return (string) ob_get_clean();
@@ -343,14 +263,14 @@ function cabwa_partner_update_view(): string {
 			$error = 'Choose an end date between tomorrow and ' . cabwa_date( $max ) . '.';
 		} else {
 			cabwa_spend_token( $token );
-			$before = cabwa_status_snapshot( $id );
+			$before = cabwa_listing_snapshot( $id );
 			cabwa_apply_status( $id, array( 'status' => $status, 'note' => $note, 'until' => $until ) );
 			update_post_meta( $id, 'confirmed_on', cabwa_today() );
-			cabwa_log_status( $id, $before, 'The organisation (emailed link)' );
+			cabwa_record_diff( $id, $before, 'The organisation (emailed link)' );
 			cabwa_notify_cabwa( $id, 'updated its status' );
 			$now = cabwa_effective_status( $id );
 			return '<h1>Saved</h1><p class="cab-lead">' . esc_html( $name ) . ' now shows as: <strong>' . esc_html( $now['label'] ?: 'Taking referrals' ) . '</strong>.</p>'
-				. ( 'open' !== $status ? '<p>On ' . esc_html( cabwa_date( $until ) ) . ' it goes back to Taking referrals by itself. We will email you the day before in case you want to extend it.</p>' : '' )
+				. ( 'open' !== $status ? '<p>On ' . esc_html( cabwa_date( $until ) ) . ' it goes back to Taking referrals by itself.</p>' : '' )
 				. '<p><a href="' . esc_url( get_permalink( $id ) ) . '">See your listing</a></p>';
 		}
 	}
@@ -388,22 +308,3 @@ function cabwa_partner_update_view(): string {
 	<?php
 	return (string) ob_get_clean();
 }
-
-/** The day before an alert ends, offer to extend it. */
-add_action(
-	'cabwa_daily',
-	static function () {
-		$tomorrow = wp_date( 'Y-m-d', strtotime( '+1 day' ) );
-		$ids      = get_posts( array( 'post_type' => 'cabwa_org', 'posts_per_page' => 500, 'fields' => 'ids', 'meta_key' => 'status_until', 'meta_value' => $tomorrow ) ); // phpcs:ignore
-		foreach ( $ids as $id ) {
-			$to = (string) get_post_meta( $id, 'contact_email', true );
-			if ( $to && 'open' !== cabwa_effective_status( $id )['key'] ) {
-				cabwa_mail(
-					$to,
-					'Your alert ends tomorrow: ' . get_post_field( 'post_title', $id, 'raw' ),
-					"Hello,\n\nTomorrow your listing goes back to Taking referrals.\n\nNeed longer? Extend it here (works for 24 hours):\n" . cabwa_make_link( $id ) . "\n\nCitizens Advice Bureau of WA\n"
-				);
-			}
-		}
-	}
-);

@@ -37,27 +37,17 @@ function cabwa_report_ranges(): array {
 	$now   = new DateTimeImmutable( 'now', wp_timezone() );
 	$d     = static fn( DateTimeImmutable $x ) => $x->format( 'Y-m-d' );
 	$today = $now->setTime( 0, 0 );
-	$q     = intdiv( (int) $today->format( 'n' ) - 1, 3 ); // calendar quarter, 0-3
-	$qs    = $today->setDate( (int) $today->format( 'Y' ), $q * 3 + 1, 1 );
 	$fy    = (int) $today->format( 'n' ) >= 7 ? (int) $today->format( 'Y' ) : (int) $today->format( 'Y' ) - 1; // year the financial year starts
 	$fys   = $today->setDate( $fy, 7, 1 );
-	$ys    = $today->setDate( (int) $today->format( 'Y' ), 1, 1 );
 	$ms    = $today->modify( 'first day of this month' );
 
 	return array(
-		'today'        => array( 'label' => 'Today', 'from' => $d( $today ), 'to' => $d( $today ) ),
-		'yesterday'    => array( 'label' => 'Yesterday', 'from' => $d( $today->modify( '-1 day' ) ), 'to' => $d( $today->modify( '-1 day' ) ) ),
 		'7d'           => array( 'label' => 'Last 7 days', 'from' => $d( $today->modify( '-6 days' ) ), 'to' => $d( $today ) ),
 		'30d'          => array( 'label' => 'Last 30 days', 'from' => $d( $today->modify( '-29 days' ) ), 'to' => $d( $today ) ),
-		'90d'          => array( 'label' => 'Last 90 days', 'from' => $d( $today->modify( '-89 days' ) ), 'to' => $d( $today ) ),
 		'this_month'   => array( 'label' => 'This month', 'from' => $d( $ms ), 'to' => $d( $today ) ),
 		'last_month'   => array( 'label' => 'Last month', 'from' => $d( $ms->modify( '-1 month' ) ), 'to' => $d( $ms->modify( '-1 day' ) ) ),
-		'this_quarter' => array( 'label' => 'This quarter', 'from' => $d( $qs ), 'to' => $d( $today ) ),
-		'last_quarter' => array( 'label' => 'Last quarter', 'from' => $d( $qs->modify( '-3 months' ) ), 'to' => $d( $qs->modify( '-1 day' ) ) ),
 		'this_fy'      => array( 'label' => 'This financial year', 'from' => $d( $fys ), 'to' => $d( $today ) ),
 		'last_fy'      => array( 'label' => 'Last financial year', 'from' => $d( $fys->modify( '-1 year' ) ), 'to' => $d( $fys->modify( '-1 day' ) ) ),
-		'this_year'    => array( 'label' => 'This calendar year', 'from' => $d( $ys ), 'to' => $d( $today ) ),
-		'last_year'    => array( 'label' => 'Last calendar year', 'from' => $d( $ys->modify( '-1 year' ) ), 'to' => $d( $ys->modify( '-1 day' ) ) ),
 		'all'          => array( 'label' => 'All time', 'from' => cabwa_first_event_date() ?: $d( $today ), 'to' => $d( $today ) ),
 	);
 }
@@ -70,9 +60,9 @@ function cabwa_first_event_date(): string {
 }
 
 /**
- * The period to compare with. Months, quarters and years compare with the
+ * The period to compare with. Months and financial years compare with the
  * same stretch of the one before (this month so far against the same days
- * of last month; last quarter against the quarter before). Anything else
+ * of last month; last financial year against the year before). Anything else
  * compares with the same number of days just before it. All time has none.
  *
  * @return array{0:string, 1:string} from and to, or two empty strings
@@ -82,7 +72,7 @@ function cabwa_report_previous( string $range, string $from, string $to ): array
 		return array( '', '' );
 	}
 	$tz     = wp_timezone();
-	$months = array( 'month' => 1, 'quarter' => 3, 'fy' => 12, 'year' => 12 )[ preg_replace( '/^(this|last)_/', '', $range ) ] ?? 0;
+	$months = array( 'month' => 1, 'fy' => 12 )[ preg_replace( '/^(this|last)_/', '', $range ) ] ?? 0;
 	if ( $months ) {
 		// Back a whole number of months, keeping the day but never running into the next month (31/03 back one is 28/02).
 		$back = static function ( string $ymd ) use ( $months, $tz ): string {

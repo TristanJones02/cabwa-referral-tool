@@ -215,9 +215,6 @@ function cabwa_render_meta_box( WP_Post $post, array $box ): void {
 		echo '</div>';
 	}
 	echo '</div>';
-	if ( 'status' === $group ) {
-		cabwa_render_status_log( $post->ID );
-	}
 }
 
 add_action(
@@ -230,13 +227,9 @@ add_action(
 			|| ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$input  = isset( $_POST['cabwa'] ) && is_array( $_POST['cabwa'] ) ? wp_unslash( $_POST['cabwa'] ) : array();
-		$before = cabwa_status_snapshot( $post_id );
+		$input = isset( $_POST['cabwa'] ) && is_array( $_POST['cabwa'] ) ? wp_unslash( $_POST['cabwa'] ) : array();
 		foreach ( cabwa_fields( $post->post_type ) as $key => $field ) {
 			cabwa_save_field( $post_id, $key, $field, $input[ $key ] ?? '' );
-		}
-		if ( 'cabwa_org' === $post->post_type && cabwa_status_snapshot( $post_id ) !== $before ) {
-			cabwa_log_status( $post_id, $before, wp_get_current_user()->display_name ?: 'CABWA' );
 		}
 	},
 	10,
