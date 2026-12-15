@@ -64,6 +64,7 @@ foreach ( $orgs as $o ) {
 	delete_post_meta( $id, 'address' ); // replaced by locations
 	delete_post_meta( $id, 'outreach' );
 	$set( $id, 'referral_only', $o['referral_only_via'] );
+	$set( $id, 'area_rules', $o['area_rules'] ?? array() );
 
 	$r = $o['rules'];
 	$set( $id, 'rule_regions', $r['regions'] );

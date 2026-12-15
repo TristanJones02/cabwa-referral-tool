@@ -5,6 +5,7 @@
  *
  * type: text | textarea | url | email | date | number | checkbox | checkboxes | select
  *       | hours | locations (rows stored as JSON, edited in assets/admin-fields.js)
+ *       | area_rules (rows stored as JSON, plain form fields, one blank row to add)
  * group: which box on the edit screen it sits in.
  * private: never sent to the public finder (staff workspace only).
  */
@@ -68,6 +69,7 @@ function cabwa_fields( string $post_type ): array {
 		'rule_age_min'     => array( 'label' => 'Youngest age they help', 'type' => 'number', 'group' => 'rules' ),
 		'rule_age_max'     => array( 'label' => 'Oldest age they help', 'type' => 'number', 'group' => 'rules' ),
 		'rule_other'       => array( 'label' => 'Other conditions', 'type' => 'text', 'group' => 'rules', 'help' => 'Anything the boxes above cannot say. Shown with the result.' ),
+		'area_rules'       => array( 'label' => 'Different rules for one legal area', 'type' => 'area_rules', 'group' => 'rules', 'help' => 'Only when the rules change for one legal area or topic. For that area, areas covered and ages ticked here replace the ones above, and each "Only" ticked here is added to the ones above. Choose no area to remove a row.' ),
 
 		// Capacity, set by CABWA or by the organisation through its emailed link.
 		'contact_email'    => array( 'label' => 'Email for listing updates', 'type' => 'email', 'group' => 'status', 'private' => true, 'help' => 'A shared inbox such as intake@ is best. Update links and the quarterly check-in go here.' ),
@@ -128,7 +130,12 @@ function cabwa_sanitize_field( array $field, $value ) {
 			return sanitize_textarea_field( (string) $value );
 		case 'hours':
 		case 'locations':
-			$rows = 'hours' === $field['type'] ? cabwa_clean_hours( $value ) : cabwa_clean_locations( $value );
+		case 'area_rules':
+			$rows = match ( $field['type'] ) {
+				'hours' => cabwa_clean_hours( $value ),
+				'locations' => cabwa_clean_locations( $value ),
+				default => cabwa_clean_area_rules( $value ),
+			};
 			return $rows ? (string) wp_json_encode( $rows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : '';
 		case 'date':
 			return preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $value ) ? $value : '';
@@ -187,6 +194,9 @@ function cabwa_render_meta_box( WP_Post $post, array $box ): void {
 					// Rows edited by assets/admin-fields.js, which keeps this hidden input up to date.
 					printf( '<input type="hidden" id="%s" name="%s" value="%s"><div data-cabwa-rows="%s" data-for="%s"></div>', esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $value ), esc_attr( $field['type'] ), esc_attr( $id ) );
 					break;
+				case 'area_rules':
+					cabwa_render_area_rules( $name, cabwa_clean_area_rules( $value ) );
+					break;
 				case 'select':
 					printf( '<select id="%s" name="%s">', esc_attr( $id ), esc_attr( $name ) );
 					foreach ( $field['options'] as $opt => $label ) {
@@ -242,6 +252,98 @@ function cabwa_save_field( int $post_id, string $key, array $field, $raw ): void
 		delete_post_meta( $post_id, $key );
 	} else {
 		// update_post_meta() unslashes, which would eat the backslashes in JSON.
-		update_post_meta( $post_id, $key, in_array( $field['type'], array( 'hours', 'locations' ), true ) ? wp_slash( $value ) : $value );
+		update_post_meta( $post_id, $key, in_array( $field['type'], array( 'hours', 'locations', 'area_rules' ), true ) ? wp_slash( $value ) : $value );
 	}
+}
+
+/* ---------- Different rules for one legal area ---------- */
+
+/** The yes/no "Only ..." rules a listing can set: flag => label (built in and CABWA's own). */
+function cabwa_flag_rules(): array {
+	$out = array();
+	foreach ( cabwa_fields( 'cabwa_org' ) as $key => $f ) {
+		if ( str_starts_with( $key, 'rule_' ) && 'checkbox' === $f['type'] ) {
+			$out[ substr( $key, 5 ) ] = $f['label'];
+		}
+	}
+	return $out;
+}
+
+/** @return list<array{area:string, regions:list<string>, flags:list<string>, ageMin:?int, ageMax:?int, note:string}> */
+function cabwa_clean_area_rules( $rows ): array {
+	$regions = array_keys( array( 'statewide' => '' ) + cabwa_regions() );
+	$flags   = array_keys( cabwa_flag_rules() );
+	$age     = static fn( $v ) => is_numeric( $v ) ? max( 0, (int) $v ) : null;
+	$out     = array();
+	foreach ( cabwa_json_list( $rows ) as $r ) {
+		$area = sanitize_title( (string) ( $r['area'] ?? '' ) );
+		if ( ! $area || ! term_exists( $area, 'cabwa_area' ) ) {
+			continue;
+		}
+		$out[] = array(
+			'area'    => $area,
+			'regions' => array_values( array_intersect( (array) ( $r['regions'] ?? array() ), $regions ) ),
+			'flags'   => array_values( array_intersect( (array) ( $r['flags'] ?? array() ), $flags ) ),
+			'ageMin'  => $age( $r['ageMin'] ?? null ),
+			'ageMax'  => $age( $r['ageMax'] ?? null ),
+			'note'    => sanitize_text_field( (string) ( $r['note'] ?? '' ) ),
+		);
+	}
+	return $out;
+}
+
+/** The rows as plain form fields, plus one empty row to add another. Saving does the rest. */
+function cabwa_render_area_rules( string $name, array $rows ): void {
+	$regions = array( 'statewide' => 'All of WA' ) + cabwa_regions();
+	$flags   = cabwa_flag_rules();
+	$rows[]  = array( 'area' => '', 'regions' => array(), 'flags' => array(), 'ageMin' => null, 'ageMax' => null, 'note' => '' );
+	foreach ( $rows as $i => $r ) {
+		$n = $name . '[' . $i . ']';
+		echo '<fieldset class="cabwa-area-rules">';
+		printf( '<label>%s <select name="%s[area]"><option value="">%s</option>', $r['area'] ? 'Legal area or topic' : 'Add rules for', esc_attr( $n ), $r['area'] ? 'None (remove these rules)' : 'Choose an area' );
+		foreach ( cabwa_area_tree() as $a ) {
+			printf( '<option value="%s"%s>%s</option>', esc_attr( $a['slug'] ), selected( $r['area'], $a['slug'], false ), esc_html( $a['label'] ) );
+			foreach ( $a['topics'] as $t ) {
+				printf( '<option value="%s"%s>&nbsp;&nbsp;&nbsp;%s</option>', esc_attr( $t['slug'] ), selected( $r['area'], $t['slug'], false ), esc_html( $t['label'] ) );
+			}
+		}
+		echo '</select></label>';
+		echo '<p class="cabwa-area-rules__h">Areas they cover for it</p>';
+		foreach ( $regions as $k => $label ) {
+			printf( '<label><input type="checkbox" name="%s[regions][]" value="%s"%s> %s</label>', esc_attr( $n ), esc_attr( $k ), checked( in_array( $k, $r['regions'], true ), true, false ), esc_html( $label ) );
+		}
+		echo '<p class="cabwa-area-rules__h">Also only</p>';
+		foreach ( $flags as $k => $label ) {
+			printf( '<label><input type="checkbox" name="%s[flags][]" value="%s"%s> %s</label>', esc_attr( $n ), esc_attr( $k ), checked( in_array( $k, $r['flags'], true ), true, false ), esc_html( preg_replace( '/^Only /', '', $label ) ) );
+		}
+		printf(
+			'<p class="cabwa-area-rules__ages"><label>Youngest age <input type="number" min="0" class="small-text" name="%1$s[ageMin]" value="%2$s"></label> <label>Oldest age <input type="number" min="0" class="small-text" name="%1$s[ageMax]" value="%3$s"></label></p><label class="cabwa-area-rules__note">Other conditions for it <input type="text" class="widefat" name="%1$s[note]" value="%4$s"></label>',
+			esc_attr( $n ),
+			esc_attr( (string) ( $r['ageMin'] ?? '' ) ),
+			esc_attr( (string) ( $r['ageMax'] ?? '' ) ),
+			esc_attr( $r['note'] )
+		);
+		echo '</fieldset>';
+	}
+}
+
+/** One row in words, e.g. "Wills, estates and guardianship: also only people on a low income". */
+function cabwa_area_rules_text( array $r ): string {
+	$term   = get_term_by( 'slug', $r['area'], 'cabwa_area' );
+	$flags  = cabwa_flag_rules();
+	$region = array( 'statewide' => 'All of WA' ) + cabwa_regions();
+	$parts  = array();
+	if ( $r['regions'] ) {
+		$parts[] = 'covers ' . implode( ', ', array_map( static fn( $k ) => $region[ $k ] ?? $k, $r['regions'] ) );
+	}
+	foreach ( $r['flags'] as $f ) {
+		$parts[] = 'also ' . strtolower( $flags[ $f ] ?? $f );
+	}
+	if ( null !== $r['ageMin'] || null !== $r['ageMax'] ) {
+		$parts[] = 'ages ' . ( $r['ageMin'] ?? 0 ) . ( null !== $r['ageMax'] ? ' to ' . $r['ageMax'] : ' and over' );
+	}
+	if ( $r['note'] ) {
+		$parts[] = $r['note'];
+	}
+	return ( $term ? $term->name : $r['area'] ) . ': ' . ( $parts ? implode( '; ', $parts ) : 'no changes' );
 }

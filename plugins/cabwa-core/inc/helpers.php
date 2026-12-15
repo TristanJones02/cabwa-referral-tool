@@ -268,6 +268,7 @@ function cabwa_org_data( int $id, bool $staff = false ): array {
 			'ageMax'          => '' === $meta( 'rule_age_max' ) ? null : (int) $meta( 'rule_age_max' ),
 			'other'           => (string) $meta( 'rule_other' ),
 		),
+		'areaRules'   => cabwa_clean_area_rules( $meta( 'area_rules' ) ),
 		'status'      => cabwa_effective_status( $id ),
 	);
 	// The number to show when there is room for one: a line for the whole

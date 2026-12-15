@@ -2019,6 +2019,14 @@
     "hours": [],
     "note": ""
    }
+  ],
+  "area_rules": [
+   {
+    "area": "wills-estates",
+    "flags": [
+     "low_income"
+    ]
+   }
   ]
  },
  {

@@ -54,7 +54,7 @@ function init( root ) {
 		if ( s.topic in NO_SERVICE ) return 'info';
 		if ( ! s.path ) return 'path';
 		if ( s.path === 'info' ) return 'info';
-		if ( ! s.asked && questionsFor( candidates( s ) ).size ) return 'questions';
+		if ( ! s.asked && questionsFor( candidates( s ), s.area, s.topic ).size ) return 'questions';
 		return 'results';
 	}
 
@@ -289,7 +289,7 @@ function init( root ) {
 	}
 
 	function viewQuestions( s ) {
-		const need = questionsFor( candidates( s ) );
+		const need = questionsFor( candidates( s ), s.area, s.topic );
 		const qs = QUESTION_KEYS.filter( ( k ) => need.has( k ) );
 		return `<h2>A few questions about you</h2>
 			<p class="cab-lead">Some services only help certain people. Your answers just pick the right ones and are not saved or sent anywhere. Every question has a way not to answer.</p>
@@ -317,7 +317,7 @@ function init( root ) {
 		if ( area?.topics.length ) items.push( { name: 'Narrowed to', value: s.topic === 'any' ? 'Something else, or not sure' : topicLabel[ s.topic ], step: 'topic' } );
 		if ( ! ( s.topic in NO_SERVICE ) ) items.push( { name: 'What would help', value: s.path === 'info' ? 'Read about it myself' : 'Find someone to help me', step: 'path' } );
 		if ( s.path === 'refer' ) {
-			const asked = questionsFor( candidates( s ) );
+			const asked = questionsFor( candidates( s ), s.area, s.topic );
 			QUESTION_KEYS.filter( ( k ) => asked.has( k ) ).forEach( ( k ) => {
 				const v = s.answers[ k ];
 				const q = data.questions[ k ];
@@ -357,7 +357,7 @@ function init( root ) {
 	function viewResults( s ) {
 		const topic = s.topic === 'any' ? '' : s.topic;
 		const r = rank( data.orgs, { area: s.area, topic, answers: s.answers, regionLabels: data.regions, near: nearTo( s.place ) } );
-		const asked = questionsFor( candidates( s ) ).size > 0;
+		const asked = questionsFor( candidates( s ), s.area, s.topic ).size > 0;
 		track( s, r.best ? { result: 'org', orgs: [ r.best.org.id ] } : { result: 'none' } );
 		let html = `<h2>Where to go</h2>${ summaryLine( s ) }`;
 

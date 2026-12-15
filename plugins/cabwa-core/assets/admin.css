@@ -197,6 +197,10 @@
 .cabwa-field > label, .cabwa-field legend { display: block; font-weight: 600; margin-bottom: 4px; }
 .cabwa-field fieldset label { display: inline-block; margin: 2px 14px 2px 0; }
 .cabwa-field .description { margin-top: 4px; }
+.cabwa-area-rules { margin: 0 0 10px; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 4px; }
+.cabwa-area-rules__h { margin: 10px 0 2px; font-weight: 600; }
+.cabwa-area-rules__ages label, .cabwa-area-rules__note { display: inline-block; margin-top: 8px; }
+.cabwa-area-rules__note { display: block; }
 .cabwa-rows__grid { display: grid; gap: 6px; }
 .cabwa-rows__grid > p { margin: 2px 0 0; }
 .cabwa-rows__line { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 8px; align-items: end; }

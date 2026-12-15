@@ -7,7 +7,7 @@
  * The printout list, its notes and marked words live in sessionStorage, so
  * they survive a reload but not closing the tab on a shared computer.
  */
-import { rank, eligibility, textMatch, questionsFor, placeName, makeNear, addRules, setAgeBands, NO_SERVICE } from 'cabwa-match';
+import { rank, eligibility, textMatch, questionsFor, placeName, makeNear, addRules, setAgeBands, NO_SERVICE, rulesFor } from 'cabwa-match';
 import { esc, icon, orgCard, orgLogo, resourceItem } from 'cabwa-render';
 import { combo } from 'cabwa-combo';
 import { makeUnderstander } from 'cabwa-understand';
@@ -402,7 +402,7 @@ function init( host ) {
 
 	// Picking the family violence area already answers that question.
 	const withArea = ( a ) => ( state.area === 'family-violence' && ! ( 'family_violence' in a ) ? { ...a, family_violence: 'yes' } : a );
-	const fitsClient = ( o, answers = state.answers ) => eligibility( o, withArea( answers ), data.regions ).state !== 'no';
+	const fitsClient = ( o, answers = state.answers ) => eligibility( o, withArea( answers ), data.regions, state.area, state.topic ).state !== 'no';
 
 	let hiddenCount = 0; // services the client can't use, left out by the hide toggle
 
@@ -502,7 +502,7 @@ function init( host ) {
 		if ( ! state.area || state.topic in NO_SERVICE ) return null;
 		const shown = pool().filter( ( o ) => fitsClient( o ) );
 		let best = null;
-		for ( const k of questionsFor( shown ) ) {
+		for ( const k of questionsFor( shown, state.area, state.topic ) ) {
 			if ( k in withArea( state.answers ) || state.skipped.includes( k ) ) continue;
 			const opts = Object.keys( data.questions[ k ].options ).filter( ( v ) => v !== 'skip' );
 			// Average number of services each answer would rule out.
@@ -581,7 +581,7 @@ function init( host ) {
 		...Object.fromEntries( Object.entries( data.criteria || {} ).map( ( [ k, c ] ) => [ k, c.short ] ) ) };
 	function rowSub( o ) {
 		const towns = [ ...new Set( o.locations.filter( ( l ) => l.kind === 'office' ).map( ( l ) => l.town || l.name ) ) ];
-		const r = o.rules || {};
+		const r = rulesFor( o, state.area, state.topic );
 		const regions = ( r.regions || [] ).includes( 'statewide' ) ? [ 'Statewide' ] : ( r.regions || [] ).map( ( k ) => data.regions[ k ]?.replace( / \(.*\)$/, '' ) ).filter( Boolean );
 		const who = Object.keys( FOR ).filter( ( k ) => r[ k ] ).map( ( k ) => FOR[ k ] );
 		if ( r.ageMin || r.ageMax ) who.push( r.ageMax ? `aged ${ r.ageMin || 0 } to ${ r.ageMax }` : `aged ${ r.ageMin }+` );
@@ -645,7 +645,7 @@ function init( host ) {
 			return;
 		}
 		const o = byId[ state.open ];
-		const elig = Object.keys( state.answers ).length ? eligibility( o, withArea( state.answers ), data.regions ) : null;
+		const elig = Object.keys( state.answers ).length ? eligibility( o, withArea( state.answers ), data.regions, state.area, state.topic ) : null;
 		sheet.hidden = false;
 		app.classList.add( 'has-sheet' );
 		sheet.innerHTML = `<div class="cab-sheet__bar">

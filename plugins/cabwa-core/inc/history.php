@@ -40,6 +40,8 @@ function cabwa_field_text( array $field, $raw ): string {
 				$out[] = implode( "\n", array_merge( array( ( 'outreach' === $l['kind'] ? 'Visits: ' : 'Office: ' ) . $l['name'] ), cabwa_location_text_lines( $l ) ) );
 			}
 			return implode( "\n\n", $out );
+		case 'area_rules':
+			return implode( "\n", array_map( 'cabwa_area_rules_text', cabwa_clean_area_rules( $raw ) ) );
 		default:
 			// Browsers send textarea lines as \r\n; stored text may have \n. Same words, same text.
 			return trim( str_replace( "\r\n", "\n", (string) $raw ) );

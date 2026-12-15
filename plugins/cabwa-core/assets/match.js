@@ -46,62 +46,83 @@ export function relevance( org, area, topic ) {
 	return 0;
 }
 
-function regionApplies( org ) {
-	const r = org.rules.regions;
-	return r.length > 0 && ! r.includes( 'statewide' );
+/**
+ * The organisation's rules for this legal area or topic. A listing can set
+ * different rules for one area (org.areaRules): its areas replace the
+ * organisation's, its ages replace theirs, and its yes/no rules are added on
+ * top. A topic's own rules apply after its area's.
+ */
+export function rulesFor( org, area = '', topic = '' ) {
+	const extra = ( org.areaRules || [] ).filter( ( x ) => x.area && ( x.area === area || x.area === topic ) )
+		.sort( ( a, b ) => ( a.area === topic ) - ( b.area === topic ) );
+	if ( ! extra.length ) return org.rules;
+	const rules = { ...org.rules };
+	for ( const x of extra ) {
+		if ( x.regions.length ) rules.regions = x.regions;
+		if ( x.ageMin !== null || x.ageMax !== null ) [ rules.ageMin, rules.ageMax ] = [ x.ageMin, x.ageMax ];
+		x.flags.forEach( ( f ) => ( rules[ f ] = true ) );
+		if ( x.note ) rules.other = [ rules.other, x.note ].filter( Boolean ).join( ' ' );
+	}
+	return rules;
 }
 
-function ageApplies( org ) {
-	return org.rules.ageMin !== null || org.rules.ageMax !== null;
+function regionApplies( rules ) {
+	return rules.regions.length > 0 && ! rules.regions.includes( 'statewide' );
+}
+
+function ageApplies( rules ) {
+	return rules.ageMin !== null || rules.ageMax !== null;
 }
 
 /**
  * Checks every rule against the answers.
  * @return {{state:'yes'|'maybe'|'no', unmet:string[], unsure:string[], fits:number}}
  */
-export function eligibility( org, answers, regionLabels = {} ) {
+export function eligibility( org, answers, regionLabels = {}, area = '', topic = '' ) {
+	const rules = rulesFor( org, area, topic );
 	const unmet = [];
 	const unsure = [];
 	let fits = 0;
 
-	if ( regionApplies( org ) ) {
-		const where = org.rules.regions.map( ( k ) => regionLabels[ k ] || k ).join( ', ' );
+	if ( regionApplies( rules ) ) {
+		const where = rules.regions.map( ( k ) => regionLabels[ k ] || k ).join( ', ' );
 		if ( ! known( answers.region ) ) unsure.push( 'Covers ' + where );
-		else if ( org.rules.regions.includes( answers.region ) ) fits++;
+		else if ( rules.regions.includes( answers.region ) ) fits++;
 		else unmet.push( 'Only covers ' + where );
 	}
 	for ( const [ rule, def ] of Object.entries( FLAG_RULES ) ) {
-		if ( ! org.rules[ rule ] ) continue;
+		if ( ! rules[ rule ] ) continue;
 		const a = answers[ def.question ];
 		if ( ! known( a ) ) unsure.push( def.label );
 		else if ( def.match.includes( a ) ) fits++;
 		else unmet.push( def.label );
 	}
-	if ( ageApplies( org ) ) {
-		const min = org.rules.ageMin ?? 0;
-		const max = org.rules.ageMax ?? 120;
-		const label = org.rules.ageMax !== null && org.rules.ageMin !== null
+	if ( ageApplies( rules ) ) {
+		const min = rules.ageMin ?? 0;
+		const max = rules.ageMax ?? 120;
+		const label = rules.ageMax !== null && rules.ageMin !== null
 			? `Ages ${ min } to ${ max }`
-			: org.rules.ageMax !== null ? `Up to age ${ max }` : `Age ${ min } and over`;
+			: rules.ageMax !== null ? `Up to age ${ max }` : `Age ${ min } and over`;
 		const band = AGE_BANDS[ answers.age ];
 		if ( ! band ) unsure.push( label );
 		else if ( band[ 1 ] >= min && band[ 0 ] <= max ) fits++;
 		else unmet.push( label );
 	}
-	if ( org.rules.other ) unsure.push( org.rules.other );
+	if ( rules.other ) unsure.push( rules.other );
 
 	const state = unmet.length ? 'no' : unsure.length ? 'maybe' : 'yes';
 	return { state, unmet, unsure, fits };
 }
 
 /** Which questions could change these results. */
-export function questionsFor( orgs ) {
+export function questionsFor( orgs, area = '', topic = '' ) {
 	const need = new Set();
 	for ( const org of orgs ) {
-		if ( regionApplies( org ) ) need.add( 'region' );
-		if ( ageApplies( org ) ) need.add( 'age' );
+		const rules = rulesFor( org, area, topic );
+		if ( regionApplies( rules ) ) need.add( 'region' );
+		if ( ageApplies( rules ) ) need.add( 'age' );
 		for ( const [ rule, def ] of Object.entries( FLAG_RULES ) ) {
-			if ( org.rules[ rule ] ) need.add( def.question );
+			if ( rules[ rule ] ) need.add( def.question );
 		}
 	}
 	return need;
@@ -114,7 +135,7 @@ export function questionsFor( orgs ) {
  */
 export function rank( orgs, { area, topic, answers, regionLabels, near = null } ) {
 	const scored = orgs
-		.map( ( org ) => ( { org, rel: relevance( org, area, topic ), elig: eligibility( org, answers, regionLabels ) } ) )
+		.map( ( org ) => ( { org, rel: relevance( org, area, topic ), elig: eligibility( org, answers, regionLabels, area, topic ) } ) )
 		.filter( ( s ) => s.rel > 0 || ( ! area && ! topic ) );
 
 	const stateOrder = { yes: 0, maybe: 1, no: 2 };
