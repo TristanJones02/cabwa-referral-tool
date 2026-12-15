@@ -125,6 +125,9 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 
 		<?php if ( $cards ) : ?>
 			<?php echo cabwa_contact_cards( $org, $staff, $hours ); // phpcs:ignore ?>
+			<?php if ( $org['excludes'] ) : // on the page, before anyone calls ?>
+				<p class="cab-excludes cab-excludes--top"><?php echo cabwa_icon( 'info' ); // phpcs:ignore ?><span><strong>Please note:</strong> <?php echo esc_html( implode( ' ', $org['excludes'] ) ); ?></span></p>
+			<?php endif; ?>
 		<?php else : ?>
 		<div class="cab-org__contact">
 			<?php if ( $org['referralOnly'] ) : ?>
@@ -193,7 +196,7 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 		}
 		?>
 
-		<?php if ( $org['excludes'] ) : ?>
+		<?php if ( $org['excludes'] && ! $cards ) : ?>
 			<p class="cab-excludes"><strong>Please note:</strong> <?php echo esc_html( implode( ' ', $org['excludes'] ) ); ?></p>
 		<?php endif; ?>
 

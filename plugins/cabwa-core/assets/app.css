@@ -250,6 +250,9 @@
 .cab-org--card .cab-phones--offices { display: grid; }
 .cab-phone__num { white-space: nowrap; }
 .cab-excludes { margin: 0; font-size: 15px; padding: 10px 12px; border-left: 3px solid var(--c-control); background: var(--c-bg); }
+.cab-excludes--top { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border: 0; border-radius: var(--r-md); background: var(--c-warn-bg); color: var(--c-warn-fg); font-size: 16px; }
+.cab-excludes--top svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.cab-org--page .cab-place__note { color: var(--c-ink); font-size: 15px; }
 .cab-org__more { display: grid; gap: 12px; font-size: 15px; }
 .cab-org__more h4 { margin: 0 0 4px; font-size: 16px; }
 .cab-org__more p { margin: 0; }
