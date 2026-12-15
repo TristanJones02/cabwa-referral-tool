@@ -26,7 +26,8 @@ function cabwa_register_content_model(): void {
 
 	register_post_type(
 		'cabwa_org',
-		$common + array(
+		// Its own settings first: with +, the left side wins, so 'supports' keeps the logo.
+		array(
 			'public'        => true,
 			'has_archive'   => false,
 			// The featured image is the organisation's logo: a small square, shown beside its name.
@@ -40,7 +41,7 @@ function cabwa_register_content_model(): void {
 			'menu_icon'     => 'dashicons-building',
 			'menu_position' => 5,
 			'rewrite'       => array( 'slug' => 'organisations', 'with_front' => false ),
-		)
+		) + $common
 	);
 
 	register_post_type(
