@@ -263,5 +263,15 @@
    "tenancy-housing",
    "eviction"
   ]
+ },
+ {
+  "title": "Renting a home: rights and responsibilities",
+  "url": "https://www.consumerprotection.wa.gov.au/renting-home",
+  "publisher": "Consumer Protection WA",
+  "summary": "The WA government's guide to renting for tenants and landlords: leases, bonds, rent, repairs, entry and ending a tenancy.",
+  "areas": [
+   "tenancy-housing",
+   "landlord"
+  ]
  }
 ]

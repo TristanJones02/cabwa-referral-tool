@@ -45,6 +45,7 @@ function cabwa_area_vocab(): array {
 				'eviction'          => 'Eviction or termination',
 				'repairs'           => 'Repairs',
 				'homelessness'      => 'Homelessness',
+				'landlord'          => 'I am a landlord or property owner',
 			),
 		),
 		'criminal'                  => array(
