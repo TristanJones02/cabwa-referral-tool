@@ -197,11 +197,10 @@
 .cabwa-field > label, .cabwa-field legend { display: block; font-weight: 600; margin-bottom: 4px; }
 .cabwa-field fieldset label { display: inline-block; margin: 2px 14px 2px 0; }
 .cabwa-field .description { margin-top: 4px; }
-.cabwa-tabs { margin: 0 0 16px; padding-top: 4px; }
+.cabwa-tabs { margin: 16px 0 20px; }
+.cabwa-tab { margin-bottom: 24px; }
 .cabwa-tabs .nav-tab { position: relative; }
-.cabwa-tabs .nav-tab-active, .cabwa-tabs .nav-tab-active:hover { background: #fff; border-bottom-color: #fff; }
 .cabwa-tabs .nav-tab.is-changed::after { content: ""; position: absolute; top: 6px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #2271b1; }
-#cabwa-listing .inside { margin-top: 0; }
 .cabwa-ar__sum { display: flex; gap: 12px; align-items: baseline; margin: 0 0 8px; }
 .cabwa-ar__sum span { flex: 1; }
 .cabwa-area-rules { margin: 0 0 10px; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 4px; }

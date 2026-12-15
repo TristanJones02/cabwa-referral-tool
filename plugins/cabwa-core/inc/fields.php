@@ -153,7 +153,8 @@ add_action(
 		$used   = array_unique( array_column( cabwa_fields( $post_type ), 'group' ) );
 		$groups = array_intersect_key( cabwa_field_groups(), array_flip( $used ) );
 		if ( count( $groups ) > 1 ) {
-			add_meta_box( 'cabwa-listing', 'Listing', 'cabwa_render_tabs', $post_type, 'normal', 'high', array( 'groups' => $groups ) );
+			// Tabs sit straight under the title, not in a box (edit_form_after_title below).
+			add_action( 'edit_form_after_title', static fn( WP_Post $post ) => cabwa_render_tabs( $post, array( 'args' => array( 'groups' => $groups ) ) ) );
 		} else {
 			add_meta_box( 'cabwa-' . key( $groups ), current( $groups ), 'cabwa_render_meta_box', $post_type, 'normal', 'high', array( 'group' => key( $groups ) ) );
 		}
