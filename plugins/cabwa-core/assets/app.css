@@ -226,9 +226,9 @@
 
 /* Offices and visited places: a table, one row each (render.php). Rows stack on narrow cards. */
 .cab-places h4 { margin: 0 0 8px; font-size: 16px; }
-.cab-places__table { container-type: inline-size; border: 1px solid var(--c-line); border-radius: var(--r-md); overflow: hidden; font-size: 15px; }
+.cab-places__table { container-type: inline-size; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); overflow: hidden; font-size: 15px; }
 .cab-places__head, .cab-place { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1.5fr); gap: 4px 20px; padding: 12px 16px; }
-.cab-places__head { padding-block: 8px; background: var(--c-bg); color: var(--c-muted); font-size: 14px; font-weight: 700; }
+.cab-places__head { padding-block: 8px; background: var(--c-surface); color: var(--c-muted); font-size: 14px; font-weight: 700; }
 .cab-place + .cab-place, .cab-places__head + .cab-place { border-top: 1px solid var(--c-line); }
 .cab-place p { margin: 0; }
 .cab-place__where { display: grid; gap: 2px; align-content: start; }
