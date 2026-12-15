@@ -311,7 +311,8 @@
 .cab-way__h svg { width: 20px; height: 20px; color: var(--c-blue); }
 .cab-way p, .cab-way ul { margin: 0; }
 .cab-way .cab-phones { gap: 6px; }
-.cab-way .cab-phones .is-first .cab-phone__num { font-size: 24px; }
+.cab-way .cab-phones .is-first .cab-phone__num { font: inherit; }
+.cab-way .cab-phone__num a { font-weight: inherit; color: var(--c-blue); text-decoration-color: currentColor; }
 .cab-way .cab-links { display: grid; gap: 6px; overflow-wrap: anywhere; }
 .cab-way .cab-hours + p { margin-top: 4px; }
 .cab-ways .cab-org__how { margin: 0; color: var(--c-muted); }
