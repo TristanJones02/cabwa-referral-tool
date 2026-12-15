@@ -195,7 +195,8 @@
 @media (max-width: 782px) { .cabwa-preview__row { grid-template-columns: 1fr; gap: 2px; } .cabwa-modal__body { padding: 16px; } }
 .cabwa-fields { display: grid; gap: 16px; max-width: 760px; }
 .cabwa-field > label, .cabwa-field legend { display: block; font-weight: 600; margin-bottom: 4px; }
-.cabwa-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; max-width: 760px; }
+.cabwa-checks { max-width: 760px; table-layout: fixed; }
+.cabwa-checks td { padding: 6px 10px; vertical-align: top; }
 .cabwa-checks label { display: flex; gap: 6px; align-items: flex-start; }
 .cabwa-checks input { margin-top: 2px; }
 .cabwa-field .description { margin-top: 4px; }

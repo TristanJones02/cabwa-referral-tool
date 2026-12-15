@@ -198,11 +198,7 @@ function cabwa_render_meta_box( WP_Post $post, array $box ): void {
 		if ( 'checkbox' === $field['type'] ) {
 			printf( '<label><input type="checkbox" name="%s" value="1"%s> %s</label>', esc_attr( $name ), checked( (bool) $value, true, false ), esc_html( $field['label'] ) );
 		} elseif ( 'checkboxes' === $field['type'] ) {
-			printf( '<fieldset><legend>%s</legend><div class="cabwa-checks">', esc_html( $field['label'] ) );
-			foreach ( $field['options'] as $opt => $label ) {
-				printf( '<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>', esc_attr( $name ), esc_attr( $opt ), checked( in_array( $opt, (array) $value, true ), true, false ), esc_html( $label ) );
-			}
-			echo '</div></fieldset>';
+			printf( '<fieldset><legend>%s</legend>%s</fieldset>', esc_html( $field['label'] ), cabwa_check_table( $name, $field['options'], (array) $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		} else {
 			printf( '<label for="%s">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );
 			switch ( $field['type'] ) {
@@ -342,15 +338,8 @@ function cabwa_render_area_rules( string $name, array $rows ): void {
 			}
 		}
 		echo '</select></label>';
-		echo '<p class="cabwa-area-rules__h">Areas they cover for it</p><div class="cabwa-checks">';
-		foreach ( $regions as $k => $label ) {
-			printf( '<label><input type="checkbox" name="%s[regions][]" value="%s"%s> %s</label>', esc_attr( $n ), esc_attr( $k ), checked( in_array( $k, $r['regions'], true ), true, false ), esc_html( $label ) );
-		}
-		echo '</div><p class="cabwa-area-rules__h">Also only</p><div class="cabwa-checks">';
-		foreach ( $flags as $k => $label ) {
-			printf( '<label><input type="checkbox" name="%s[flags][]" value="%s"%s> %s</label>', esc_attr( $n ), esc_attr( $k ), checked( in_array( $k, $r['flags'], true ), true, false ), esc_html( preg_replace( '/^Only /', '', $label ) ) );
-		}
-		echo '</div>';
+		echo '<p class="cabwa-area-rules__h">Areas they cover for it</p>' . cabwa_check_table( $n . '[regions]', $regions, $r['regions'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+		echo '<p class="cabwa-area-rules__h">Also only for</p>' . cabwa_check_table( $n . '[flags]', array_map( static fn( $l ) => ucfirst( preg_replace( '/^Only /', '', $l ) ), $flags ), $r['flags'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		printf(
 			'<p class="cabwa-area-rules__ages"><label>Youngest age <input type="number" min="0" class="small-text" name="%1$s[ageMin]" value="%2$s"> years</label><label>Oldest age <input type="number" min="0" class="small-text" name="%1$s[ageMax]" value="%3$s"> years</label></p><label class="cabwa-area-rules__note">Other conditions for it <input type="text" class="widefat" name="%1$s[note]" value="%4$s"></label>',
 			esc_attr( $n ),
@@ -382,4 +371,14 @@ function cabwa_area_rules_text( array $r ): string {
 		$parts[] = $r['note'];
 	}
 	return ( $term ? $term->name : $r['area'] ) . ': ' . ( $parts ? implode( '; ', $parts ) : 'no changes' );
+}
+
+/** Checkboxes as a bordered table, three to a row. $options: value => label. */
+function cabwa_check_table( string $name, array $options, array $checked ): string {
+	$cells = array();
+	foreach ( $options as $value => $label ) {
+		$cells[] = sprintf( '<td><label><input type="checkbox" name="%s[]" value="%s"%s> %s</label></td>', esc_attr( $name ), esc_attr( $value ), checked( in_array( $value, $checked, true ), true, false ), esc_html( $label ) );
+	}
+	$rows = array_chunk( $cells, 3 );
+	return '<table class="widefat striped cabwa-checks"><tbody>' . implode( '', array_map( static fn( $r ) => '<tr>' . implode( '', $r ) . str_repeat( '<td></td>', 3 - count( $r ) ) . '</tr>', $rows ) ) . '</tbody></table>';
 }
