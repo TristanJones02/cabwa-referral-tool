@@ -292,11 +292,18 @@
 .cab-org--page .cab-org__name { margin: 0; font-size: clamp(28px, 4vw, 40px); }
 .cab-org--page .cab-org__formerly { margin: 2px 0 0; }
 .cab-org--page .cab-org__summary { max-width: 70ch; font-size: 17px; }
-/* Contact details as one panel; then offices, then who and what, each under a rule. */
-.cab-org--page .cab-org__contact { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 32px; padding: 18px 20px; border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); }
-.cab-org--page .cab-phones .is-first .cab-phone__num { font-size: 28px; }
-.cab-org--page .cab-org__contact .cab-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
-.cab-org--page .cab-org__contact .cab-org__how { flex-basis: 100%; margin: 0; }
+/* Contact details as cards: Call, Email and web, Visit. Then offices, then who and what, each under a rule. */
+.cab-ways { display: grid; gap: 12px; }
+.cab-ways__cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cab-way { display: grid; gap: 8px; align-content: start; padding: 16px 18px; border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); font-size: 15px; }
+.cab-way__h { display: flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 17px; }
+.cab-way__h svg { width: 20px; height: 20px; color: var(--c-blue); }
+.cab-way p, .cab-way ul { margin: 0; }
+.cab-way .cab-phones { gap: 6px; }
+.cab-way .cab-phones .is-first .cab-phone__num { font-size: 24px; }
+.cab-way .cab-links { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.cab-card-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.cab-ways .cab-org__how { margin: 0; color: var(--c-muted); }
 .cab-org--page > .cab-places, .cab-org--page > .cab-org__more { padding-top: 20px; border-top: 1px solid var(--c-line); }
 .cab-org--page > .cab-places + .cab-places { border-top: 0; padding-top: 0; }
 .cab-org--page .cab-places h4, .cab-org--page .cab-org__more h4 { font-size: 19px; }

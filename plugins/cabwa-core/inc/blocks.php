@@ -122,7 +122,7 @@ function cabwa_render_org_detail_block(): string {
 		. str_replace(
 			array( 'class="cab-org"', '<header class="cab-org__head">' ),
 			array( 'class="cab-org cab-org--page"', '<header class="cab-org__head">' . ( $org['logo'] ? '<img class="cab-logo" src="' . esc_url( $org['logo'] ) . '" alt="" width="128" height="128">' : '' ) ),
-			cabwa_render_org( $org, array( 'heading' => 'h1', 'link' => false ) )
+			cabwa_render_org( $org, array( 'heading' => 'h1', 'link' => false, 'cards' => true ) )
 		)
 		. '</div>';
 }

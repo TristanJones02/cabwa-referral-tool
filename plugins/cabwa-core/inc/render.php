@@ -74,10 +74,12 @@ function cabwa_places_html( array $locs, string $title, string $first, string $c
 
 /**
  * @param array $org  cabwa_org_data()
- * @param array $opts heading: h2|h3, link: link the name to the page
+ * @param array $opts heading: h2|h3, link: link the name to the page,
+ *                    cards: the organisation's own page, contact details as Call / Email / Visit cards
  */
 function cabwa_render_org( array $org, array $opts = array() ): string {
-	$opts  = wp_parse_args( $opts, array( 'heading' => 'h3', 'link' => true ) );
+	$opts  = wp_parse_args( $opts, array( 'heading' => 'h3', 'link' => true, 'cards' => false ) );
+	$cards = (bool) $opts['cards'];
 	$h     = in_array( $opts['heading'], array( 'h1', 'h2', 'h3' ), true ) ? $opts['heading'] : 'h3';
 	$staff = array_key_exists( 'staffNotes', $org );
 
@@ -121,6 +123,9 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 
 		<div class="cab-org__check" data-slot="check"></div>
 
+		<?php if ( $cards ) : ?>
+			<?php echo cabwa_contact_cards( $org, $staff ); // phpcs:ignore ?>
+		<?php else : ?>
 		<div class="cab-org__contact">
 			<?php if ( $org['referralOnly'] ) : ?>
 				<p class="cab-referral-only"><?php echo cabwa_icon( 'info' ); // phpcs:ignore ?><span><?php echo esc_html( $org['referralOnly'] ); ?></span></p>
@@ -149,12 +154,14 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 				</ul>
 			<?php endif; ?>
 		</div>
+		<?php endif; ?>
 
 		<dl class="cab-facts">
 			<?php if ( $org['fees'] ) : ?>
 				<div class="cab-fact cab-fact--fees<?php echo strlen( $org['fees'] ) > 90 ? ' cab-fact--wide' : ''; ?>"><?php echo cabwa_icon( 'doc' ); // phpcs:ignore ?><dt>Cost</dt><dd><?php echo esc_html( $org['fees'] ); ?></dd></div>
 			<?php endif; ?>
-			<?php if ( $one && cabwa_address_lines( $one ) ) : ?>
+			<?php if ( $cards ) : // the Visit card has the address and the places visited ?>
+			<?php elseif ( $one && cabwa_address_lines( $one ) ) : ?>
 				<div class="cab-fact cab-fact--more"><?php echo cabwa_icon( 'pin' ); // phpcs:ignore ?><dt>Address</dt><dd><?php echo implode( '<br>', array_map( 'esc_html', cabwa_address_lines( $one ) ) ); // phpcs:ignore ?><?php echo $one['note'] ? '<span class="cab-place__note">' . esc_html( $one['note'] ) . '</span>' : ''; ?></dd></div>
 			<?php elseif ( $one && $one['note'] ) : ?>
 				<div class="cab-fact cab-fact--more"><?php echo cabwa_icon( 'info' ); // phpcs:ignore ?><dt>Note</dt><dd><?php echo esc_html( $one['note'] ); ?></dd></div>
@@ -162,14 +169,14 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 			<?php if ( $hours ) : ?>
 				<div class="cab-fact cab-fact--more"><?php echo cabwa_icon( 'clock' ); // phpcs:ignore ?><dt>Hours</dt><dd><?php echo cabwa_hours_html( $hours ); // phpcs:ignore ?></dd></div>
 			<?php endif; ?>
-			<?php if ( $visits && ! $visit_detail ) : ?>
+			<?php if ( $visits && ! $visit_detail && ! $cards ) : ?>
 				<div class="cab-fact cab-fact--more"><?php echo cabwa_icon( 'pin' ); // phpcs:ignore ?><dt>Also visits</dt><dd><?php echo esc_html( implode( ', ', array_map( static fn( $v ) => $v['name'] . ( $v['note'] ? ' (' . $v['note'] . ')' : '' ), $visits ) ) ); ?></dd></div>
 			<?php endif; ?>
 		</dl>
 
 		<?php
 		if ( count( $offices ) > 1 ) {
-			echo cabwa_places_html( $offices, 'Offices', 'Office' ); // phpcs:ignore
+			echo str_replace( '<section class="cab-places', '<section id="offices" class="cab-places', cabwa_places_html( $offices, 'Offices', 'Office' ) ); // phpcs:ignore
 		}
 		if ( $visit_detail ) {
 			echo cabwa_places_html( $visits, 'Other locations', 'Where', 'cab-places--visits' ); // phpcs:ignore
@@ -210,6 +217,75 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 	</article>
 	<?php
 	return (string) ob_get_clean();
+}
+
+/**
+ * The organisation page's contact details as up to three cards: Call (every
+ * number, each office's named), Email and web, Visit (offices and places they
+ * go). A card shows only when it has something in it.
+ */
+function cabwa_contact_cards( array $org, bool $staff ): string {
+	$offices = array_values( array_filter( $org['locations'], static fn( $l ) => 'office' === $l['kind'] ) );
+	$visits  = array_values( array_filter( $org['locations'], static fn( $l ) => 'outreach' === $l['kind'] ) );
+	$many    = count( $offices ) > 1;
+	$phones  = $org['phones'];
+	foreach ( $offices as $o ) {
+		foreach ( $o['phones'] as $p ) {
+			$phones[] = array( 'label' => $many ? trim( $o['name'] . ( $p['label'] ? ', ' . $p['label'] : '' ) ) : $p['label'] ) + $p;
+		}
+	}
+	$cards = array();
+	if ( $phones || ( $staff && $org['staffPhone'] ) ) {
+		$body = cabwa_phones_html( $phones );
+		if ( $staff && $org['staffPhone'] ) {
+			$body .= '<p class="cab-staff-line">' . cabwa_icon( 'lock' ) . '<span><span class="cab-phone__label">Direct referral line, staff only</span> ' . esc_html( $org['staffPhone'] ) . '</span></p>';
+		}
+		$cards[] = array( 'phone', 'Call', $body );
+	}
+	if ( $org['emails'] || $org['websites'] || $org['intakeForm'] ) {
+		$body = '<ul class="cab-links">';
+		foreach ( $org['emails'] as $m ) {
+			$body .= '<li>' . cabwa_icon( 'mail' ) . '<a href="mailto:' . esc_attr( $m ) . '">' . esc_html( $m ) . '</a></li>';
+		}
+		foreach ( $org['websites'] as $w ) {
+			$body .= '<li>' . cabwa_icon( 'web' ) . '<a href="' . esc_url( cabwa_web_url( $w ) ) . '" target="_blank" rel="noopener">' . esc_html( $w ) . '<span class="screen-reader-text"> (opens in a new tab)</span></a></li>';
+		}
+		if ( $org['intakeForm'] ) {
+			$body .= '<li>' . cabwa_icon( 'doc' ) . '<a href="' . esc_url( $org['intakeForm'] ) . '" target="_blank" rel="noopener">Ask them to contact you (online form)<span class="screen-reader-text"> (opens in a new tab)</span></a></li>';
+		}
+		$cards[] = array( 'mail', 'Email and web', $body . '</ul>' );
+	}
+	if ( $offices || $visits ) {
+		$body = '';
+		if ( $many ) {
+			$body .= '<ul class="cab-card-list">' . implode( '', array_map( static fn( $o ) => '<li><strong>' . esc_html( $o['name'] ) . '</strong>' . ( cabwa_address_lines( $o ) ? '<br>' . esc_html( implode( ', ', cabwa_address_lines( $o ) ) ) : '' ) . '</li>', $offices ) ) . '</ul>';
+			$body .= '<p><a href="#offices">Hours for each office</a></p>';
+		} elseif ( $offices ) {
+			$o     = $offices[0];
+			$addr  = cabwa_address_lines( $o );
+			$body .= $addr ? '<p>' . implode( '<br>', array_map( 'esc_html', $addr ) ) . '</p>' : '<p>' . esc_html( $o['town'] ?: $o['name'] ) . '</p>';
+			$body .= $o['note'] ? '<p class="cab-place__note">' . esc_html( $o['note'] ) . '</p>' : '';
+		}
+		if ( $visits ) {
+			$body .= '<p><span class="cab-phone__label">Also visits</span> ' . esc_html( implode( ', ', array_column( $visits, 'name' ) ) ) . '</p>';
+		}
+		$cards[] = array( 'pin', $offices ? ( $many ? 'Offices' : 'Office' ) : 'Places they visit', $body );
+	}
+	$out = '<section class="cab-ways" aria-label="How to get in touch">';
+	if ( $org['referralOnly'] ) {
+		$out .= '<p class="cab-referral-only">' . cabwa_icon( 'info' ) . '<span>' . esc_html( $org['referralOnly'] ) . '</span></p>';
+	}
+	if ( $cards ) {
+		$out .= '<div class="cab-ways__cards">';
+		foreach ( $cards as [ $icon, $title, $body ] ) {
+			$out .= '<div class="cab-way"><h2 class="cab-way__h">' . cabwa_icon( $icon ) . esc_html( $title ) . '</h2>' . $body . '</div>';
+		}
+		$out .= '</div>';
+	}
+	if ( $org['contactNote'] ) {
+		$out .= '<p class="cab-org__how">' . esc_html( $org['contactNote'] ) . '</p>';
+	}
+	return $out . '</section>';
 }
 
 /**
