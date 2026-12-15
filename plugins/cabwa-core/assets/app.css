@@ -288,6 +288,7 @@
 .cab-best { container-type: inline-size; }
 
 .cab-org-page { display: grid; gap: 16px; container-type: inline-size; }
+p.cab-back { width: fit-content; max-width: 100%; }
 .cab-back a { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
 .cab-org--page { border: 0; padding: 0; background: none; gap: 20px; }
 .cab-org--page .cab-org__head:has(.cab-logo) { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; }
