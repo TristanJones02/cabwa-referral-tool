@@ -186,8 +186,19 @@ function cabwa_render_meta_box( WP_Post $post, array $box ): void {
 	}
 	echo '<div class="cabwa-fields">';
 	do_action( 'cabwa_before_fields', $post, $group );
+	$flags = 'rules' === $group ? cabwa_flag_rules() : array();
 	foreach ( cabwa_fields( $post->post_type ) as $key => $field ) {
 		if ( $field['group'] !== $group ) {
+			continue;
+		}
+		// The yes/no "Only ..." rules show together as one table, where the first of them sits.
+		if ( $flags && isset( $flags[ substr( $key, 5 ) ] ) && str_starts_with( $key, 'rule_' ) ) {
+			if ( array_key_first( $flags ) === substr( $key, 5 ) ) {
+				$on = array_values( array_filter( array_keys( $flags ), static fn( $f ) => (bool) get_post_meta( $post->ID, 'rule_' . $f, true ) ) );
+				echo '<div class="cabwa-field"><fieldset><legend>Only for</legend>';
+				echo cabwa_check_table( 'cabwa', array_combine( array_map( static fn( $f ) => 'rule_' . $f, array_keys( $flags ) ), array_map( static fn( $l ) => ucfirst( preg_replace( '/^Only /', '', $l ) ), $flags ) ), array_map( static fn( $f ) => 'rule_' . $f, $on ), true ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+				echo '<p class="description">Leave all empty when anyone can use them.</p></fieldset></div>';
+			}
 			continue;
 		}
 		$value = get_post_meta( $post->ID, $key, true );
@@ -373,11 +384,20 @@ function cabwa_area_rules_text( array $r ): string {
 	return ( $term ? $term->name : $r['area'] ) . ': ' . ( $parts ? implode( '; ', $parts ) : 'no changes' );
 }
 
-/** Checkboxes as a bordered table, three to a row. $options: value => label. */
-function cabwa_check_table( string $name, array $options, array $checked ): string {
+/**
+ * Checkboxes as a bordered table, three to a row. $options: value => label.
+ * One list field posts name[] = value; separate yes/no fields ($separate) post name[value] = 1.
+ */
+function cabwa_check_table( string $name, array $options, array $checked, bool $separate = false ): string {
 	$cells = array();
 	foreach ( $options as $value => $label ) {
-		$cells[] = sprintf( '<td><label><input type="checkbox" name="%s[]" value="%s"%s> %s</label></td>', esc_attr( $name ), esc_attr( $value ), checked( in_array( $value, $checked, true ), true, false ), esc_html( $label ) );
+		$cells[] = sprintf(
+			'<td><label><input type="checkbox" name="%s" value="%s"%s> %s</label></td>',
+			esc_attr( $separate ? $name . '[' . $value . ']' : $name . '[]' ),
+			esc_attr( $separate ? '1' : $value ),
+			checked( in_array( $value, $checked, true ), true, false ),
+			esc_html( $label )
+		);
 	}
 	$rows = array_chunk( $cells, 3 );
 	return '<table class="widefat striped cabwa-checks"><tbody>' . implode( '', array_map( static fn( $r ) => '<tr>' . implode( '', $r ) . str_repeat( '<td></td>', 3 - count( $r ) ) . '</tr>', $rows ) ) . '</tbody></table>';
