@@ -1,4 +1,4 @@
-PAGE_BREAK_BEFORE = {'System overview', 'Privacy'}
+PAGE_BREAK_BEFORE = set()  # let sections flow; keep_with_next holds headings, lists and figures together
 import sys, copy, docx
 from docx.shared import Pt, RGBColor, Cm, Emu
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
