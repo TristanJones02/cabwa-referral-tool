@@ -237,7 +237,9 @@
 .cab-place .cab-phones { gap: 2px; }
 .cab-place .cab-phone__num a { font-size: 16px; }
 .cab-places--2 .cab-places__head, .cab-places--2 .cab-place { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr); }
-.cab-places--1 .cab-places__head, .cab-places--1 .cab-place { grid-template-columns: 1fr; }
+.cab-places--1 .cab-place { grid-template-columns: 1fr; }
+.cab-places--1 .cab-places__head { display: none; } /* one column: the section title says it */
+.cab-places--1 .cab-places__head + .cab-place { border-top: 0; }
 .cab-hours td { white-space: nowrap; }
 @container (max-width: 560px) {
 	.cab-places__table .cab-places__head { display: none; }
