@@ -292,7 +292,7 @@ function init( root ) {
 		const need = questionsFor( candidates( s ), s.area, s.topic );
 		const qs = QUESTION_KEYS.filter( ( k ) => need.has( k ) );
 		return `<h2>A few questions about you</h2>
-			<p class="cab-lead">Some services only help certain people. Your answers just pick the right ones and are not saved or sent anywhere. Every question has a way not to answer.</p>
+			<p class="cab-lead">Some services only help certain people. Your answers just pick the right ones and are not linked to you. Every question has a way not to answer.</p>
 			<form class="cab-questions" data-act="questions">
 				${ qs.map( ( k ) => {
 					const q = data.questions[ k ];
@@ -363,7 +363,7 @@ function init( root ) {
 
 		if ( ! r.best ) {
 			html += `<div class="cab-empty"><p>We could not find a service in our list that fits your answers.</p>
-				<p>Call the Citizens Advice Bureau on <a href="tel:${ esc( data.cabwa.tel ) }">${ esc( data.cabwa.phone ) }</a> (${ esc( data.cabwa.hours ) }). A volunteer will help you find the right place.</p></div>`;
+				<p>Call the Citizens Advice Bureau on <a href="tel:${ esc( data.cabwa.tel ) }">${ esc( data.cabwa.phone ) }</a> (${ esc( data.cabwa.hours ) }).</p></div>`;
 		} else {
 			html += `<section class="cab-best" aria-labelledby="cab-best-h"><h3 id="cab-best-h" class="cab-section-title">Best place to start</h3>
 				${ orgCard( r.best.org, { variant: 'best', elig: r.best.elig, why: whyLine( r.best.org, s ) } ) }</section>`;
