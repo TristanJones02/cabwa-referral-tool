@@ -5,7 +5,7 @@
  * All state lives in the address (?area=&topic=&path=&region=...), so Back
  * works, a result can be shared, and a reload keeps your place.
  */
-import { rank, questionsFor, eligibility, relevance, placeName, makeNear, addRules, setAgeBands } from 'cabwa-match';
+import { rank, questionsFor, eligibility, relevance, placeName, makeNear, addRules, setAgeBands, NO_SERVICE } from 'cabwa-match';
 import { esc, icon, orgCard, resourceItem } from 'cabwa-render';
 import { record } from 'cabwa-events';
 
@@ -47,14 +47,11 @@ function init( root ) {
 	// Organisations that cover the chosen area (or topic, when it narrows anything).
 	const candidates = ( s ) => data.orgs.filter( ( o ) => relevance( o, s.area, s.topic ) > 0 );
 
-	// Topics no service in the CLC Chart takes on (every tenancy service is for tenants), so they go straight to reading.
-	const NO_SERVICE = new Set( [ 'landlord' ] );
-
 	function stepOf( s ) {
 		if ( ! s.area ) return 'area';
 		const area = areaBySlug[ s.area ];
 		if ( area && area.topics.length && ! s.topic ) return 'topic';
-		if ( NO_SERVICE.has( s.topic ) ) return 'info';
+		if ( s.topic in NO_SERVICE ) return 'info';
 		if ( ! s.path ) return 'path';
 		if ( s.path === 'info' ) return 'info';
 		if ( ! s.asked && questionsFor( candidates( s ) ).size ) return 'questions';
@@ -112,7 +109,7 @@ function init( root ) {
 		const at = step === 'info' ? 4 : order.indexOf( step );
 		// A finished step is a button back to it.
 		// Reading about it skips the questions, so "About you" is not shown as done.
-		const skipped = ( k ) => step === 'info' && ( k === 'questions' || ( k === 'path' && NO_SERVICE.has( s.topic ) ) );
+		const skipped = ( k ) => step === 'info' && ( k === 'questions' || ( k === 'path' && s.topic in NO_SERVICE ) );
 		return `<ol class="cab-progress">${ order.map( ( k, i ) => i < at && ! skipped( k )
 			? `<li class="is-done"><button type="button" data-act="jump" data-step="${ k }" aria-label="Go back to step ${ i + 1 }, ${ names[ k ] }"><span>${ i + 1 }</span>${ names[ k ] }</button></li>`
 			: `<li${ i === at ? ' aria-current="step"' : '' }><span>${ i + 1 }</span>${ names[ k ] }</li>` ).join( '' ) }</ol>`;
@@ -130,7 +127,7 @@ function init( root ) {
 			case 'topic': return toArea;
 			case 'path': return areaBySlug[ s.area ]?.topics.length ? { to: { area: s.area }, label: 'Choose a different topic' } : toArea;
 			case 'results': return s.asked ? { to: { ...s, asked: false }, label: 'Change my answers' } : toPath;
-			case 'info': return NO_SERVICE.has( s.topic ) ? { to: { area: s.area }, label: 'Choose a different topic' } : toPath;
+			case 'info': return s.topic in NO_SERVICE ? { to: { area: s.area }, label: 'Choose a different topic' } : toPath;
 			case 'questions': return toPath;
 			default: return null;
 		}
@@ -318,7 +315,7 @@ function init( root ) {
 		const area = areaBySlug[ s.area ];
 		const items = [ { name: 'Your problem', value: area?.label, step: 'area' } ];
 		if ( area?.topics.length ) items.push( { name: 'Narrowed to', value: s.topic === 'any' ? 'Something else, or not sure' : topicLabel[ s.topic ], step: 'topic' } );
-		if ( ! NO_SERVICE.has( s.topic ) ) items.push( { name: 'What would help', value: s.path === 'info' ? 'Read about it myself' : 'Find someone to help me', step: 'path' } );
+		if ( ! ( s.topic in NO_SERVICE ) ) items.push( { name: 'What would help', value: s.path === 'info' ? 'Read about it myself' : 'Find someone to help me', step: 'path' } );
 		if ( s.path === 'refer' ) {
 			const asked = questionsFor( candidates( s ) );
 			QUESTION_KEYS.filter( ( k ) => asked.has( k ) ).forEach( ( k ) => {
@@ -395,7 +392,7 @@ function init( root ) {
 	function resourcesFor( s ) {
 		const topic = s.topic === 'any' ? '' : s.topic;
 		return data.resources
-			.map( ( r ) => ( { r, rel: topic && r.areas.includes( topic ) ? 2 : r.areas.includes( s.area ) && ! NO_SERVICE.has( topic ) ? 1 : 0 } ) )
+			.map( ( r ) => ( { r, rel: topic && r.areas.includes( topic ) ? 2 : r.areas.includes( s.area ) && ! ( topic in NO_SERVICE ) ? 1 : 0 } ) )
 			.filter( ( x ) => x.rel > 0 )
 			.sort( ( a, b ) => b.rel - a.rel || a.r.title.localeCompare( b.r.title ) )
 			.map( ( x ) => x.r );
@@ -408,8 +405,8 @@ function init( root ) {
 		html += res.length
 			? `<ul class="cab-resources">${ res.map( resourceItem ).join( '' ) }</ul>`
 			: `<div class="cab-empty"><p>We do not have a fact sheet on this yet.</p></div>`;
-		html += NO_SERVICE.has( s.topic )
-			? `<p class="cab-switch">Community legal centres in WA help tenants, not landlords.</p>`
+		html += s.topic in NO_SERVICE
+			? `<p class="cab-switch">${ esc( NO_SERVICE[ s.topic ] ) }</p>`
 			: `<div class="cab-switch" data-print-hide><p>Would you rather talk to someone?</p><button type="button" class="cab-btn cab-btn--secondary" data-act="path" data-value="refer">Find someone to help me</button></div>`;
 		html += actions();
 		html += `<div class="cab-nav" data-print-hide>${ backButton( s ) }</div>`;

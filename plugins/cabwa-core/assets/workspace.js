@@ -7,8 +7,8 @@
  * The printout list, its notes and marked words live in sessionStorage, so
  * they survive a reload but not closing the tab on a shared computer.
  */
-import { rank, eligibility, textMatch, questionsFor, placeName, makeNear, addRules, setAgeBands } from 'cabwa-match';
-import { esc, icon, orgCard, orgLogo } from 'cabwa-render';
+import { rank, eligibility, textMatch, questionsFor, placeName, makeNear, addRules, setAgeBands, NO_SERVICE } from 'cabwa-match';
+import { esc, icon, orgCard, orgLogo, resourceItem } from 'cabwa-render';
 import { combo } from 'cabwa-combo';
 import { makeUnderstander } from 'cabwa-understand';
 import { modal } from 'cabwa-modal';
@@ -499,7 +499,7 @@ function init( host ) {
 	 * only the services still shown. Null when no answer changes anything.
 	 */
 	function nextQuestion() {
-		if ( ! state.area ) return null;
+		if ( ! state.area || state.topic in NO_SERVICE ) return null;
 		const shown = pool().filter( ( o ) => fitsClient( o ) );
 		let best = null;
 		for ( const k of questionsFor( shown ) ) {
@@ -610,13 +610,19 @@ function init( host ) {
 		const topic = state.topic && data.areas.flatMap( ( a ) => a.topics ).find( ( t ) => t.slug === state.topic );
 		const onTopic = topic ? rs.filter( ( x ) => x.org.areas.includes( topic.slug ) ).length : 0;
 		const divider = topic && onTopic < rs.length
-			? `<p class="cab-ws__divider">${ onTopic ? 'Also' : 'None list' } ${ onTopic ? `cover ${ esc( data.areas.find( ( a ) => a.slug === state.area ).label.toLowerCase() ) } generally` : `${ esc( topic.label.toLowerCase() ) } by name. These cover ${ esc( data.areas.find( ( a ) => a.slug === state.area ).label.toLowerCase() ) } generally` }</p>`
+			? `<p class="cab-ws__divider">${ onTopic ? 'Also' : 'None list' } ${ onTopic ? `cover ${ esc( data.areas.find( ( a ) => a.slug === state.area ).label.toLowerCase() ) } generally` : `"${ esc( topic.label ) }" by name. These cover ${ esc( data.areas.find( ( a ) => a.slug === state.area ).label.toLowerCase() ) } generally` }</p>`
 			: '';
 		const about = aboutClient();
 		const client = $( '[data-client]' );
 		client.hidden = ! about.length;
 		client.textContent = about.length ? `Client: ${ about.join( ', ' ) }` : '';
 		$( '[data-summary]' ).textContent = `${ rs.length } service${ rs.length === 1 ? '' : 's' }${ state.area ? ' for ' + ( data.areas.find( ( a ) => a.slug === state.area )?.label || '' ) : '' }${ state.qFilter ? ` matching "${ state.qFilter }"` : '' }${ answered() ? ', best fit for the client first' : '' }${ hiddenCount ? `. ${ hiddenCount } hidden that the client can't use` : '' }`;
+		if ( topic && topic.slug in NO_SERVICE ) {
+			const res = data.resources.filter( ( r ) => r.areas.includes( topic.slug ) );
+			$( '[data-summary]' ).textContent = `No services for "${ topic.label }"`;
+			list.innerHTML = `<div class="cab-empty"><p>${ esc( NO_SERVICE[ topic.slug ] ) }</p>${ res.length ? `<ul class="cab-resources">${ res.map( resourceItem ).join( '' ) }</ul>` : '' }</div>`;
+			return;
+		}
 		if ( ! rs.length ) {
 			list.innerHTML = `<div class="cab-empty"><p>No services match all of these filters. Remove one above, or call CABWA on ${ esc( data.cabwa.phone ) } to talk it through.</p></div>`;
 			return;

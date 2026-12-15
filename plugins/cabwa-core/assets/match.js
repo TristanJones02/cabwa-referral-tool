@@ -17,6 +17,14 @@ const FLAG_RULES = {
 };
 
 /** Adds the yes/no rules CABWA set up in wp-admin (data.criteria). Call once at start. */
+/**
+ * Topics no service in the CLC Chart takes on, with the line to show instead
+ * of services. Every tenancy service is for tenants, so landlords get reading only.
+ */
+export const NO_SERVICE = {
+	landlord: 'Community legal centres in WA help tenants, not landlords.',
+};
+
 export function addRules( extra = {} ) {
 	Object.assign( FLAG_RULES, extra );
 }
