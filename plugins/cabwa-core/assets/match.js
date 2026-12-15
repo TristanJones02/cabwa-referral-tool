@@ -22,7 +22,7 @@ const FLAG_RULES = {
  * of services. Every tenancy service is for tenants, so landlords get reading only.
  */
 export const NO_SERVICE = {
-	landlord: 'Community legal centres in WA help tenants, not landlords.',
+	landlord: 'None of the services in our list help landlords.',
 };
 
 export function addRules( extra = {} ) {
