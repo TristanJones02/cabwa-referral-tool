@@ -214,11 +214,13 @@
 .cabwa-rows__f { display: grid; gap: 2px; font-size: 12px; color: #50575e; }
 .cabwa-rows__f input, .cabwa-rows__f textarea { width: 100%; }
 .cabwa-rows__f.is-short { max-width: 90px; }
+.cabwa-loc select { min-width: 11em; }
+.cabwa-field input[type="date"] { width: auto; min-width: 11em; }
 .cabwa-loc { display: grid; gap: 8px; margin: 0 0 14px; padding: 10px 14px 14px; border: 1px solid #c3c4c7; border-radius: 4px; background: #f6f7f7; }
 .cabwa-loc legend { font-weight: 600; padding: 0 4px; }
 .cabwa-loc h4 { margin: 6px 0 0; }
 .cabwa-loc__tools { display: flex; gap: 10px; align-items: center; }
-.cabwa-loc__cols { display: grid; grid-template-columns: 1fr 1fr 90px; gap: 8px; }
+.cabwa-loc__cols { display: grid; grid-template-columns: 2fr 1fr 90px; gap: 8px; }
 
 /* Change history box (inc/history.php) */
 .cabwa-history { list-style: none; margin: 0; }

@@ -68,7 +68,7 @@ function cabwa_fields( string $post_type ): array {
 		...cabwa_custom_rule_fields(), // CABWA's own, from Organisations > Eligibility questions (criteria.php)
 		'rule_age_min'     => array( 'label' => 'Youngest age they help', 'type' => 'number', 'group' => 'rules' ),
 		'rule_age_max'     => array( 'label' => 'Oldest age they help', 'type' => 'number', 'group' => 'rules' ),
-		'rule_other'       => array( 'label' => 'Other conditions', 'type' => 'text', 'group' => 'rules', 'help' => 'Anything the boxes above cannot say. Shown with the result.' ),
+		'rule_other'       => array( 'label' => 'Other conditions', 'type' => 'textarea', 'rows' => 2, 'group' => 'rules', 'help' => 'Anything the boxes above cannot say. Shown with the result.' ),
 		'area_rules'       => array( 'label' => 'Different rules for one legal area', 'type' => 'area_rules', 'group' => 'rules', 'help' => 'Only when the rules change for one legal area or topic. For that area, areas covered and ages set here replace the ones above, and each "Only" ticked here is added to them.' ),
 
 		// Capacity, set by CABWA or by the organisation through its emailed link.
