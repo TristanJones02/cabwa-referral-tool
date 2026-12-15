@@ -46,5 +46,5 @@ export function orgCard( org, opts = {} ) {
 }
 
 export function resourceItem( r ) {
-	return `<li class="cab-resource">${ icon( 'doc' ) }<div><a href="${ esc( r.url ) }" target="_blank" rel="noopener">${ esc( r.title ) }<span class="screen-reader-text"> (opens in a new tab)</span></a>${ r.publisher ? `<span class="cab-resource__by">${ esc( r.publisher ) }</span>` : '' }${ r.summary ? `<p>${ esc( r.summary ) }</p>` : '' }</div></li>`;
+	return `<li class="cab-resource">${ icon( 'doc' ) }<div><a href="${ esc( r.url ) }" target="_blank" rel="noopener">${ esc( r.title ) }<span class="cab-resource__ext">${ icon( 'external' ) }</span><span class="screen-reader-text"> (opens in a new tab)</span></a>${ r.publisher ? `<span class="cab-resource__by">${ esc( r.publisher ) }</span>` : '' }${ r.summary ? `<p>${ esc( r.summary ) }</p>` : '' }</div></li>`;
 }
