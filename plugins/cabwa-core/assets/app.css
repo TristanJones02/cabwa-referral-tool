@@ -291,8 +291,14 @@
 .cab-org--page .cab-org__head:has(.cab-logo) > :not(.cab-logo) { grid-column: 2; }
 .cab-org--page .cab-org__head > .cab-logo { grid-row: 1 / span 3; }
 .cab-org--page .cab-logo { width: 64px; height: 64px; padding: 4px; border-radius: 12px; }
-.cab-org--page .cab-org__name { margin: 0; font-size: clamp(28px, 4vw, 40px); }
-.cab-org--page .cab-org__formerly { margin: 2px 0 0; }
+/* The name on the brand's blue, with the logo's yellow ring in the corner, as on the home page. */
+.cab-org--page .cab-org__head { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 40px); padding-right: clamp(20px, 18vw, 220px); border-radius: var(--r-lg); background: var(--c-blue); color: #fff; }
+.cab-org--page .cab-org__head::after { content: ""; position: absolute; right: -70px; top: -110px; width: 260px; height: 260px; border-radius: 50%; border: 3px solid var(--c-yellow); opacity: .85; pointer-events: none; }
+.cab-org--page .cab-org__head::before { content: ""; position: absolute; right: 70px; bottom: -60px; width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--c-yellow); opacity: .45; pointer-events: none; }
+.cab-org--page .cab-org__head > * { position: relative; z-index: 1; }
+.cab-org--page .cab-org__name { margin: 0; font-size: clamp(28px, 4vw, 40px); color: #fff; }
+.cab-org--page .cab-org__formerly { margin: 4px 0 0; color: #e8f1f8; }
+.cab-org--page .cab-org__head .cab-logo { border-color: transparent; }
 .cab-org--page .cab-org__summary { max-width: 70ch; font-size: 17px; }
 /* Contact details as cards: Call, Email and web, Visit. Then offices, then who and what, each under a rule. */
 .cab-ways { display: grid; gap: 12px; }
