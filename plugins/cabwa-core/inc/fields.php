@@ -18,7 +18,7 @@ function cabwa_field_groups(): array {
 		'contact'  => 'How to contact them',
 		'rules'    => 'Who they help',
 		'status'   => 'Capacity status',
-		'staff'    => 'Staff only',
+		'staff'    => 'Non-Public Info (Internal)',
 		'resource' => 'Link details',
 	);
 }
