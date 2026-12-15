@@ -16,7 +16,7 @@ function cabwa_field_groups(): array {
 	return array(
 		'details'  => 'What they do',
 		'contact'  => 'How to contact them',
-		'rules'    => 'Who they help (used by the finder)',
+		'rules'    => 'Who they help',
 		'status'   => 'Capacity status',
 		'staff'    => 'Staff only',
 		'resource' => 'Link details',
@@ -69,7 +69,7 @@ function cabwa_fields( string $post_type ): array {
 		'rule_age_min'     => array( 'label' => 'Youngest age they help', 'type' => 'number', 'group' => 'rules' ),
 		'rule_age_max'     => array( 'label' => 'Oldest age they help', 'type' => 'number', 'group' => 'rules' ),
 		'rule_other'       => array( 'label' => 'Other conditions', 'type' => 'text', 'group' => 'rules', 'help' => 'Anything the boxes above cannot say. Shown with the result.' ),
-		'area_rules'       => array( 'label' => 'Different rules for one legal area', 'type' => 'area_rules', 'group' => 'rules', 'help' => 'Only when the rules change for one legal area or topic. For that area, areas covered and ages ticked here replace the ones above, and each "Only" ticked here is added to the ones above. Choose no area to remove a row.' ),
+		'area_rules'       => array( 'label' => 'Different rules for one legal area', 'type' => 'area_rules', 'group' => 'rules', 'help' => 'Only when the rules change for one legal area or topic. For that area, areas covered and ages set here replace the ones above, and each "Only" ticked here is added to them.' ),
 
 		// Capacity, set by CABWA or by the organisation through its emailed link.
 		'contact_email'    => array( 'label' => 'Email for listing updates', 'type' => 'email', 'group' => 'status', 'private' => true, 'help' => 'A shared inbox such as intake@ is best. Update links and the quarterly check-in go here.' ),
@@ -150,19 +150,38 @@ add_action(
 		if ( ! in_array( $post_type, cabwa_post_types(), true ) ) {
 			return;
 		}
-		$used = array_unique( array_column( cabwa_fields( $post_type ), 'group' ) );
-		foreach ( cabwa_field_groups() as $group => $title ) {
-			if ( in_array( $group, $used, true ) ) {
-				add_meta_box( 'cabwa-' . $group, $title, 'cabwa_render_meta_box', $post_type, 'normal', 'high', array( 'group' => $group ) );
-			}
+		$used   = array_unique( array_column( cabwa_fields( $post_type ), 'group' ) );
+		$groups = array_intersect_key( cabwa_field_groups(), array_flip( $used ) );
+		if ( count( $groups ) > 1 ) {
+			add_meta_box( 'cabwa-listing', 'Listing', 'cabwa_render_tabs', $post_type, 'normal', 'high', array( 'groups' => $groups ) );
+		} else {
+			add_meta_box( 'cabwa-' . key( $groups ), current( $groups ), 'cabwa_render_meta_box', $post_type, 'normal', 'high', array( 'group' => key( $groups ) ) );
 		}
+		remove_meta_box( 'pageparentdiv', $post_type, 'side' ); // Template picker: the theme sets one layout.
 	}
 );
 
+/** All the field groups in one box, one tab each (tabs switched in assets/admin-fields.js). */
+function cabwa_render_tabs( WP_Post $post, array $box ): void {
+	$groups = $box['args']['groups'];
+	echo '<nav class="nav-tab-wrapper cabwa-tabs" role="tablist">';
+	foreach ( $groups as $group => $title ) {
+		printf( '<a href="#cabwa-tab-%1$s" class="nav-tab" role="tab" data-cabwa-tab="%1$s">%2$s</a>', esc_attr( $group ), esc_html( $title ) );
+	}
+	echo '</nav>';
+	foreach ( array_keys( $groups ) as $i => $group ) {
+		printf( '<div class="cabwa-tab" id="cabwa-tab-%s" role="tabpanel"%s>', esc_attr( $group ), $i ? ' hidden' : '' );
+		cabwa_render_meta_box( $post, array( 'args' => array( 'group' => $group ) ) );
+		echo '</div>';
+	}
+}
+
 function cabwa_render_meta_box( WP_Post $post, array $box ): void {
+	static $nonce = false;
 	$group = $box['args']['group'];
-	if ( 'details' === $group || 'resource' === $group ) {
+	if ( ! $nonce ) {
 		wp_nonce_field( 'cabwa_fields', 'cabwa_fields_nonce' );
+		$nonce = true;
 	}
 	echo '<div class="cabwa-fields">';
 	do_action( 'cabwa_before_fields', $post, $group );
@@ -292,15 +311,26 @@ function cabwa_clean_area_rules( $rows ): array {
 	return $out;
 }
 
-/** The rows as plain form fields, plus one empty row to add another. Saving does the rest. */
+/**
+ * Each saved row as one line in words, with its form fields hidden until Edit,
+ * and a hidden empty row behind "Add rules for a legal area" (assets/admin-fields.js).
+ * Remove clears the row's area, which saving drops.
+ */
 function cabwa_render_area_rules( string $name, array $rows ): void {
 	$regions = array( 'statewide' => 'All of WA' ) + cabwa_regions();
 	$flags   = cabwa_flag_rules();
 	$rows[]  = array( 'area' => '', 'regions' => array(), 'flags' => array(), 'ageMin' => null, 'ageMax' => null, 'note' => '' );
+	echo '<div class="cabwa-ar-list">';
 	foreach ( $rows as $i => $r ) {
 		$n = $name . '[' . $i . ']';
-		echo '<fieldset class="cabwa-area-rules">';
-		printf( '<label>%s <select name="%s[area]"><option value="">%s</option>', $r['area'] ? 'Legal area or topic' : 'Add rules for', esc_attr( $n ), $r['area'] ? 'None (remove these rules)' : 'Choose an area' );
+		echo '<div class="cabwa-ar" data-cabwa-ar>';
+		if ( $r['area'] ) {
+			printf( '<p class="cabwa-ar__sum"><span>%s</span> <button type="button" class="button-link" data-ar="edit">Edit</button> <button type="button" class="button-link button-link-delete" data-ar="remove">Remove</button></p>', esc_html( cabwa_area_rules_text( $r ) ) );
+		} else {
+			echo '<p><button type="button" class="button" data-ar="add">Add rules for a legal area</button></p>';
+		}
+		echo '<fieldset class="cabwa-area-rules" hidden>';
+		printf( '<label>Legal area or topic <select name="%s[area]" data-ar-area><option value="">Choose an area</option>', esc_attr( $n ) );
 		foreach ( cabwa_area_tree() as $a ) {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $a['slug'] ), selected( $r['area'], $a['slug'], false ), esc_html( $a['label'] ) );
 			foreach ( $a['topics'] as $t ) {
@@ -323,8 +353,9 @@ function cabwa_render_area_rules( string $name, array $rows ): void {
 			esc_attr( (string) ( $r['ageMax'] ?? '' ) ),
 			esc_attr( $r['note'] )
 		);
-		echo '</fieldset>';
+		echo '</fieldset></div>';
 	}
+	echo '</div>';
 }
 
 /** One row in words, e.g. "Wills, estates and guardianship: also only people on a low income". */

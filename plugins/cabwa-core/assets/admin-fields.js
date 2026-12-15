@@ -121,3 +121,61 @@
 		draw();
 	} );
 } )();
+
+/**
+ * Edit-screen tabs (inc/fields.php cabwa_render_tabs). The open tab survives
+ * saving; a tab with unsaved changes shows a dot; a field the browser rejects
+ * on submit opens its tab so the message can show.
+ */
+( () => {
+	const tabs = [ ...document.querySelectorAll( '[data-cabwa-tab]' ) ];
+	if ( ! tabs.length ) return;
+	const key = 'cabwa-tab-' + ( document.getElementById( 'post_ID' )?.value || 'new' );
+	const show = ( group ) => {
+		for ( const t of tabs ) {
+			const on = t.dataset.cabwaTab === group;
+			t.classList.toggle( 'nav-tab-active', on );
+			t.setAttribute( 'aria-selected', on );
+			document.getElementById( 'cabwa-tab-' + t.dataset.cabwaTab ).hidden = ! on;
+		}
+		sessionStorage.setItem( key, group );
+	};
+	const saved = sessionStorage.getItem( key );
+	show( tabs.some( ( t ) => t.dataset.cabwaTab === saved ) ? saved : tabs[ 0 ].dataset.cabwaTab );
+	for ( const t of tabs ) {
+		t.addEventListener( 'click', ( e ) => {
+			e.preventDefault();
+			show( t.dataset.cabwaTab );
+		} );
+	}
+	const panelOf = ( el ) => el.closest( '.cabwa-tab' )?.id.replace( 'cabwa-tab-', '' );
+	const mark = ( e ) => {
+		const g = panelOf( e.target );
+		if ( g ) tabs.find( ( t ) => t.dataset.cabwaTab === g )?.classList.add( 'is-changed' );
+	};
+	document.addEventListener( 'input', mark );
+	document.addEventListener( 'change', mark );
+	document.addEventListener( 'invalid', ( e ) => {
+		const g = panelOf( e.target );
+		if ( g ) show( g );
+	}, true );
+} )();
+
+/** Different rules for one legal area: Edit, Remove and Add (inc/fields.php cabwa_render_area_rules). */
+document.addEventListener( 'click', ( e ) => {
+	const b = e.target.closest( '[data-ar]' );
+	if ( ! b ) return;
+	const row = b.closest( '[data-cabwa-ar]' );
+	const fields = row.querySelector( 'fieldset' );
+	if ( b.dataset.ar === 'remove' ) {
+		row.querySelector( '[data-ar-area]' ).value = '';
+		row.querySelector( '.cabwa-ar__sum' ).innerHTML = '<em>Removed when you save.</em>';
+		fields.hidden = true;
+		row.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		return;
+	}
+	fields.hidden = false;
+	b.closest( 'p' ).hidden = b.dataset.ar === 'add';
+	if ( b.dataset.ar === 'edit' ) b.remove();
+	fields.querySelector( 'select' ).focus();
+} );
