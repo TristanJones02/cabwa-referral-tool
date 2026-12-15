@@ -295,7 +295,6 @@
 /* Contact details as cards: Call, Email and web, Visit. Then offices, then who and what, each under a rule. */
 .cab-ways { display: grid; gap: 12px; }
 .cab-ways__cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-@container (min-width: 820px) { .cab-ways__cards:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cab-way { display: grid; gap: 8px; align-content: start; padding: 16px 18px; border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); font-size: 15px; }
 .cab-way__h { display: flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 17px; }
 .cab-way__h svg { width: 20px; height: 20px; color: var(--c-blue); }
@@ -303,7 +302,7 @@
 .cab-way .cab-phones { gap: 6px; }
 .cab-way .cab-phones .is-first .cab-phone__num { font-size: 24px; }
 .cab-way .cab-links { display: grid; gap: 6px; overflow-wrap: anywhere; }
-.cab-card-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.cab-way .cab-hours + p { margin-top: 4px; }
 .cab-ways .cab-org__how { margin: 0; color: var(--c-muted); }
 .cab-org--page > .cab-places, .cab-org--page > .cab-org__more { padding-top: 20px; border-top: 1px solid var(--c-line); }
 .cab-org--page > .cab-places + .cab-places { border-top: 0; padding-top: 0; }

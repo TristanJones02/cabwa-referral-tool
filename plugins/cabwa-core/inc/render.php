@@ -58,10 +58,10 @@ function cabwa_place_html( array $loc, bool $phones = true, bool $hours = true )
 }
 
 /** Offices or visited places as a table: one row each, stacked on narrow screens. */
-function cabwa_places_html( array $locs, string $title, string $first, string $class = '' ): string {
+function cabwa_places_html( array $locs, string $title, string $first, string $class = '', bool $with_phones = true, bool $with_hours = true ): string {
 	// A column only when some row fills it, so cells never slide into the wrong column.
-	$phones = (bool) array_filter( array_column( $locs, 'phones' ) );
-	$hours  = (bool) array_filter( array_column( $locs, 'hours' ) );
+	$phones = $with_phones && array_filter( array_column( $locs, 'phones' ) );
+	$hours  = $with_hours && array_filter( array_column( $locs, 'hours' ) );
 	$cols   = 1 + (int) $phones + (int) $hours;
 	$out    = '<section class="cab-places cab-fact--more' . ( $class ? ' ' . $class : '' ) . '"><h4>' . esc_html( $title ) . '</h4>';
 	$out   .= '<div class="cab-places__table cab-places--' . $cols . ( $phones ? '' : ' cab-places--no-phone' ) . '" role="table" aria-label="' . esc_attr( $title ) . '">';
@@ -177,10 +177,18 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 		<?php endif; ?>
 
 		<?php
-		if ( count( $offices ) > 1 ) {
-			echo str_replace( '<section class="cab-places', '<section id="offices" class="cab-places', cabwa_places_html( $offices, 'Offices', 'Office' ) ); // phpcs:ignore
+		if ( $cards ) {
+			// The page: every office and place visited in a table of its own; numbers are in the Call card.
+			if ( $offices ) {
+				echo cabwa_places_html( $offices, count( $offices ) > 1 ? 'Offices' : 'Office', 'Office', '', false, (bool) ! $one ); // phpcs:ignore -- one office's hours are in the Hours card
+			}
+			if ( $visits ) {
+				echo cabwa_places_html( $visits, 'Places they visit', 'Where', 'cab-places--visits', false ); // phpcs:ignore
+			}
+		} elseif ( count( $offices ) > 1 ) {
+			echo cabwa_places_html( $offices, 'Offices', 'Office' ); // phpcs:ignore
 		}
-		if ( $visit_detail ) {
+		if ( $visit_detail && ! $cards ) {
 			echo cabwa_places_html( $visits, 'Other locations', 'Where', 'cab-places--visits' ); // phpcs:ignore
 		}
 		?>
@@ -222,13 +230,12 @@ function cabwa_render_org( array $org, array $opts = array() ): string {
 }
 
 /**
- * The organisation page's contact details as cards: Call (every number, each
- * office's named), Email and web, Visit (offices and places they go), Hours,
- * Cost. A card shows only when it has something in it.
+ * The organisation page's contact details as up to three cards: Call (every
+ * number, each office's named), Email and web, Hours and cost. A card shows
+ * only when it has something in it. Offices and places visited follow as tables.
  */
 function cabwa_contact_cards( array $org, bool $staff, array $hours = array() ): string {
 	$offices = array_values( array_filter( $org['locations'], static fn( $l ) => 'office' === $l['kind'] ) );
-	$visits  = array_values( array_filter( $org['locations'], static fn( $l ) => 'outreach' === $l['kind'] ) );
 	$many    = count( $offices ) > 1;
 	$phones  = $org['phones'];
 	foreach ( $offices as $o ) {
@@ -257,28 +264,11 @@ function cabwa_contact_cards( array $org, bool $staff, array $hours = array() ):
 		}
 		$cards[] = array( 'mail', 'Email and web', $body . '</ul>' );
 	}
-	if ( $offices || $visits ) {
-		$body = '';
-		if ( $many ) {
-			$body .= '<ul class="cab-card-list">' . implode( '', array_map( static fn( $o ) => '<li><strong>' . esc_html( $o['name'] ) . '</strong>' . ( cabwa_address_lines( $o ) ? '<br>' . esc_html( implode( ', ', cabwa_address_lines( $o ) ) ) : '' ) . '</li>', $offices ) ) . '</ul>';
-			$body .= '<p><a href="#offices">Hours for each office</a></p>';
-		} elseif ( $offices ) {
-			$o     = $offices[0];
-			$addr  = cabwa_address_lines( $o );
-			$body .= $addr ? '<p>' . implode( '<br>', array_map( 'esc_html', $addr ) ) . '</p>' : '<p>' . esc_html( $o['town'] ?: $o['name'] ) . '</p>';
-			$body .= $o['note'] ? '<p class="cab-place__note">' . esc_html( $o['note'] ) . '</p>' : '';
-		}
-		if ( $visits ) {
-			$body .= '<p><span class="cab-phone__label">Also visits</span> ' . esc_html( implode( ', ', array_column( $visits, 'name' ) ) ) . '</p>';
-		}
-		$cards[] = array( 'pin', $offices ? ( $many ? 'Offices' : 'Office' ) : 'Places they visit', $body );
-	}
-	// With several offices their hours are in the table below, so only the organisation's own show here.
-	if ( $hours ) {
-		$cards[] = array( 'clock', 'Hours', cabwa_hours_html( $hours ) );
-	}
-	if ( $org['fees'] ) {
-		$cards[] = array( 'doc', 'Cost', '<p>' . esc_html( $org['fees'] ) . '</p>' );
+	// $hours: the organisation's, plus its office's when it has one; several offices keep theirs in the table.
+	if ( $hours || $org['fees'] ) {
+		$body  = $hours ? cabwa_hours_html( $hours ) : '';
+		$body .= $org['fees'] ? '<p>' . ( $hours ? '<span class="cab-phone__label">Cost</span> ' : '' ) . esc_html( $org['fees'] ) . '</p>' : '';
+		$cards[] = array( $hours ? 'clock' : 'doc', $hours ? ( $org['fees'] ? 'Hours and cost' : 'Hours' ) : 'Cost', $body );
 	}
 	$out = '<section class="cab-ways" aria-label="How to get in touch">';
 	if ( $org['referralOnly'] ) {
