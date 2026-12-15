@@ -207,7 +207,9 @@
 .cabwa-ar__sum span { flex: 1; }
 .cabwa-area-rules { margin: 0 0 10px; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 4px; }
 .cabwa-area-rules__h { margin: 10px 0 2px; font-weight: 600; }
-.cabwa-area-rules__ages label, .cabwa-area-rules__note { display: inline-block; margin-top: 8px; }
+.cabwa-area-rules__ages { margin: 8px 0 0; }
+.cabwa-area-rules__ages label { display: grid; grid-template-columns: 7.5em auto auto; justify-content: start; align-items: center; gap: 6px; margin-bottom: 6px; }
+.cabwa-area-rules__note { display: inline-block; margin-top: 8px; }
 .cabwa-area-rules__note { display: block; }
 .cabwa-rows__grid { display: grid; gap: 6px; }
 .cabwa-rows__grid > p { margin: 2px 0 0; }

@@ -66,8 +66,8 @@ function cabwa_fields( string $post_type ): array {
 		'rule_disability'  => array( 'label' => 'Only people living with disability', 'type' => 'checkbox', 'group' => 'rules' ),
 		'rule_low_income'  => array( 'label' => 'Only people on a low income (means tested)', 'type' => 'checkbox', 'group' => 'rules' ),
 		...cabwa_custom_rule_fields(), // CABWA's own, from Organisations > Eligibility questions (criteria.php)
-		'rule_age_min'     => array( 'label' => 'Youngest age they help', 'type' => 'number', 'group' => 'rules' ),
-		'rule_age_max'     => array( 'label' => 'Oldest age they help', 'type' => 'number', 'group' => 'rules' ),
+		'rule_age_min'     => array( 'label' => 'Youngest age they help', 'type' => 'number', 'group' => 'rules', 'suffix' => 'years' ),
+		'rule_age_max'     => array( 'label' => 'Oldest age they help', 'type' => 'number', 'group' => 'rules', 'suffix' => 'years' ),
 		'rule_other'       => array( 'label' => 'Other conditions', 'type' => 'textarea', 'rows' => 2, 'group' => 'rules', 'help' => 'Anything the boxes above cannot say. Shown with the result.' ),
 		'area_rules'       => array( 'label' => 'Different rules for one legal area', 'type' => 'area_rules', 'group' => 'rules', 'help' => 'Only when the rules change for one legal area or topic. For that area, areas covered and ages set here replace the ones above, and each "Only" ticked here is added to them.' ),
 
@@ -234,6 +234,9 @@ function cabwa_render_meta_box( WP_Post $post, array $box ): void {
 						esc_attr( $field['placeholder'] ?? '' ),
 						in_array( $field['type'], array( 'date', 'number' ), true ) ? 'small-text' : 'widefat'
 					);
+					if ( ! empty( $field['suffix'] ) ) {
+						echo ' ' . esc_html( $field['suffix'] );
+					}
 					if ( 'reviewed_on' === $key ) {
 						printf( ' <button type="button" class="button" data-cabwa-today="%s">Checked today</button>', esc_attr( $id ) );
 					}
@@ -349,7 +352,7 @@ function cabwa_render_area_rules( string $name, array $rows ): void {
 		}
 		echo '</div>';
 		printf(
-			'<p class="cabwa-area-rules__ages"><label>Youngest age <input type="number" min="0" class="small-text" name="%1$s[ageMin]" value="%2$s"></label> <label>Oldest age <input type="number" min="0" class="small-text" name="%1$s[ageMax]" value="%3$s"></label></p><label class="cabwa-area-rules__note">Other conditions for it <input type="text" class="widefat" name="%1$s[note]" value="%4$s"></label>',
+			'<p class="cabwa-area-rules__ages"><label>Youngest age <input type="number" min="0" class="small-text" name="%1$s[ageMin]" value="%2$s"> years</label><label>Oldest age <input type="number" min="0" class="small-text" name="%1$s[ageMax]" value="%3$s"> years</label></p><label class="cabwa-area-rules__note">Other conditions for it <input type="text" class="widefat" name="%1$s[note]" value="%4$s"></label>',
 			esc_attr( $n ),
 			esc_attr( (string) ( $r['ageMin'] ?? '' ) ),
 			esc_attr( (string) ( $r['ageMax'] ?? '' ) ),
