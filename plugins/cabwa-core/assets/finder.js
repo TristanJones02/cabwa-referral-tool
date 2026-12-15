@@ -164,15 +164,15 @@ function init( root ) {
 	}
 
 	function viewPath( s ) {
-		return `<h2>What would help most?</h2>
+		return `<h2>What would you like to do?</h2>
 			<div class="cab-choices cab-choices--two">
 				<button type="button" class="cab-choice cab-choice--big" data-act="path" data-value="refer">
-					${ icon( 'phone' ) }<span class="cab-choice__title">Find someone to help me</span>
-					<span class="cab-choice__hint">The service that fits your situation, with how to contact them.</span>
+					${ icon( 'phone' ) }<span class="cab-choice__title">Find a community organisation to help me</span>
+					<span class="cab-choice__hint">We'll show you one that suits your situation, and how to contact them.</span>
 				</button>
 				<button type="button" class="cab-choice cab-choice--big" data-act="path" data-value="info">
 					${ icon( 'doc' ) }<span class="cab-choice__title">Read about it myself</span>
-					<span class="cab-choice__hint">Fact sheets and trusted guides you can read now.</span>
+					<span class="cab-choice__hint">Fact sheets and guides in plain English, to read now.</span>
 				</button>
 			</div>
 			<div class="cab-nav">${ backButton( s ) }</div>`;
@@ -315,7 +315,7 @@ function init( root ) {
 		const area = areaBySlug[ s.area ];
 		const items = [ { name: 'Your problem', value: area?.label, step: 'area' } ];
 		if ( area?.topics.length ) items.push( { name: 'Narrowed to', value: s.topic === 'any' ? 'Something else, or not sure' : topicLabel[ s.topic ], step: 'topic' } );
-		if ( ! ( s.topic in NO_SERVICE ) ) items.push( { name: 'What would help', value: s.path === 'info' ? 'Read about it myself' : 'Find someone to help me', step: 'path' } );
+		if ( ! ( s.topic in NO_SERVICE ) ) items.push( { name: 'What you wanted', value: s.path === 'info' ? 'Read about it myself' : 'Find a community organisation to help me', step: 'path' } );
 		if ( s.path === 'refer' ) {
 			const asked = questionsFor( candidates( s ), s.area, s.topic );
 			QUESTION_KEYS.filter( ( k ) => asked.has( k ) ).forEach( ( k ) => {
@@ -407,7 +407,7 @@ function init( root ) {
 			: `<div class="cab-empty"><p>We do not have a fact sheet on this yet.</p></div>`;
 		html += s.topic in NO_SERVICE
 			? `<p class="cab-switch">${ esc( NO_SERVICE[ s.topic ] ) }</p>`
-			: `<div class="cab-switch" data-print-hide><p>Would you rather talk to someone?</p><button type="button" class="cab-btn cab-btn--secondary" data-act="path" data-value="refer">Find someone to help me</button></div>`;
+			: `<div class="cab-switch" data-print-hide><p>Would you rather talk to someone?</p><button type="button" class="cab-btn cab-btn--secondary" data-act="path" data-value="refer">Find a community organisation to help me</button></div>`;
 		html += actions();
 		html += `<div class="cab-nav" data-print-hide>${ backButton( s ) }</div>`;
 		return html;
