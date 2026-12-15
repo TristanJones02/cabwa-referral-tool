@@ -119,7 +119,11 @@ function cabwa_render_org_detail_block(): string {
 	$org = cabwa_org_data( $id, cabwa_is_staff() );
 	return '<div class="cab-org-page">'
 		. '<p class="cab-back"><a href="' . esc_url( home_url( '/' ) ) . '">' . cabwa_icon( 'back' ) . 'Find legal help</a></p>'
-		. str_replace( 'class="cab-org"', 'class="cab-org cab-org--page"', cabwa_render_org( $org, array( 'heading' => 'h1', 'link' => false ) ) )
+		. str_replace(
+			array( 'class="cab-org"', '<header class="cab-org__head">' ),
+			array( 'class="cab-org cab-org--page"', '<header class="cab-org__head">' . ( $org['logo'] ? '<img class="cab-logo" src="' . esc_url( $org['logo'] ) . '" alt="" width="128" height="128">' : '' ) ),
+			cabwa_render_org( $org, array( 'heading' => 'h1', 'link' => false ) )
+		)
 		. '</div>';
 }
 

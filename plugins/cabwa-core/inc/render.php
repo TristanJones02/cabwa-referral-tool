@@ -35,8 +35,8 @@ function cabwa_phones_html( array $phones, bool $first = true, string $class = '
 	return $out . '</ul>';
 }
 
-/** One office or visited place as a row: where (name, address, note), phones, hours. */
-function cabwa_place_html( array $loc ): string {
+/** One office or visited place as a row: where (name, address, note), then phones and hours when the table has those columns. */
+function cabwa_place_html( array $loc, bool $phones = true, bool $hours = true ): string {
 	$addr = cabwa_address_lines( $loc );
 	$town = ( ! $addr && $loc['town'] && $loc['town'] !== $loc['name'] ) ? $loc['town'] : '';
 	$out  = '<div class="cab-place" role="row"><div class="cab-place__where" role="cell">';
@@ -47,18 +47,27 @@ function cabwa_place_html( array $loc ): string {
 	if ( $loc['note'] ) {
 		$out .= '<p class="cab-place__note">' . esc_html( $loc['note'] ) . '</p>';
 	}
-	$out .= '</div><div class="cab-place__phones" role="cell">' . cabwa_phones_html( $loc['phones'], false ) . '</div>';
-	$out .= '<div class="cab-place__hours" role="cell">' . cabwa_hours_html( $loc['hours'] ) . '</div>';
+	$out .= '</div>';
+	if ( $phones ) {
+		$out .= '<div class="cab-place__phones" role="cell">' . cabwa_phones_html( $loc['phones'], false ) . '</div>';
+	}
+	if ( $hours ) {
+		$out .= '<div class="cab-place__hours" role="cell">' . cabwa_hours_html( $loc['hours'] ) . '</div>';
+	}
 	return $out . '</div>';
 }
 
 /** Offices or visited places as a table: one row each, stacked on narrow screens. */
 function cabwa_places_html( array $locs, string $title, string $first, string $class = '' ): string {
-	$out  = '<section class="cab-places cab-fact--more' . ( $class ? ' ' . $class : '' ) . '"><h4>' . esc_html( $title ) . '</h4>';
-	$out .= '<div class="cab-places__table" role="table" aria-label="' . esc_attr( $title ) . '">';
-	$out .= '<div class="cab-places__head" role="row"><span role="columnheader">' . esc_html( $first ) . '</span><span role="columnheader">Phone</span><span role="columnheader">Hours</span></div>';
+	// A column only when some row fills it, so cells never slide into the wrong column.
+	$phones = (bool) array_filter( array_column( $locs, 'phones' ) );
+	$hours  = (bool) array_filter( array_column( $locs, 'hours' ) );
+	$cols   = 1 + (int) $phones + (int) $hours;
+	$out    = '<section class="cab-places cab-fact--more' . ( $class ? ' ' . $class : '' ) . '"><h4>' . esc_html( $title ) . '</h4>';
+	$out   .= '<div class="cab-places__table cab-places--' . $cols . ( $phones ? '' : ' cab-places--no-phone' ) . '" role="table" aria-label="' . esc_attr( $title ) . '">';
+	$out   .= '<div class="cab-places__head" role="row"><span role="columnheader">' . esc_html( $first ) . '</span>' . ( $phones ? '<span role="columnheader">Phone</span>' : '' ) . ( $hours ? '<span role="columnheader">Hours</span>' : '' ) . '</div>';
 	foreach ( $locs as $l ) {
-		$out .= cabwa_place_html( $l );
+		$out .= cabwa_place_html( $l, $phones, $hours );
 	}
 	return $out . '</div></section>';
 }

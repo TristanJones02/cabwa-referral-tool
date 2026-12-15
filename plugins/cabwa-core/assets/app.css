@@ -236,10 +236,12 @@
 .cab-place__name span { font: 400 14px var(--f-body, inherit); color: var(--c-muted); }
 .cab-place .cab-phones { gap: 2px; }
 .cab-place .cab-phone__num a { font-size: 16px; }
-.cab-place__phones:empty, .cab-place__hours:empty { display: none; }
+.cab-places--2 .cab-places__head, .cab-places--2 .cab-place { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr); }
+.cab-places--1 .cab-places__head, .cab-places--1 .cab-place { grid-template-columns: 1fr; }
+.cab-hours td { white-space: nowrap; }
 @container (max-width: 560px) {
-	.cab-places__head { display: none; }
-	.cab-place { grid-template-columns: 1fr; gap: 8px; }
+	.cab-places__table .cab-places__head { display: none; }
+	.cab-places__table .cab-place { grid-template-columns: 1fr; gap: 8px; }
 }
 /* Each office's main number stands in for the blocks only on compact cards. */
 .cab-phones--offices { display: none; }
@@ -280,10 +282,31 @@
 }
 .cab-best { container-type: inline-size; }
 
-.cab-org-page { display: grid; gap: 16px; }
+.cab-org-page { display: grid; gap: 16px; container-type: inline-size; }
 .cab-back a { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
-.cab-org--page { border: 0; padding: 0; background: none; gap: 18px; }
-.cab-org--page .cab-org__name { font-size: clamp(28px, 4vw, 40px); }
+.cab-org--page { border: 0; padding: 0; background: none; gap: 20px; }
+.cab-org--page .cab-org__head:has(.cab-logo) { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; }
+.cab-org--page .cab-org__head:has(.cab-logo) > :not(.cab-logo) { grid-column: 2; }
+.cab-org--page .cab-org__head > .cab-logo { grid-row: 1 / span 3; }
+.cab-org--page .cab-logo { width: 64px; height: 64px; padding: 4px; border-radius: 12px; }
+.cab-org--page .cab-org__name { margin: 0; font-size: clamp(28px, 4vw, 40px); }
+.cab-org--page .cab-org__formerly { margin: 2px 0 0; }
+.cab-org--page .cab-org__summary { max-width: 70ch; font-size: 17px; }
+/* Contact details as one panel; then offices, then who and what, each under a rule. */
+.cab-org--page .cab-org__contact { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 32px; padding: 18px 20px; border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); }
+.cab-org--page .cab-phones .is-first .cab-phone__num { font-size: 28px; }
+.cab-org--page .cab-org__contact .cab-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.cab-org--page .cab-org__contact .cab-org__how { flex-basis: 100%; margin: 0; }
+.cab-org--page > .cab-places, .cab-org--page > .cab-org__more { padding-top: 20px; border-top: 1px solid var(--c-line); }
+.cab-org--page > .cab-places + .cab-places { border-top: 0; padding-top: 0; }
+.cab-org--page .cab-places h4, .cab-org--page .cab-org__more h4 { font-size: 19px; }
+@container (min-width: 820px) {
+	.cab-org--page .cab-facts { grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+	.cab-org--page .cab-fact:has(dd .cab-hours) { grid-row: span 3; }
+	.cab-org--page .cab-fact:only-child, .cab-org--page .cab-fact--wide { grid-column: 1 / -1; }
+	.cab-org--page .cab-org__more { grid-template-columns: 2fr 3fr; gap: 12px 48px; align-items: start; }
+	.cab-org--page .cab-comments { grid-column: 1 / -1; }
+}
 
 /* ---------- Notices, panels, partner pages ---------- */
 .cab-notice { padding: 12px 16px; border-radius: var(--r-md); font-weight: 700; margin: 0 0 18px; background: var(--c-ok-bg); color: var(--c-ok-fg); }
