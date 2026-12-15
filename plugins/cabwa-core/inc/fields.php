@@ -198,11 +198,11 @@ function cabwa_render_meta_box( WP_Post $post, array $box ): void {
 		if ( 'checkbox' === $field['type'] ) {
 			printf( '<label><input type="checkbox" name="%s" value="1"%s> %s</label>', esc_attr( $name ), checked( (bool) $value, true, false ), esc_html( $field['label'] ) );
 		} elseif ( 'checkboxes' === $field['type'] ) {
-			printf( '<fieldset><legend>%s</legend>', esc_html( $field['label'] ) );
+			printf( '<fieldset><legend>%s</legend><div class="cabwa-checks">', esc_html( $field['label'] ) );
 			foreach ( $field['options'] as $opt => $label ) {
 				printf( '<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>', esc_attr( $name ), esc_attr( $opt ), checked( in_array( $opt, (array) $value, true ), true, false ), esc_html( $label ) );
 			}
-			echo '</fieldset>';
+			echo '</div></fieldset>';
 		} else {
 			printf( '<label for="%s">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );
 			switch ( $field['type'] ) {
@@ -339,14 +339,15 @@ function cabwa_render_area_rules( string $name, array $rows ): void {
 			}
 		}
 		echo '</select></label>';
-		echo '<p class="cabwa-area-rules__h">Areas they cover for it</p>';
+		echo '<p class="cabwa-area-rules__h">Areas they cover for it</p><div class="cabwa-checks">';
 		foreach ( $regions as $k => $label ) {
 			printf( '<label><input type="checkbox" name="%s[regions][]" value="%s"%s> %s</label>', esc_attr( $n ), esc_attr( $k ), checked( in_array( $k, $r['regions'], true ), true, false ), esc_html( $label ) );
 		}
-		echo '<p class="cabwa-area-rules__h">Also only</p>';
+		echo '</div><p class="cabwa-area-rules__h">Also only</p><div class="cabwa-checks">';
 		foreach ( $flags as $k => $label ) {
 			printf( '<label><input type="checkbox" name="%s[flags][]" value="%s"%s> %s</label>', esc_attr( $n ), esc_attr( $k ), checked( in_array( $k, $r['flags'], true ), true, false ), esc_html( preg_replace( '/^Only /', '', $label ) ) );
 		}
+		echo '</div>';
 		printf(
 			'<p class="cabwa-area-rules__ages"><label>Youngest age <input type="number" min="0" class="small-text" name="%1$s[ageMin]" value="%2$s"></label> <label>Oldest age <input type="number" min="0" class="small-text" name="%1$s[ageMax]" value="%3$s"></label></p><label class="cabwa-area-rules__note">Other conditions for it <input type="text" class="widefat" name="%1$s[note]" value="%4$s"></label>',
 			esc_attr( $n ),
